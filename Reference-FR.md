@@ -50,6 +50,7 @@ les défauts, un exemple YAML valide et l'endroit où le trouver dans l'éditeur
 - [Niveau d'animation](#niveau-danimation)
 - [Démo](#démo)
 - [Clés Home Assistant conservées](#clés-home-assistant-conservées)
+- [Sécurité](#sécurité)
 - [Index des clés](#index-des-clés)
 - [Valeurs énumérées](#valeurs-énumérées)
 
@@ -66,14 +67,21 @@ les défauts, un exemple YAML valide et l'endroit où le trouver dans l'éditeur
   `when_away`, `average`, `marker`, `view_button`, les clés de `interaction`, `tablet` et `room_labels`…), les booléens
   écrits en texte (`"false"`, `"no"`, `"off"`, `"0"`, `"true"`, `"yes"`…) sont lus comme des booléens ; les nombres écrits
   en texte (`"120"`) sont acceptés pour les coordonnées et les nombres.
-- **Valeurs libres.** Les noms, identifiants d'entités, icônes (`mdi:…`), couleurs (`#rrggbb`, un nom de couleur CSS ou
-  `var(--…)`), nombres, coordonnées, `data` de service et états HA sont recopiés tels quels. Seules les **clés** et les
-  **valeurs énumérées** (colonne *Valeurs*, reprise sous [Valeurs énumérées](#valeurs-énumérées)) font partie du schéma.
+- **Valeurs libres.** Les noms, identifiants d'entités, icônes (`mdi:…`), couleurs (`#rgb`…`#rrggbbaa`, `rgb()` /
+  `hsl()` aux valeurs numériques, un nom de couleur CSS ou `var(--…)`), nombres, coordonnées, `data` de service et états HA
+  sont recopiés tels quels. Seules les **clés** et les **valeurs énumérées** (colonne *Valeurs*, reprise sous
+  [Valeurs énumérées](#valeurs-énumérées)) font partie du schéma.
+- **Valeurs contrôlées.** Tout ce qui finit dans le dessin est contrôlé à la lecture de la configuration : coordonnées et
+  nombres doivent être des nombres finis (un point ne garde que son `x` et son `y`), valeurs énumérées connues, couleurs et
+  icônes aux formats ci-dessus. Une valeur invalide est retirée (jamais d'erreur), avec un avertissement unique dans la
+  console du navigateur (`maquette-card : invalid value(s) removed: …`) ; les textes s'affichent toujours comme du texte.
+  Voir [Sécurité](#sécurité).
 - **Clés inconnues.** Une clé absente de cette page est ignorée avec un avertissement dans la console du navigateur
   (`maquette-card : unknown key « … » (ignored)`) ; une valeur énumérée écrite sous son ancien nom français donne
   `maquette-card : unknown value « … » for « … » (ignored)`. Chaque avertissement n'apparaît qu'une fois par page. Une
   configuration écrite avec les anciennes clés françaises des versions de développement (`pieces` sans `rooms`) est
-  refusée avec un message demandant de la convertir en clés anglaises.
+  refusée avec un message demandant de la convertir en clés anglaises
+  ([CHANGELOG › Former French keys](https://github.com/TooMuhtsh/maquette-card/blob/main/CHANGELOG.md#former-french-keys)).
 - **Les clés omises** prennent le défaut indiqué. *—* signifie « absent / non défini ». L'éditeur supprime une clé
   remise à sa valeur par défaut, pour que le YAML enregistré reste minimal.
 - **Clés communes aux éléments.** Les pièces, ouvertures, pastilles, textes et meubles acceptent aussi `hidden`, `level` et
@@ -201,6 +209,8 @@ legend: false
 
 Un réglage remis à sa valeur par défaut sort du YAML ; un nombre hors bornes est refusé. Les aides sont derrière les
 boutons ⓘ.
+Sous le titre de la fenêtre : la version installée (*Maquette 0.1.0*), un lien vers la *Documentation* et *Signaler un problème*
+(les issues du dépôt).
 
 ## Pièces et sous-zones
 
@@ -236,10 +246,10 @@ pièce. Avec `sub_area: true`, elle devient une sous-zone : un contour pointill�
 |---|---|---|---|---|
 | `name` | texte | | — | Libellé du bouton |
 | `icon` | icône | | — | Icône du bouton |
-| `action` | texte | `domaine.service` | — | Service appelé (par exemple `scene.turn_on`, `light.turn_off`) |
+| `action` | texte | `domaine.service` | — | Service appelé (par exemple `scene.turn_on`, `light.turn_off`). Un [service sensible](#sécurité) demande toujours une confirmation |
 | `target` | entité / énum | un id d'entité, ou `room` | — | Entité cible ; `room` = toute la pièce (sa pièce HA `area` si elle est liée, sinon les entités de la pièce de ce domaine) |
 | `data` | objet | | `{}` | Données du service, recopiées telles quelles |
-| `confirm` | booléen | | `false` | Confirmation en deux appuis |
+| `confirm` | booléen | | `false` | `true` : un dialogue de confirmation même pour un service sûr. Un service sensible est confirmé dans tous les cas |
 
 ```yaml
 rooms:
@@ -363,9 +373,10 @@ Fenêtres, portes et portails dessinés sur un segment de mur, avec leur contact
 | `animation` | énum / objet | voir [Animations](#animations) | `animations.opening` | Animation de cette ouverture quand elle est ouverte |
 | `shutter_animation` | énum / objet | voir [Animations](#animations) | `animations.shutter` | Animation de son volet pendant qu'il bouge |
 | `tap` | énum | `card` `more_info` `none` | `card` s'il y a une `card`, sinon plus d'infos | Effet d'un toucher, voir [Fiches](#fiches) |
-| `protected` | booléen | | `false` | Pas d'interrupteur « éteindre » dans sa fiche |
+| `protected` | booléen | | `false` | Pas d'arrêt depuis le plan : pas d'interrupteur « éteindre » dans sa fiche, interrupteur grisé tant qu'il est allumé dans la vue de la pièce |
+| `confirm` | booléen | | `false` | `true` : son interrupteur allumer / éteindre (fiche, vue de la pièce) demande confirmation, même pour un service sûr (par exemple une porte de garage commandée par un `switch`) |
 | `card` | objet / liste | | — | Sa [fiche](#fiches) |
-| `hidden` | booléen | | `false` | Masquée en vue |
+| `hidden` | booléen | | `false` | Masquée en vue (et absente de la vue de la pièce) |
 | `level` | nombre | | `0` | Ordre dans le calque Ouvertures |
 | `group` | texte | `id` de groupe | — | Groupe de l'éditeur |
 
@@ -425,7 +436,7 @@ valeur, un halo lumineux, une animation et une fiche.
 | `pos` | `[x, y]` | | obligatoire | Position. Une pastille sans `pos` valide est ignorée |
 | `icon` | icône | | `mdi:circle` | Icône |
 | `name` | texte | | nom de l'entité | Info-bulle, listes, en-tête de la fiche |
-| `color` | couleur | | couleur « actif » de HA (`--state-active-color`) | Couleur quand elle est active |
+| `color` | couleur | | couleur d'état actif de HA (`--state-active-color`, sinon jaune) | Couleur quand elle est active |
 | `light_color` | booléen | | déduit de `color` | La couleur est claire : l'icône est dessinée en sombre quand la pastille est active |
 | `halo` | nombre (cm) / booléen | | — | Rayon du halo lumineux quand elle est active ; `true` = 130 |
 | `room` | texte | un `name` de pièce | — | Limiter le halo à cette pièce |
@@ -435,13 +446,14 @@ valeur, un halo lumineux, une animation et une fiche.
 | `threshold` | nombre | | — | Active quand la valeur active dépasse ce nombre. Sans lui : active pour `on`, `open`, `opening`, `closing`, `playing`, `heating`, `cooling`, `cleaning`, `detected`, `home` |
 | `value` | entité | | — | Valeur numérique affichée dans la pastille |
 | `attribute` | attribut | | — | Affiche cet attribut de `entity` comme valeur (prime sur `value`) |
-| `unit` | texte | | unité de l'entité (`value` seulement) | Unité après la valeur (écrite telle quelle, par exemple `" °C"`) ; avec `attribute`, seule cette unité s'affiche |
-| `decimals` | nombre | | `0` | Décimales de `value` (avec `attribute` : 1 au plus) |
+| `unit` | texte | | unité de l'entité | Unité après la valeur (écrite telle quelle, par exemple `" °C"`) |
+| `decimals` | nombre | 0–6 | `0` (`attribute` : 1) | Décimales de `value`, ou d'un `attribute` numérique |
 | `tap` | énum | `card` `more_info` `none` | `card` s'il y a une `card`, sinon plus d'infos | Voir [Fiches](#fiches) |
-| `protected` | booléen | | `false` | Pas d'interrupteur « éteindre » dans sa fiche |
+| `protected` | booléen | | `false` | Pas d'arrêt depuis le plan : pas d'interrupteur « éteindre » dans sa fiche, interrupteur grisé tant qu'il est allumé dans la vue de la pièce |
+| `confirm` | booléen | | `false` | `true` : son interrupteur allumer / éteindre (fiche, vue de la pièce) demande confirmation, même pour un service sûr (par exemple une porte de garage commandée par un `switch`) |
 | `card` | objet / liste | | — | Sa [fiche](#fiches) |
 | `animation` | énum / objet | voir [Animations](#animations) | `animations.light`, `.alert` ou `.badge` | Animation quand elle est active |
-| `hidden` | booléen | | `false` | Masquée en vue (toujours comptée, toujours présente dans la vue de la pièce et les listes) |
+| `hidden` | booléen | | `false` | Masquée en vue et dans la vue de la pièce (toujours comptée dans les puces de résumé) |
 | `level` | nombre | | `0` | Ordre dans le calque Appareils |
 | `group` | texte | `id` de groupe | — | Groupe de l'éditeur |
 
@@ -548,7 +560,7 @@ d'une fiche est un [meuble connecté](#meubles-connectés).
 | `hidden` | booléen | | `false` | Masqué en vue |
 | `level` | nombre | | `0` (`-1` pour `rug` et `area`) | Ordre dans le calque Meubles |
 | `group` | texte | `id` de groupe | — | Groupe de l'éditeur |
-| `entity`, `value`, `active`, `active_attribute`, `threshold`, `attribute`, `unit`, `decimals`, `color`, `tap`, `protected`, `card`, `animation` | | | | Voir [Meubles connectés](#meubles-connectés) |
+| `entity`, `value`, `active`, `active_attribute`, `threshold`, `attribute`, `unit`, `decimals`, `color`, `tap`, `protected`, `confirm`, `card`, `animation` | | | | Voir [Meubles connectés](#meubles-connectés) |
 
 ```yaml
 furniture:
@@ -687,6 +699,7 @@ de valeur, et zone tactile qui ouvre sa fiche ou sa fenêtre plus d'infos. Même
 | `tint` | booléen | | `true` | `false` = coloré seulement quand il est actif |
 | `tap` | énum | `card` `more_info` `none` | `card` s'il y a une `card`, `more_info` avec une entité ou une valeur, sinon `none` | Effet d'un toucher |
 | `protected` | booléen | | `false` | Pas d'interrupteur « éteindre » dans sa fiche (réfrigérateur, congélateur…) |
+| `confirm` | booléen | | `false` | `true` : l'interrupteur allumer / éteindre de sa fiche demande confirmation, même pour un service sûr |
 | `card` | objet / liste | | — | Sa [fiche](#fiches) |
 | `animation` | énum / objet | voir [Animations](#animations) | `animations.furniture` | Animation quand il est actif ; `shape: outline` suit son contour |
 
@@ -731,16 +744,19 @@ nom, état, interrupteur allumer / éteindre, bouton ⓘ *Plus d'infos*, ✕ pou
 | `card` | objet / liste | | — | La fiche ; une simple liste est lue comme ses `widgets` |
 | `card.title` | texte | | nom de l'élément | Titre de la fiche |
 | `card.widgets` | liste | [widgets](#widgets) | `[]` | Widgets, dans l'ordre (mêmes types et mêmes clés que dans les panneaux) |
-| `card.more_info` | entité / chemin / URL / `false` | | entité principale | Effet du bouton ⓘ *Plus d'infos* de l'en-tête : une entité ouvre sa fenêtre plus d'infos de HA, un chemin de tableau de bord (`/lovelace/energie`) y mène, une URL (`https://…`) s'ouvre dans un nouvel onglet, `false` masque le bouton |
+| `card.more_info` | entité / chemin / URL / `false` | | entité principale | Effet du bouton ⓘ *Plus d'infos* de l'en-tête : une entité ouvre sa fenêtre plus d'infos de HA, un chemin de tableau de bord (`/lovelace/energie`, pas `//…`) y mène, une URL (`http://…` ou `https://…`) s'ouvre dans un nouvel onglet, `false` (ou `none`) masque le bouton. Tout autre lien (`javascript:`, `data:`…) est retiré |
 | `tap` | énum | `card` `more_info` `none` | `card` s'il y a une fiche | `card` ouvre la fiche, `more_info` la fenêtre plus d'infos de HA pour l'entité principale, `none` ne fait rien |
 | `protected` | booléen | | `false` | Ne jamais afficher l'interrupteur « éteindre » (un bouton « Rallumer » seulement quand l'élément est éteint) |
+| `confirm` | booléen | | `false` | L'interrupteur allumer / éteindre demande confirmation, même pour un service sûr (les widgets de la fiche ont leur propre `confirm`) |
 
 L'interrupteur allumer / éteindre n'apparaît que pour les entités `switch`, `light`, `fan`, `input_boolean` et
-`humidifier`. Dans une fiche, les lignes affichent des valeurs (pas d'interrupteurs). Les services qu'une fiche peut
-appeler sont le `turn_on` / `turn_off` de l'élément lui-même et les boutons de ses widgets [cover](#widget-cover),
-[lock](#widget-lock) et [thermostat](#widget-thermostat). Les lignes de scène, script et bouton affichent un bouton
-*Activer*, mais en 0.1.0, dans une fiche, le toucher ouvre la fenêtre plus d'infos. `card.more_info` accepte aussi `none`
-(comme `false`).
+`humidifier`. Dans une fiche, les lignes affichent des valeurs (ni interrupteur, ni bouton *Activer*). Les services qu'une
+fiche peut appeler sont : le `turn_on` / `turn_off` de l'élément lui-même (l'interrupteur ; jamais `turn_off` s'il est
+`protected`), et les boutons de ses widgets [cover](#widget-cover) (ouvrir / arrêter / fermer une cover ou une vanne),
+[lock](#widget-lock) (verrouiller / déverrouiller / ouvrir) et [thermostat](#widget-thermostat)
+(`climate.set_temperature`). Les services sensibles (déverrouiller, ouvrir une porte de garage…) demandent toujours une
+confirmation, voir [Sécurité](#sécurité).
+`card.more_info` accepte aussi `none` (comme `false`).
 
 ```yaml
 badges:
@@ -802,10 +818,11 @@ ci-dessous sont communes, et chaque type ajoute les siennes (une même clé a to
 | Clé | Type | Valeurs | Défaut | Description |
 |---|---|---|---|---|
 | `type` | énum | `tariff` `ev` `gauge` `tile` `entities` `periods` `divider` `cover` `lock` `thermostat` `climate` | obligatoire | Type de widget |
-| `title` | texte | | — | Titre de l'en-tête (`cover`, `lock`, `thermostat` : nom de l'entité) |
+| `title` | texte | | — | Titre de l'en-tête (`tile`, `gauge`, `cover`, `lock`, `thermostat` : nom de l'entité par défaut) |
 | `icon` | icône | | selon le type | Icône de l'en-tête |
 | `color` | couleur | | — | Couleur d'accent (`gauge` : couleur de l'arc) |
 | `rows` | liste | | — | Lignes supplémentaires sous `tile`, `gauge`, `tariff`, `ev`, `cover`, `lock` et `thermostat`, voir ci-dessous |
+| `confirm` | booléen | | `false` (`cover`, `lock` : voir leur section) | `true` : chaque service du widget demande confirmation, même sûr : interrupteurs et boutons *Activer* de ses lignes, consigne du thermostat, boutons de cover et de serrure. `false` ne retire jamais la confirmation d'un service sensible |
 
 **Lignes** (`rows[]`, ainsi que `entities[]` du widget [entities](#widget-entities)) : un id d'entité, ou un objet :
 
@@ -842,7 +859,7 @@ lendemain.
 | Clé | Type | Valeurs | Défaut | Description |
 |---|---|---|---|---|
 | `price` | entité | | — | Capteur de prix (son unité, sinon €/kWh) |
-| `period` | entité | | — | Période en cours ; verte quand elle contient « creuse » / « off-peak », orange sinon |
+| `period` | entité | | — | Période en cours ; verte quand elle contient « creuse » / « off-peak », orange sinon, neutre (contour) si elle est indisponible ou inconnue |
 | `color_today` | entité | | — | Couleur Tempo du jour (`Bleu` / `Blanc` / `Rouge` ou `Blue` / `White` / `Red`) |
 | `color_tomorrow` | entité | | — | Couleur Tempo du lendemain |
 
@@ -865,8 +882,8 @@ Véhicule électrique : anneau de batterie, état de charge, autonomie et sessio
 |---|---|---|---|---|
 | `battery` | entité | | — | Niveau de batterie (%) |
 | `range` | entité | | — | Autonomie |
-| `power` | entité | | — | Puissance de charge (W) |
-| `threshold` | nombre (W) | | `50` | En charge quand `power` dépasse ce seuil |
+| `power` | entité | | — | Puissance de charge, dans l'unité de l'entité (`W`, `kW` ou `MW` ; sans unité = W) ; affichée en W, ou en kW dès 1000 W |
+| `threshold` | nombre (W) | | `50` | En charge quand `power` (ramenée en W) dépasse ce seuil |
 | `plugged` | entité | | — | État de branchement (`on`, `plugged`, `connected`, `true`) |
 | `session_kwh` | entité | | — | Énergie de la session |
 | `session_cost` | entité | | — | Coût de la session |
@@ -893,8 +910,8 @@ avec `color` ou `severity`).
 | Clé | Type | Valeurs | Défaut | Description |
 |---|---|---|---|---|
 | `entity` | entité | | — | Valeur |
-| `min` | nombre | | `0` | Début de l'arc |
-| `max` | nombre | | `100` | Fin de l'arc (l'éditeur propose 9000) |
+| `min` | nombre | décimales permises (pH : `6.5`) | `0` | Début de l'arc |
+| `max` | nombre | décimales permises | `100` | Fin de l'arc (l'éditeur propose 9000) |
 | `unit` | texte | | unité de l'entité | Unité |
 | `decimals` | nombre | | 1 (0 à partir de 100) | Décimales |
 | `severity` | objet | `green`, `yellow`, `red` : nombres | — | Couleur de l'arc selon la valeur, comme la carte Jauge de HA : chaque couleur vaut à partir de sa valeur jusqu'à la suivante (ordre libre, une à trois couleurs) |
@@ -927,8 +944,10 @@ panels:
 ### Widget `entities`
 
 Une liste d'entités ; les lumières, interrupteurs, ventilateurs, humidificateurs et booléens d'entrée ont un
-interrupteur (valeurs seulement dans une fiche) ; les scènes, scripts, boutons et boutons d'entrée ont un bouton *Activer* (`turn_on` / `press`) ; un capteur
-binaire de problème (fuite, fumée, gaz, CO…) à `on` s'affiche en rouge.
+interrupteur, les scènes, scripts et boutons un bouton *Activer* (valeurs seulement dans une fiche) ; un script ou un
+bouton demande confirmation avant de partir (pas une scène, sauf si le widget a `confirm: true`, qui confirme aussi ses
+interrupteurs) ; un capteur binaire de problème (fuite, fumée, gaz, CO…) à
+`on` s'affiche en rouge.
 
 | Clé | Type | Valeurs | Défaut | Description |
 |---|---|---|---|---|
@@ -961,7 +980,7 @@ Un tableau jour / semaine / mois / année, tiré des statistiques à long terme 
 | `name` | texte | | — | En-tête de la colonne |
 | `unit` | texte | | — | Unité sous l'en-tête |
 | `stat` | entité | | — | Capteur cumulatif : variation sur le jour / la semaine / le mois / l'année calendaire, d'après les statistiques de HA |
-| `factor` | nombre | | `1` | Multiplicateur appliqué à `stat` (par exemple `0.001` pour passer de Wh à kWh) |
+| `factor` | nombre | | `1` | Multiplicateur appliqué aux valeurs, avec `stat` comme avec les quatre entités (par exemple `0.001` pour passer de Wh à kWh) |
 | `decimals` | nombre | | `2` | Décimales |
 | `day`, `week`, `month`, `year` | entité | | — | Sans `stat` : une entité par période |
 | `source` | énum | `stat` `entities` | — | Écrit par l'éditeur pour retenir laquelle des deux sources la colonne utilise |
@@ -1007,7 +1026,7 @@ Commande d'un `cover` (volet, store, portail, garage ou porte motorisée) ou d'u
 | Clé | Type | Valeurs | Défaut | Description |
 |---|---|---|---|---|
 | `entity` | entité | un `cover.*` ou `valve.*` | — | Le volet ou la vanne ; les autres domaines sont écartés |
-| `confirm` | booléen | | `true` pour les classes d'appareil `garage`, `gate`, `door` et pour les vannes ; sinon `false` | Confirmation en deux appuis (second appui dans les 4 s) |
+| `confirm` | booléen | | `true` pour les classes d'appareil `garage`, `gate`, `door` et pour les vannes ; sinon `false` | Dialogue de confirmation avant chaque bouton. L'ouverture est toujours confirmée pour une vanne et pour une cover qui n'est pas un volet, store, rideau, auvent ou fenêtre (`false` ne la retire pas) |
 
 Seuls `cover.open_cover`, `cover.stop_cover` et `cover.close_cover` (ou `valve.open_valve`, `valve.stop_valve`,
 `valve.close_valve`) de cette entité sont appelés ; *Stop* est masqué quand l'entité ne le prend pas en charge.
@@ -1031,7 +1050,7 @@ serrure sait ouvrir la porte.
 | Clé | Type | Valeurs | Défaut | Description |
 |---|---|---|---|---|
 | `entity` | entité | un `lock.*` | — | La serrure ; les autres domaines sont écartés |
-| `confirm` | booléen | | déverrouiller et ouvrir seulement | `true` : tous les boutons en deux appuis ; `false` : aucun |
+| `confirm` | booléen | | déverrouiller et ouvrir seulement | `true` : *Verrouiller* est confirmé aussi. *Déverrouiller* et *Ouvrir* sont toujours confirmés (`false` ne le retire pas) |
 
 Seuls `lock.lock`, `lock.unlock` et `lock.open` de cette entité sont appelés (aucun code n'est envoyé : une serrure qui
 en demande un se commande depuis sa fenêtre « plus d'infos »). Rien ne se passe depuis l'aperçu de l'éditeur.
@@ -1049,6 +1068,7 @@ Une entité `climate` : température mesurée, consigne avec −/+ (pas et limit
 | Clé | Type | Valeurs | Défaut | Description |
 |---|---|---|---|---|
 | `entity` | entité | un `climate.*` | — | Thermostat |
+| `confirm` | booléen | | `false` | `true` : chaque −/+ demande confirmation (`climate.set_temperature`) |
 
 ```yaml
 panels:
@@ -1307,7 +1327,7 @@ ambience:
 ```
 
 Éditeur : barre d'outils *Ambiance et animations* › **Ambiance du plan**, puis *Intensité*, **Nord du plan (°)**,
-*Jour et nuit*, *Météo*, *Traces* (durée 0–60 min, pas de 5), *Flux d'énergie*, *Personnes*.
+*Jour et nuit*, *Météo*, *Traces* (durée 0–240 min, pas de 5), *Flux d'énergie*, *Personnes*.
 
 ### Jour et nuit
 
@@ -1390,7 +1410,7 @@ leur direction réelle, avec la distance ou la zone (coordonnées de la maison d
 | `people.entities[].entity` | entité | | — | Une personne |
 | `people.away` | énum | `direction` `zone` `hidden` | `direction` | Absente : sur le bord, dans sa direction, avec la distance ; `zone` : une rangée de puces en bas avec le nom de la zone HA ; `hidden` : non affichée |
 | `people.at_home` | énum | `grouped` `hidden` | `grouped` | À la maison : côte à côte au point `home` ; ou non affichée |
-| `people.avatar` | énum | `picture` `initials` | `picture` | Photo du profil HA (initiales s'il n'y en a pas), ou toujours les initiales |
+| `people.avatar` | énum | `picture` `initials` | `picture` | Photo du profil HA (initiales s'il n'y en a pas, ou si elle n'est pas servie par Home Assistant lui-même), ou toujours les initiales |
 | `people.persons` | objet | `{person.x: {away, at_home, avatar}}` | — | Réglages par personne de `away`, `at_home`, `avatar` (ils priment sur les réglages communs) |
 
 ```yaml
@@ -1560,7 +1580,7 @@ La réaction de la carte au toucher. Sans ces clés, elle se comporte comme avan
 |---|---|---|---|---|
 | `interaction.room_tap` | énum | `room_view` `more_info` `none` | `room_view` | Toucher une pièce : vue de la pièce ; plus d'infos de son entité `tap` (sinon `temperature`) ; rien. Une pièce avec `zoom: false` garde son propre comportement |
 | `interaction.lock_view` | booléen | | `false` | Ni déplacement ni zoom à la molette / au pincement, boutons de zoom masqués ; les touchers fonctionnent toujours |
-| `interaction.reset_after` | nombre (s) | 0–86400 (éditeur : 0–3600, pas de 10) | `0` | Retour au plan entier après ce nombre de secondes sans interaction (vue de la pièce, zoom, fiches fermées, relecture en pause ramenée au direct) ; `0` = jamais |
+| `interaction.reset_after` | nombre (s) | 0–86400 (éditeur : pas de 10) | `0` | Retour au plan entier après ce nombre de secondes sans interaction (vue de la pièce, zoom, fiches fermées, relecture en pause ramenée au direct) ; `0` = jamais |
 
 ```yaml
 interaction:
@@ -1650,7 +1670,45 @@ card_mod:
 ```
 
 Éditeur : l'éditeur de tableau de bord de HA (onglets *Disposition* et *Visibilité*) ; l'éditeur de Maquette les
-conserve à l'enregistrement.
+conserve à l'enregistrement. Un plan importé n'apporte jamais ces clés : la carte garde les siennes.
+
+## Sécurité
+
+Maquette tourne dans l'interface de Home Assistant avec les droits de l'utilisateur connecté. N'importez des plans et des
+modèles que de personnes de confiance ; la carte vous protège tout de même ainsi.
+
+**Les services sensibles sont toujours confirmés.** Chaque service appelé depuis le plan (boutons des pièces, widgets des
+panneaux et des fiches, interrupteurs, *Activer*) est comparé à une liste de services sûrs. Tout autre service ouvre un
+court dialogue qui nomme l'action réelle, le service (`lock.unlock`) et les entités visées, quel que soit le libellé du
+bouton ; les clés de `data` sont montrées, jamais leurs valeurs (un code reste caché). *Annuler* a le focus ; Échap annule.
+
+| Sûrs (sans dialogue) | Sensibles (toujours confirmés) |
+|---|---|
+| `turn_on`, `turn_off`, `toggle` de `light`, `switch`, `fan`, `input_boolean`, `humidifier`, `media_player`, `climate`, `remote`, `automation` ; marche / arrêt d'un chauffe-eau ; réglages des ventilateurs, humidificateurs, climatiseurs, chauffe-eau et lecteurs (vitesse, mode, température, volume, lecture / pause…) | `lock.unlock`, `lock.open` |
+| `scene.turn_on` ; valeurs d'`input_number`, `number`, `input_select`, `select` | `alarm_control_panel.alarm_disarm`, `alarm_trigger` |
+| `cover.close_cover`, `stop_cover` (et inclinaison) ; `valve.close_valve`, `stop_valve` | ouvrir une cover (`open_cover`, `set_cover_position`, `toggle`, inclinaison) sauf si toutes les cibles sont des volets, stores, rideaux, auvents ou fenêtres (`device_class`) ; portes de garage, portails, portes et covers sans classe sont confirmés |
+| `lock.lock` ; `alarm_control_panel.alarm_arm_*` | `valve.open_valve`, `set_valve_position`, `toggle` |
+| `homeassistant.turn_on` / `turn_off` / `toggle` quand toutes les cibles sont dans un domaine sûr ci-dessus ; `homeassistant.update_entity` | `script.*`, `button.press`, `input_button.press`, `automation.trigger`, `homeassistant.restart` / `stop`, `shell_command`, `rest_command`, `notify`… et **tout service absent de la liste des sûrs** |
+
+**`confirm: true` impose la confirmation**, même pour un service sûr, sur tout ce qui en appelle un : boutons des pièces
+(`actions[].confirm`), pastilles, ouvertures et meubles connectés (leur interrupteur allumer / éteindre, dans leur fiche
+et dans la vue de la pièce) et widgets (interrupteurs et *Activer* de leurs lignes, −/+ du thermostat, boutons de cover et
+de serrure). Cas typique : une porte de garage, un portail ou un chauffage commandé par un `switch`. `confirm: false` ne
+retire jamais la confirmation d'un service sensible. `protected: true` (pastilles, ouvertures, meubles) empêche
+d'éteindre l'appareil depuis le plan.
+
+**Vérification à l'import.** *Exporter / importer › Importer* montre d'abord un récapitulatif et n'applique rien avant
+votre accord : services des boutons des pièces (les sensibles marqués), entités commandées par les widgets (cover, lock,
+thermostat, lignes *Activer*), liens *Plus d'infos*, valeurs retirées car invalides (avec leur chemin, par exemple
+`rooms[0].poly`), éléments sans coordonnées valides et clés de tableau de bord du fichier ignorées. Réimporter le plan sans
+changement l'applique directement. Limites : 2 Mo de texte, 200 000 valeurs, 40 niveaux d'imbrication, 5 000 éléments par
+liste ; le YAML est lu sans ses types étendus ; les clés `__proto__`, `constructor` et `prototype` sont écartées. Les
+brouillons et copies gardés dans le navigateur sont relus de la même façon.
+
+**Ce qui n'est jamais dessiné comme du code.** Les textes, noms et états HA sont échappés ; nombres, valeurs énumérées,
+couleurs, icônes et liens sont contrôlés (voir [Conventions](#conventions)) ; tout le HTML construit par la carte ou
+l'éditeur passe par un filtre qui retire scripts, gestionnaires d'événements (`on…`), liens autres que `#…`, `url()` autres
+que `url(#…)` et images qui ne sont pas servies par Home Assistant. La carte ne fait aucune requête hors de Home Assistant.
 
 ## Index des clés
 
@@ -1697,7 +1755,7 @@ Chaque clé publique, par ordre alphabétique, avec les sections qui la document
 | `color_today` | [Widgets](#widgets), [Widget `tariff`](#widget-tariff) |
 | `color_tomorrow` | [Widgets](#widgets), [Widget `tariff`](#widget-tariff) |
 | `columns` | [Widgets](#widgets), [Widget `periods`](#widget-periods) |
-| `confirm` | [Pièces et sous-zones](#pièces-et-sous-zones), [Widgets](#widgets), [Widget `cover`](#widget-cover), [Widget `lock`](#widget-lock) |
+| `confirm` | [Pièces et sous-zones](#pièces-et-sous-zones), [Ouvertures](#ouvertures), [Pastilles d'appareils](#pastilles-dappareils), [Meubles connectés](#meubles-connectés), [Fiches](#fiches), [Widgets](#widgets), [Widget `cover`](#widget-cover), [Widget `lock`](#widget-lock), [Widget `thermostat`](#widget-thermostat), [Sécurité](#sécurité) |
 | `contact` | [Ouvertures](#ouvertures) |
 | `data` | [Pièces et sous-zones](#pièces-et-sous-zones) |
 | `day` | [Widget `periods`](#widget-periods) |

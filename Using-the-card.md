@@ -41,7 +41,8 @@ A tap on a room (its floor or its label) zooms on it and shows only what concern
 - **Header**: "Title › Room", a ← **Whole home** button, and the room's temperature and humidity.
 - **Automatic buttons** (`auto_actions`, on by default): **Turn all off** / **Turn all on** for the room's lights,
   **Open** / **Close** for its shutters, blinds and curtains.
-- **Your buttons** (`actions`): any service, on an entity or on the whole room, with optional two-tap confirmation.
+- **Your buttons** (`actions`): any service, on an entity or on the whole room. Sensitive services are always confirmed
+  in a dialog; `confirm: true` confirms the others too ([Security](Security)).
 - **Scenes** linked to the room's area, as buttons.
 - **Devices**: the badges placed in the room, with a toggle for lights, switches, fans, input booleans and humidifiers.
 - **Openings**: one line per bay, "Open / Closed · shutter 70 %".
@@ -66,7 +67,7 @@ rooms:
         icon: mdi:power
         action: homeassistant.turn_off
         target: room          # the room's area if linked, else the room's entities
-        confirm: true         # two taps
+        confirm: true         # confirmation dialog
       - name: Warm light
         icon: mdi:lightbulb-on
         action: light.turn_on

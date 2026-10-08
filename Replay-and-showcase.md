@@ -31,10 +31,8 @@ people, full-plan alerts and side panels.
 **What is loaded**: `history/history_during_period` for every entity of the plan (two requests), with attributes for
 `cover`, `sun`, `weather`, `person`, `climate` and `media_player`. A longer period means more data to load.
 
-> **Known limitation (0.1.0)**: on a real Home Assistant, attribute values that change without a state change (sun
-> elevation and azimuth, shutter position while the shutter stays `open`, a person's coordinates, wind) can stay at
-> their value of the start of the period during the replay. State changes (open / closed, on / off, home / away, the
-> weather condition…) are replayed.
+Attribute changes are replayed too: sun elevation and azimuth, shutter position, a person's coordinates, wind, set
+points.
 
 ⚙ *Settings › Features › Replay the day*, *Replayed period*, *Starting speed*.
 

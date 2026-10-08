@@ -113,7 +113,7 @@ Editor: select the room › *Right panel* › **Add widget** › *Air › CO₂*
 
 ## Smart lock on the front door
 
-The front door opens a card with the lock; unlocking and opening need two taps. A chip shows when the door is unlocked.
+The front door opens a card with the lock; unlocking and opening are confirmed in a dialog. A chip shows when the door is unlocked.
 
 ```yaml
 openings:
@@ -212,7 +212,7 @@ openings:
         - {type: cover, title: Gate, entity: cover.gate, confirm: true}
 panels:
   right:
-    - {type: cover, title: Garage, entity: cover.garage_door}   # two taps by default for device class garage
+    - {type: cover, title: Garage, entity: cover.garage_door}   # opening confirmed for device class garage
 alerts:
   - {name: Gate left open, entity: cover.gate, state: open, level: warning, when_away: true}
 ```

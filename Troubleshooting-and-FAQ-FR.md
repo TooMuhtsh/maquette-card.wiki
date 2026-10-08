@@ -18,11 +18,13 @@ compagnon).
 
 ### La carte a l'air ancienne après une mise à jour
 Le navigateur a encore l'ancien fichier. Rechargez sans le cache ; pour une installation manuelle, changez l'URL de la
-ressource (`?v=2`). La bannière de la console indique la version réellement chargée.
+ressource (`?v=2`). ⚙ Paramètres (en haut de la fenêtre) et la bannière de la console indiquent la version réellement
+chargée.
 
 ### Quelle version de Home Assistant ?
-2024.1 ou plus récente, comme déclaré à HACS : le domaine `valve` utilisé par le widget `cover` apparaît en 2024.1, et la
-carte s'appuie sur les registres des entités, appareils et pièces et sur le formatage des états de Home Assistant.
+2023.9 ou plus récente, comme déclaré à HACS (la carte utilise le formatage des états de Home Assistant,
+`hass.formatEntityState`). Les vannes (`valve.*` dans un widget `cover`) demandent la 2024.1, où ce domaine apparaît. La
+carte s'appuie aussi sur les registres des entités, appareils et pièces et sur le formatage des états de Home Assistant.
 Navigateurs : Chrome / Edge 111+, Safari 16.4+, Firefox 121+.
 
 ### Les tableaux de bord « Maquette » ne sont pas dans *Ajouter un tableau de bord*
@@ -58,7 +60,8 @@ garder.
 ### Mon import est refusé
 Le texte doit être un plan Maquette (`type: custom:maquette-card`), avec des listes là où des listes sont attendues. Les
 plans écrits avec les anciennes clés françaises (`pieces`, `murs`…) des versions de développement sont refusés :
-convertissez-les d'abord vers les clés anglaises.
+convertissez-les d'abord vers les clés anglaises
+([CHANGELOG › Former French keys](https://github.com/TooMuhtsh/maquette-card/blob/main/CHANGELOG.md#former-french-keys)).
 
 ### Les ouvertures ne sont pas reliées à mes capteurs quand je les trace
 Ils sont cherchés dans la pièce que l'ouverture borde : donnez à la pièce son `area` Home Assistant (ou nommez-la comme la
@@ -103,12 +106,17 @@ animations se mettent en pause quand la carte est hors de l'écran.
 
 ## Entités et widgets
 
-### Un bouton Activer dans une fiche ne fait rien
-En 0.1.0, les lignes de scènes, scripts et boutons dans une fiche ouvrent le plus d'infos au lieu de s'exécuter : mettez-
-les dans un panneau latéral ou le panneau d'une pièce, ou utilisez les `actions` d'une pièce.
+### Une ligne de scène ou de script n'a pas de bouton dans une fiche
+Dans une fiche, les lignes affichent seulement des valeurs (ni interrupteur, ni bouton *Activer*). Mettez scènes, scripts
+et boutons dans un panneau latéral ou le panneau d'une pièce, ou utilisez les `actions` d'une pièce.
+
+### Un dialogue me demande de confirmer
+Le service est sensible (déverrouiller, ouvrir une porte de garage, désarmer, lancer un script…) ou l'élément a
+`confirm: true`. Le dialogue nomme le vrai service et les entités ; voir [Sécurité](Security-FR).
 
 ### Le widget véhicule n'affiche jamais « En charge »
-`power` est comparé en watts à `threshold` (50 par défaut). Avec un capteur en kW, réglez `threshold: 0.05`.
+`power` est converti en watts selon son unité (W, kW ou MW ; sans unité = W) et comparé à `threshold` (50 W par défaut).
+Vérifiez que le capteur a une unité et que `threshold` est en watts.
 
 ### Le tableau des périodes affiche des tirets
 `stat` demande une entité avec des statistiques à long terme (un `state_class` `total` ou `total_increasing`). Sinon,

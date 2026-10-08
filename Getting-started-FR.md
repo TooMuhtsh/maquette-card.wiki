@@ -53,7 +53,7 @@ Pour une pièce en L, utilisez **P** (*Pièce de forme libre*) et cliquez chaque
 avec Entrée. Les espaces extérieurs (terrasse, jardin, balcon) sont des pièces avec **Extérieur** coché : pas de teinte de
 température, mais ils reçoivent la météo. Voir [Dessiner le plan](Drawing-the-plan-FR).
 
-![Tracer une pièce avec R, puis poser une voiture du catalogue](images/editor-draw.gif)
+![Tracer deux pièces avec R, les nommer, puis poser un canapé et un lit](images/draw-your-home.gif)
 
 ![L'éditeur avec une pièce sélectionnée : nom, taille, capteurs](images/editor-room-pc-light.png)
 

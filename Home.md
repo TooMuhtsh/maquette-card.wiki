@@ -9,9 +9,6 @@ their rooms, open windows in red, shutters at their real position, every room ti
 to the devices that use it. You draw the plan right inside your dashboard with a built-in editor: no floor-plan image to
 prepare, no external tool, no YAML to write (but everything is plain YAML if you want it).
 
-> **The first release (0.1.0) is being finalised** and will be published in the
-> [repository](https://github.com/TooMuhtsh/maquette-card) very soon. This wiki documents that version.
-
 ![The demo apartment in the dark theme: tinted rooms, lights, open bay window, energy flows, side panels](images/plan-pc-dark.png)
 
 ## What it does
@@ -24,7 +21,8 @@ prepare, no external tool, no YAML to write (but everything is plain YAML if you
 | **Side panels** | 11 widget types and 65 ready-made widgets: live tariff, EV, gauge, chart tile, thermostat, lock, room climate, day / week / month / year tables from HA statistics… |
 | **Ambience** | Optional: day and night from `sun.sun`, real weather on outdoor areas, fading traces of what just changed, energy flows, people at home or away in their real direction. |
 | **Alerts and replay** | Full-plan alerts (smoke, leak, opening while nobody is home…) and a replay of the last hours of the whole plan. |
-| **Editor** | Walls, rooms, openings, 45 furniture symbols and your own, layers, groups, snapping, undo, templates, Home Assistant area import, YAML / JSON export and import. Admins only. |
+| **Editor** | Walls, rooms, openings, 45 furniture symbols and your own, layers, groups, snapping, undo, templates, Home Assistant area import, *Clean up the plan*, YAML / JSON export and import. Admins only. |
+| **Security** | Sensitive actions (unlock, open a garage, disarm, run a script…) always confirmed in a dialog naming the real service; imports checked before they apply. See [Security](Security). |
 | **Everywhere** | Material Design 3 on top of your HA theme, light and dark, desktop and phone, English and French. |
 
 | Room view | Card on tap | Editor | Phone |
@@ -44,7 +42,7 @@ prepare, no external tool, no YAML to write (but everything is plain YAML if you
 - **Using the card**: [Using the card](Using-the-card) (room view, cards, panels, wall tablet) ·
   [Summary chips and alerts](Summary-chips-and-alerts) · [Ambience](Ambience) · [Replay and showcase](Replay-and-showcase) ·
   [Themes and languages](Themes-and-languages)
-- **Practical**: [Recipes](Recipes) · [Troubleshooting and FAQ](Troubleshooting-and-FAQ) ·
+- **Practical**: [Recipes](Recipes) · [Troubleshooting and FAQ](Troubleshooting-and-FAQ) · [Security](Security) ·
   [Privacy, security and performance](Privacy-security-and-performance)
 - **Reference**: [Configuration reference](Reference) (every key, value and default) · 🇫🇷 [Référence](Reference-FR)
 
@@ -55,9 +53,10 @@ and nothing is ever sent to your devices. See [Getting started › The demo](Get
 
 ## About this wiki
 
-Screenshots come from the demo apartment, in English. Configuration keys are English; the card interface follows your
-Home Assistant profile language (English or French). Changes between versions are listed in `CHANGELOG.md` in the
-repository, published with the code.
+This wiki documents version 0.1.0. Screenshots come from the demo apartment, in English. Configuration keys are
+English; the card interface follows your Home Assistant profile language (English or French). Changes between versions
+are listed in [CHANGELOG.md](https://github.com/TooMuhtsh/maquette-card/blob/main/CHANGELOG.md). The installed version
+is shown at the top of ⚙ Settings in the editor.
 
 Maquette is developed with [Claude Code](https://claude.com/claude-code) under the author's direction (see the README).
 License: MIT.

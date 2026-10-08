@@ -29,7 +29,7 @@ As soon as `ambience` exists (even `ambience: {}`), **day and night** and **trac
 them off. Weather, energy flows and people are off until you set them.
 
 Editor: *Ambience and animations* › **Plan ambience**, then *Intensity*, **Plan north (°)**, *Day and night*,
-*Weather*, *Trails*, *Energy flow*, *People*.
+*Weather*, *Traces*, *Energy flow*, *People*.
 
 ![The Ambience and animations panel](images/ambience-panel-pc-dark.png)
 

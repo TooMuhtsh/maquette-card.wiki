@@ -35,22 +35,20 @@ example on a shared or wall-mounted device). Do not put secrets such as codes in
 | `lovelace/config`, `lovelace/config/save` | Editor save |
 | `/static/mdi/iconList.json` (from Home Assistant) | Icon search in the editor |
 
-- A person's avatar is loaded from its `entity_picture` (normally served by Home Assistant). A card's *More info*
+- A person's avatar is loaded from its `entity_picture` only when Home Assistant serves it (a path starting with `/`);
+  otherwise the initials are shown. A card's *More info*
   button set to a URL opens it in a new tab.
 
 ## What the card can do in your home
 
 Nothing happens without a tap. The services it can call are listed in
-[Entities › Services Maquette can call](Entities#services-maquette-can-call). In short:
+[Entities › Services Maquette can call](Entities#services-maquette-can-call): toggles, the buttons of `cover`, `lock`
+and `thermostat` widgets, *Activate* buttons for scenes, scripts and buttons, and room `actions` (any `domain.service`
+written by an administrator).
 
-- on / off of the element's own entity in a card header (never "off" when `protected`), toggles in side panels and in
-  the room view;
-- the buttons of `cover`, `lock` and `thermostat` widgets, only for the entities configured in those widgets;
-- **Enable** buttons for scenes, scripts and buttons;
-- **room `actions`: any `domain.service`**, with the target and `data` written in the configuration.
-
-Confirmation in two taps is the default for garage, gate and door covers, valves, unlocking and opening a lock; `confirm`
-changes it. Room actions run in one tap unless `confirm: true`.
+Sensitive services (unlock, open a garage door, disarm, run a script, any service not known as safe) always open a
+confirmation dialog naming the real service and entities; `confirm: true` confirms the others too. See
+[Security](Security).
 
 ## Who can do what
 
@@ -61,15 +59,14 @@ changes it. Room actions run in one tap unless `confirm: true`.
 
 ## Imported plans and templates
 
-An imported plan or template is configuration: it can contain room `actions` calling any service, cards, links. **Only
-import plans from people you trust**, read the YAML before importing, and look at the room action buttons before using
-them. Import refuses plans that are not Maquette plans and validates the structure, but it does not review the services
-a plan calls.
+An imported plan or template is configuration: it can contain room buttons, widgets and links. **Only import plans from
+people you trust.** Before anything is applied, the import shows what the plan can control, its links and the values
+removed as invalid; a plan can never run code nor load anything from another site. See [Security › Import check](Security#import-check).
 
 ## Performance
 
-- One file of about 960 KiB (about 290 KiB compressed), loaded once with the dashboard; it contains the card, the editor,
-  both languages and the demo.
+- One file of about 745 KiB (about 230 KiB compressed; the minified file of the release), loaded once with the
+  dashboard; it contains the card, the editor, both languages and the demo.
 - The plan is drawn once, then each Home Assistant update only changes what depends on the entities of the plan.
 - Animations are CSS and SVG, and pause while the card is off screen; weather and energy flows are redrawn only when
   their entity changes.

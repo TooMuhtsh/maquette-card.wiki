@@ -2,15 +2,12 @@
 
 # Installation
 
-> **The first release (0.1.0) is being finalised** and will be published in the
-> [repository](https://github.com/TooMuhtsh/maquette-card) very soon. The steps below are ready for it.
-
 Maquette is a single JavaScript file, `maquette-card.js`: the card, its editor, the English and French texts and the
 demo are all inside. Nothing else to install, no integration, no add-on.
 
 ## Requirements
 
-- **Home Assistant 2024.1 or later** (the version declared to HACS). See [FAQ › Which Home Assistant version?](Troubleshooting-and-FAQ#which-home-assistant-version)
+- **Home Assistant 2023.9 or later** (the version declared to HACS). See [FAQ › Which Home Assistant version?](Troubleshooting-and-FAQ#which-home-assistant-version)
 - A recent browser or the Home Assistant companion app: **Chrome / Edge 111+, Safari 16.4+ (iOS 16.4+), Firefox 121+**
   (the card uses `color-mix()` and `:has()`). Maquette is developed and tested with Chromium-based browsers.
 - To **edit** the plan: a Home Assistant **administrator** account. Other users see the plan but never the editor.
@@ -27,8 +24,8 @@ HACS adds the dashboard resource for you. Updates then show up in HACS like any 
 
 ## Manual installation
 
-1. Download `maquette-card.js` from the assets of the latest release of the repository (GitHub › *Releases*, from
-   0.1.0 on).
+1. Download `maquette-card.js` from the assets of the
+   [latest release](https://github.com/TooMuhtsh/maquette-card/releases/latest) (GitHub › *Releases*).
 2. Copy it to `/config/www/maquette-card.js` (the `www` folder of your configuration; create it if needed, then restart
    Home Assistant once so that `/local/` is served).
 3. **Settings › Dashboards › ⋮ › Resources › Add resource**:
@@ -43,8 +40,9 @@ To update manually, replace the file and change the resource URL to force the br
 
 ## Check that it is loaded
 
-- Open the browser console (F12): a blue **MAQUETTE 0.1.0** banner is printed when the file is loaded. This is also
-  where you read the installed version.
+- In the editor, **⚙ Settings** shows the installed version under its title (*Maquette 0.1.0*), with links to the
+  *Documentation* and to *Report an issue*.
+- The browser console (F12) also prints a blue **MAQUETTE 0.1.0** banner when the file is loaded.
 - In a dashboard, **Add card** lists **Maquette** and **Maquette — demo**.
 - **Settings › Dashboards › Add dashboard** offers **Maquette** (a blank plan) and **Maquette — demo** (in Home
   Assistant versions that list custom dashboard strategies; otherwise add the card to any dashboard).

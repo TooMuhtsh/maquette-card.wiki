@@ -33,10 +33,8 @@ lumières, ambiance, personnes, alertes plein plan et panneaux latéraux.
 pour `cover`, `sun`, `weather`, `person`, `climate` et `media_player`. Une période plus longue veut dire plus de données à
 charger.
 
-> **Limite connue (0.1.0)** : sur un vrai Home Assistant, les valeurs d'attributs qui changent sans changement d'état
-> (élévation et azimut du soleil, position d'un volet qui reste `open`, coordonnées d'une personne, vent) peuvent rester
-> à leur valeur du début de la période pendant le replay. Les changements d'état (ouvert / fermé, allumé / éteint,
-> présent / absent, condition météo…) sont bien rejoués.
+Les changements d'attributs sont rejoués aussi : élévation et azimut du soleil, position des volets, coordonnées des
+personnes, vent, consignes.
 
 ⚙ *Paramètres › Fonctions › Revoir la journée*, *Période revue*, *Vitesse au départ*.
 

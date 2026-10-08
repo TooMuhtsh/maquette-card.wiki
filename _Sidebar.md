@@ -24,6 +24,7 @@
 **Practical**
 - [Recipes](Recipes)
 - [Troubleshooting and FAQ](Troubleshooting-and-FAQ)
+- [Security](Security)
 - [Privacy, security and performance](Privacy-security-and-performance)
 - [Reference](Reference)
 
@@ -37,4 +38,5 @@
 - [Utiliser la carte](Using-the-card-FR) · [Puces et alertes](Summary-chips-and-alerts-FR)
 - [Ambiance](Ambience-FR) · [Revoir la journée](Replay-and-showcase-FR) · [Thèmes et langues](Themes-and-languages-FR)
 - [Recettes](Recipes-FR) · [Dépannage et FAQ](Troubleshooting-and-FAQ-FR)
-- [Vie privée et performances](Privacy-security-and-performance-FR) · [Référence](Reference-FR)
+- [Sécurité](Security-FR) · [Vie privée et performances](Privacy-security-and-performance-FR)
+- [Référence](Reference-FR)

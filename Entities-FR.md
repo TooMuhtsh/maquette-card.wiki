@@ -128,20 +128,21 @@ thermostat, ou un capteur binaire template dans Home Assistant pour le reste.
 - `entity` d'une ouverture : portail ou porte motorisés, leur état donne la couleur de l'ouverture quand il n'y a pas de
   contact.
 - Widget `cover` : état, barre de position, **Ouvrir / Stop / Fermer** (boutons masqués quand `supported_features` ne les
-  prévoit pas). Deux touchers par défaut pour les classes `garage`, `gate`, `door`.
+  prévoit pas). Dialogue de confirmation par défaut pour les classes `garage`, `gate`, `door` (voir [Sécurité](Security-FR)).
 - Vue de pièce : boutons **Ouvrir / Fermer** pour les `cover` de la pièce de classe shade, shutter, blind, curtain, awning
   ou window.
 
 ### valve
 
-Widget `cover` avec `valve.open_valve` / `stop_valve` / `close_valve` ; deux touchers par défaut. Widget prêt à l'emploi
+Widget `cover` avec `valve.open_valve` / `stop_valve` / `close_valve` ; l'ouverture est toujours confirmée. Demande
+Home Assistant 2024.1. Widget prêt à l'emploi
 *Vanne d'arrêt* (Eau).
 
 ### lock
 
 Widget `lock` : état (rouge quand déverrouillée, ouverte ou bloquée), **Déverrouiller** quand elle est verrouillée,
 **Verrouiller** quand elle est déverrouillée, les deux quand l'état est incertain, **Ouvrir** quand la serrure le permet.
-Déverrouiller et Ouvrir demandent deux touchers par défaut. Aucun code n'est jamais envoyé : une serrure qui demande un
+Déverrouiller et Ouvrir sont toujours confirmés dans un dialogue. Aucun code n'est jamais envoyé : une serrure qui demande un
 code se commande depuis son plus d'infos.
 
 ### binary_sensor
@@ -201,8 +202,8 @@ clignote au mouvement ; un toucher ouvre le plus d'infos de la caméra. La carte
 ### scene, script, button, input_button
 
 - Dans les listes des panneaux latéraux : un bouton **Activer** (`scene.turn_on`, `script.turn_on`, `button.press`,
-  `input_button.press`). Dans une fiche, le bouton est affiché mais un toucher ouvre le plus d'infos de l'entité à la place
-  (problème connu de la 0.1.0).
+  `input_button.press`) ; scripts et boutons demandent d'abord confirmation. Dans une fiche, ces lignes affichent
+  seulement leur valeur.
 - Les scènes liées à la pièce Home Assistant d'une pièce apparaissent en boutons dans sa vue de pièce.
 
 ### automation
@@ -243,9 +244,10 @@ La liste complète :
 | `light.turn_on` / `turn_off`, `cover.open_cover` / `close_cover` | Boutons automatiques de la vue de pièce |
 | **n'importe quel** `domaine.service` | Boutons `actions` d'une pièce : le service, les `data` et la cible écrits dans la configuration par un administrateur |
 
-La confirmation (deux touchers) s'applique là où `confirm` est réglé ou vaut true par défaut (`cover` de garage, de
-portail et de porte, vannes, déverrouiller et ouvrir). Les `actions` d'une pièce s'exécutent en un toucher sauf avec
-`confirm: true`.
+Les services sensibles (déverrouiller, ouvrir une porte de garage, un portail ou une vanne, désarmer, lancer un script,
+tout service non reconnu comme sûr) ouvrent toujours un dialogue de confirmation qui nomme le vrai service, quel que soit
+le libellé du bouton. `confirm: true` le demande même pour un service sûr (boutons des pièces, bulles, ouvertures,
+meubles, widgets). Détails : [Sécurité](Security-FR).
 
 ## Pré-remplissage des entités
 

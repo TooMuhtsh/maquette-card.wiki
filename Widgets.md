@@ -42,6 +42,7 @@ narrow screen they stack under the plan. Tablet mode hides them unless `tablet.p
 | `icon` | Header icon (a default per type) |
 | `color` | Accent colour (icon, chart, position bar; the arc of a gauge without `severity`) |
 | `rows` | Extra lines under `tile`, `gauge`, `tariff`, `ev`, `cover`, `lock` and `thermostat` |
+| `confirm` | `true`: every service of the widget asks for confirmation, even a safe one (toggles and *Activate* of its rows, thermostat − / +, cover and lock buttons). See [Security](Security) |
 
 A row (and an item of the `entities` widget) is an entity id or `{entity, name, icon, decimals, unit}`:
 
@@ -51,8 +52,8 @@ rows:
   - {entity: sensor.outdoor_pressure, name: Pressure, icon: mdi:gauge, decimals: 0, unit: hPa}
 ```
 
-On the right of a row: a toggle for light, switch, fan, input_boolean and humidifier (side panels only), an **Enable**
-button for scene, script, button and input_button, otherwise the value (red for a detector that is `on`). A tap on a value
+On the right of a row: a toggle for light, switch, fan, input_boolean and humidifier (side panels only), an **Activate**
+button for scene, script, button and input_button (side panels only; scripts and buttons ask for confirmation), otherwise the value (red for a detector that is `on`). A tap on a value
 opens the more-info. In the editor, widgets render live but a tap selects them instead of acting.
 
 ## Types
@@ -100,7 +101,7 @@ value), else `color`, else green below 60 %, orange below 85 %, red above. The p
 
 ### entities
 
-A list of entities, with toggles and **Enable** buttons (see [rows](#common-keys-and-rows)).
+A list of entities, with toggles and **Activate** buttons (see [rows](#common-keys-and-rows)).
 
 ```yaml
 - type: entities
@@ -128,8 +129,9 @@ Control of a `cover` (shutter, blind, gate, garage door) or a `valve`.
 ![cover](images/widget-cover-gate-pc-light.png)
 
 State, position (`current_position`) with a bar, **Open**, **Stop**, **Close** (each hidden when the entity does not
-support it, all inactive while unavailable). With `confirm`, the first tap arms the button ("Confirm?") and a second tap
-within 4 seconds runs it. Another domain in `entity` is dropped.
+support it, all inactive while unavailable). With `confirm`, each button opens a confirmation dialog naming the
+action and the entity. Opening a valve, a garage door, a gate, a door or a cover without a class is always confirmed
+(`confirm: false` does not remove it). Another domain in `entity` is dropped.
 
 ### lock
 
@@ -137,7 +139,7 @@ within 4 seconds runs it. Another domain in `entity` is dropped.
 - type: lock
   title: Front door
   entity: lock.front_door
-  # confirm: true = every button in two taps; false = none; default = Unlock and Open only
+  # Unlock and Open are always confirmed; confirm: true = Lock too
 ```
 
 ![lock](images/widget-lock-pc-dark.png)
@@ -207,7 +209,7 @@ A day / week / month / year table, from Home Assistant **long-term statistics** 
 ![periods](images/widget-periods-pc-dark.png)
 
 `stat` is a cumulative sensor with statistics (energy, gas, water, cost): each cell is its change over the calendar
-period (`recorder/statistic_during_period`, cached 5 minutes). `factor` (default 1) multiplies `stat` values only;
+period (`recorder/statistic_during_period`, cached 5 minutes). `factor` (default 1) multiplies the values, with `stat` or with the four entities;
 `decimals` defaults to 2. The editor also writes `source: stat | entities`.
 
 ### tariff
@@ -218,7 +220,7 @@ Live electricity price, current period and Tempo colours.
 - type: tariff
   title: Live rate
   price: sensor.kwh_price            # 4 decimals; unit from the entity, else €/kWh
-  period: sensor.tariff_period       # green when it contains "off-peak" (or "creuse"), orange otherwise
+  period: sensor.tariff_period       # green when it contains "off-peak" (or "creuse"), orange otherwise, neutral when unavailable
   color_today: sensor.tempo_today    # Blue / White / Red (or Bleu / Blanc / Rouge)
   color_tomorrow: sensor.tempo_tomorrow
 ```
@@ -234,7 +236,7 @@ Electric vehicle: battery ring, charging state, range and session.
   title: Car
   battery: sensor.ev_battery
   range: sensor.ev_range
-  power: sensor.charger_power        # in W
+  power: sensor.charger_power        # W, kW or MW (converted to W)
   threshold: 50                      # charging above this power (W)
   plugged: binary_sensor.ev_plugged  # on / plugged / connected / true
   session_kwh: sensor.charger_session
@@ -244,7 +246,7 @@ Electric vehicle: battery ring, charging state, range and session.
 ![ev](images/widget-ev-pc-dark.png)
 
 Status: "Charging · 2.28 kW", "Plugged in", "Unplugged" or "Idle". The ring is green while charging, red below 20 %.
-`power` is compared in watts: with a kW sensor, set `threshold` accordingly (e.g. `0.05`).
+`power` is converted to watts from its unit (W, kW or MW; no unit = W) and compared with `threshold` (W).
 
 ### divider
 
@@ -298,7 +300,7 @@ sensible bounds and colours; on insertion its entity fields are filled from your
 | Widget | Type | Settings | Entities looked for |
 |---|---|---|---|
 | Water leaks | entities | | up to 6 binary_sensor dc moisture |
-| Shut-off valve | cover | two taps | a valve |
+| Shut-off valve | cover | confirmed | a valve |
 | Water usage | periods | m³, 2 decimals | sensor dc water (statistics) |
 | Water pressure | gauge | 0–6 bar, red / 1.5 green / 4 yellow | sensor dc pressure in bar, or "water" |
 | Water softener | entities | | "softener" |
@@ -319,8 +321,8 @@ sensible bounds and colours; on insertion its entity fields are filled from your
 | Widget | Type | Settings | Entities looked for |
 |---|---|---|---|
 | Shutter | cover | | cover dc shutter / blind / shade / curtain / awning / window |
-| Gate | cover | two taps for dc gate | cover dc gate, or "gate" |
-| Garage door | cover | two taps for dc garage | cover dc garage, or "garage" |
+| Gate | cover | confirmed for dc gate | cover dc gate, or "gate" |
+| Garage door | cover | confirmed for dc garage | cover dc garage, or "garage" |
 | Windows and doors | entities | | up to 8 binary_sensor dc window / door / opening / garage_door |
 
 **Heating and cooling**
@@ -365,7 +367,7 @@ sensible bounds and colours; on insertion its entity fields are filled from your
 | Pool | entities | | pH, chlorine / ORP, pool temperature |
 | Pool pH | gauge | 6.8–8, yellow / 7.2 green / 7.7 red | sensor dc ph, or "ph" |
 
-**Network and server** (the category chip reads "Grid" in 0.1.0)
+**Network and server**
 
 | Widget | Type | Settings | Entities looked for |
 |---|---|---|---|

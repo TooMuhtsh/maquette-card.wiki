@@ -2,15 +2,12 @@
 
 # Installation
 
-> **La première version (0.1.0) est en cours de finalisation** et sera publiée très bientôt dans le
-> [dépôt](https://github.com/TooMuhtsh/maquette-card). Les étapes ci-dessous sont prêtes pour sa sortie.
-
 Maquette tient en un seul fichier JavaScript, `maquette-card.js` : la carte, son éditeur, les textes français et anglais
 et la démo sont dedans. Rien d'autre à installer : ni intégration, ni module complémentaire.
 
 ## Prérequis
 
-- **Home Assistant 2024.1 ou plus récent** (la version déclarée à HACS). Voir
+- **Home Assistant 2023.9 ou plus récent** (la version déclarée à HACS). Voir
   [FAQ › Quelle version de Home Assistant ?](Troubleshooting-and-FAQ-FR#quelle-version-de-home-assistant-)
 - Un navigateur récent ou l'application compagnon : **Chrome / Edge 111+, Safari 16.4+ (iOS 16.4+), Firefox 121+**
   (la carte utilise `color-mix()` et `:has()`). Maquette est développée et testée avec des navigateurs Chromium.
@@ -29,8 +26,8 @@ HACS ajoute la ressource du tableau de bord. Les mises à jour apparaissent ensu
 
 ## Installation manuelle
 
-1. Télécharger `maquette-card.js` dans les fichiers de la dernière version du dépôt (GitHub › *Releases*, à partir de la
-   0.1.0).
+1. Télécharger `maquette-card.js` dans les fichiers de la
+   [dernière version](https://github.com/TooMuhtsh/maquette-card/releases/latest) du dépôt (GitHub › *Releases*).
 2. Le copier dans `/config/www/maquette-card.js` (le dossier `www` de la configuration ; le créer au besoin, puis
    redémarrer Home Assistant une fois pour que `/local/` soit servi).
 3. **Paramètres › Tableaux de bord › ⋮ › Ressources › Ajouter une ressource** :
@@ -45,8 +42,9 @@ recharger, par exemple `/local/maquette-card.js?v=2`.
 
 ## Vérifier que c'est chargé
 
-- Ouvrir la console du navigateur (F12) : un bandeau bleu **MAQUETTE 0.1.0** s'affiche au chargement du fichier. C'est
-  aussi là qu'on lit la version installée.
+- Dans l'éditeur, **⚙ Paramètres** affiche la version installée sous son titre (*Maquette 0.1.0*), avec les liens
+  *Documentation* et *Signaler un problème*.
+- La console du navigateur (F12) affiche aussi un bandeau bleu **MAQUETTE 0.1.0** au chargement du fichier.
 - Dans un tableau de bord, **Ajouter une carte** propose **Maquette** et **Maquette — démo**.
 - **Paramètres › Tableaux de bord › Ajouter un tableau de bord** propose **Maquette** (un plan vierge) et **Maquette —
   démo** (dans les versions de Home Assistant qui listent les stratégies de tableau de bord personnalisées ; sinon,

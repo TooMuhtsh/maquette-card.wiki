@@ -42,6 +42,7 @@ plan ; sur un écran étroit, ils s'empilent sous le plan. Le mode tablette les 
 | `icon` | Icône de l'en-tête (une par défaut selon le type) |
 | `color` | Couleur d'accent (icône, courbe, barre de position ; l'arc d'une jauge sans `severity`) |
 | `rows` | Lignes supplémentaires sous `tile`, `gauge`, `tariff`, `ev`, `cover`, `lock` et `thermostat` |
+| `confirm` | `true` : chaque service du widget demande confirmation, même sûr (interrupteurs et *Activer* de ses lignes, − / + du thermostat, boutons cover et lock). Voir [Sécurité](Security-FR) |
 
 Une ligne (et un élément du widget `entities`) est un identifiant d'entité ou `{entity, name, icon, decimals, unit}` :
 
@@ -52,7 +53,8 @@ rows:
 ```
 
 À droite d'une ligne : un interrupteur pour light, switch, fan, input_boolean et humidifier (panneaux latéraux seulement),
-un bouton **Activer** pour scene, script, button et input_button, sinon la valeur (en rouge pour un détecteur à `on`). Un
+un bouton **Activer** pour scene, script, button et input_button (panneaux latéraux seulement ; scripts et boutons
+demandent confirmation), sinon la valeur (en rouge pour un détecteur à `on`). Un
 toucher sur une valeur ouvre le plus d'infos. Dans l'éditeur, les widgets s'affichent en direct mais un toucher les
 sélectionne au lieu d'agir.
 
@@ -130,8 +132,9 @@ Commande d'un `cover` (volet, store, portail, porte de garage) ou d'une `valve`.
 ![cover](images/widget-cover-gate-pc-light.png)
 
 État, position (`current_position`) avec une barre, **Ouvrir**, **Stop**, **Fermer** (chacun masqué quand l'entité ne le
-permet pas, tous inactifs quand elle est indisponible). Avec `confirm`, le premier toucher arme le bouton (« Confirmer ? »)
-et un second toucher dans les 4 secondes l'exécute. Une entité d'un autre domaine dans `entity` est écartée.
+permet pas, tous inactifs quand elle est indisponible). Avec `confirm`, chaque bouton ouvre un dialogue de confirmation
+qui nomme l'action et l'entité. Ouvrir une vanne, une porte de garage, un portail, une porte ou une cover sans classe est
+toujours confirmé (`confirm: false` ne le retire pas). Une entité d'un autre domaine dans `entity` est écartée.
 
 ### lock
 
@@ -139,7 +142,7 @@ et un second toucher dans les 4 secondes l'exécute. Une entité d'un autre doma
 - type: lock
   title: Porte d'entrée
   entity: lock.front_door
-  # confirm: true = chaque bouton en deux touchers ; false = aucun ; défaut = Déverrouiller et Ouvrir seulement
+  # Déverrouiller et Ouvrir sont toujours confirmés ; confirm: true = Verrouiller aussi
 ```
 
 ![lock](images/widget-lock-pc-dark.png)
@@ -212,8 +215,8 @@ entités par colonne.
 ![periods](images/widget-periods-pc-dark.png)
 
 `stat` est un capteur cumulatif avec statistiques (énergie, gaz, eau, coût) : chaque case est sa variation sur la période
-calendaire (`recorder/statistic_during_period`, en cache 5 minutes). `factor` (1 par défaut) ne multiplie que les valeurs
-`stat` ; `decimals` vaut 2 par défaut. L'éditeur écrit aussi `source: stat | entities`.
+calendaire (`recorder/statistic_during_period`, en cache 5 minutes). `factor` (1 par défaut) multiplie les valeurs, avec
+`stat` comme avec les quatre entités ; `decimals` vaut 2 par défaut. L'éditeur écrit aussi `source: stat | entities`.
 
 ### tariff
 
@@ -223,7 +226,7 @@ Prix de l'électricité en direct, période en cours et couleurs Tempo.
 - type: tariff
   title: Tarif en direct
   price: sensor.kwh_price            # 4 décimales ; unité de l'entité, sinon €/kWh
-  period: sensor.tariff_period       # vert quand il contient « creuse » (ou « off-peak »), orange sinon
+  period: sensor.tariff_period       # vert quand il contient « creuse » (ou « off-peak »), orange sinon, neutre si indisponible
   color_today: sensor.tempo_today    # Bleu / Blanc / Rouge (ou Blue / White / Red)
   color_tomorrow: sensor.tempo_tomorrow
 ```
@@ -239,7 +242,7 @@ Véhicule électrique : anneau de batterie, état de charge, autonomie et sessio
   title: Voiture
   battery: sensor.ev_battery
   range: sensor.ev_range
-  power: sensor.charger_power        # en W
+  power: sensor.charger_power        # W, kW ou MW (converti en W)
   threshold: 50                      # en charge au-dessus de cette puissance (W)
   plugged: binary_sensor.ev_plugged  # on / plugged / connected / true
   session_kwh: sensor.charger_session
@@ -304,7 +307,7 @@ d'appareil ; les mots sont cherchés dans l'identifiant ou le nom de l'entité (
 | Widget | Type | Réglages | Entités cherchées |
 |---|---|---|---|
 | Fuites d'eau | entities | | jusqu'à 6 binary_sensor dc moisture |
-| Vanne d'arrêt | cover | deux touchers | une vanne (valve) |
+| Vanne d'arrêt | cover | confirmée | une vanne (valve) |
 | Consommation d'eau | periods | m³, 2 décimales | sensor dc water (statistiques) |
 | Pression d'eau | gauge | 0–6 bar, rouge / 1,5 vert / 4 jaune | sensor dc pressure en bar, ou « eau » |
 | Adoucisseur | entities | | « adoucisseur » / « softener » |
@@ -325,8 +328,8 @@ d'appareil ; les mots sont cherchés dans l'identifiant ou le nom de l'entité (
 | Widget | Type | Réglages | Entités cherchées |
 |---|---|---|---|
 | Volet | cover | | cover dc shutter / blind / shade / curtain / awning / window |
-| Portail | cover | deux touchers pour dc gate | cover dc gate, ou « portail » |
-| Porte de garage | cover | deux touchers pour dc garage | cover dc garage, ou « garage » |
+| Portail | cover | confirmé pour dc gate | cover dc gate, ou « portail » |
+| Porte de garage | cover | confirmée pour dc garage | cover dc garage, ou « garage » |
 | Fenêtres et portes | entities | | jusqu'à 8 binary_sensor dc window / door / opening / garage_door |
 
 **Chauffage et clim**

@@ -44,6 +44,7 @@ valid YAML example and where to find it in the built-in editor.
 - [Animation level](#animation-level)
 - [Demo](#demo)
 - [Preserved Home Assistant keys](#preserved-home-assistant-keys)
+- [Security](#security)
 - [Key index](#key-index)
 - [Enumerated values](#enumerated-values)
 
@@ -59,14 +60,19 @@ valid YAML example and where to find it in the built-in editor.
   `marker`, `view_button`, the keys of `interaction`, `tablet` and `room_labels`…), booleans written as text (`"false"`,
   `"no"`, `"off"`, `"0"`, `"true"`, `"yes"`…) are read as booleans; numbers written as text (`"120"`) are accepted for
   coordinates and numbers.
-- **Free values.** Names, entity ids, icons (`mdi:…`), colours (`#rrggbb`, a CSS colour name or `var(--…)`), numbers,
-  coordinates, service `data` and HA states are copied as they are. Only **keys** and **enumerated values** (the
-  *Values* column, listed again under [Enumerated values](#enumerated-values)) are part of the schema.
+- **Free values.** Names, entity ids, icons (`mdi:…`), colours (`#rgb`…`#rrggbbaa`, `rgb()` / `hsl()` with numeric
+  values, a CSS colour name or `var(--…)`), numbers, coordinates, service `data` and HA states are copied as they are.
+  Only **keys** and **enumerated values** (the *Values* column, listed again under [Enumerated values](#enumerated-values))
+  are part of the schema.
+- **Checked values.** Everything that ends up in the drawing is checked when the configuration is read: coordinates and
+  numbers must be finite numbers (a point keeps only its `x` and `y`), enumerated values must be known, colours and icons
+  must have the formats above. An invalid value is removed (never an error) with one warning in the browser console
+  (`maquette-card : invalid value(s) removed: …`); texts are always shown as text. See [Security](#security).
 - **Unknown keys.** A key that is not in this page is ignored with a warning in the browser console
   (`maquette-card : unknown key « … » (ignored)`); an enumerated value written with its former French name gives
   `maquette-card : unknown value « … » for « … » (ignored)`. Each warning is shown once per page. A configuration written
   with the former French keys of the development versions (`pieces` without `rooms`) is refused with a message asking to
-  convert it to the English keys.
+  convert it to the English keys ([CHANGELOG › Former French keys](https://github.com/TooMuhtsh/maquette-card/blob/main/CHANGELOG.md#former-french-keys)).
 - **Omitted keys** use the default shown. *—* means “absent / not set”. The editor removes a key whose value is put
   back to its default, so saved YAML stays minimal.
 - **Common element keys.** Rooms, openings, badges, texts and furniture also take `hidden`, `level` and `group`
@@ -192,6 +198,8 @@ Editor: ⚙ Settings. Every field, its key and its range:
 
 A setting put back to its default is removed from the YAML; a number out of range is refused. Help texts are behind the
 ⓘ buttons.
+Under the dialog title: the installed version (*Maquette 0.1.0*), a *Documentation* link and *Report an issue*
+(the repository's issues).
 
 ## Rooms and sub-areas
 
@@ -226,10 +234,10 @@ A room is a polygon with optional temperature and humidity sensors; tapping it o
 |---|---|---|---|---|
 | `name` | string | | — | Button label |
 | `icon` | icon | | — | Button icon |
-| `action` | string | `domain.service` | — | Service called (e.g. `scene.turn_on`, `light.turn_off`) |
+| `action` | string | `domain.service` | — | Service called (e.g. `scene.turn_on`, `light.turn_off`). A [sensitive service](#security) always asks for confirmation |
 | `target` | entity / enum | an entity id, or `room` | — | Target entity; `room` = the whole room (its HA `area` if linked, else the room's entities of that domain) |
 | `data` | object | | `{}` | Service data, copied as is |
-| `confirm` | bool | | `false` | Two-tap confirmation |
+| `confirm` | bool | | `false` | `true`: a confirmation dialog even for a safe service. A sensitive service is confirmed anyway |
 
 ```yaml
 rooms:
@@ -331,9 +339,10 @@ Windows, doors and gates drawn on a wall segment, with their contact, shutter or
 | `animation` | enum / object | see [Animations](#animations) | `animations.opening` | This opening's animation while open |
 | `shutter_animation` | enum / object | see [Animations](#animations) | `animations.shutter` | Its shutter's animation while moving |
 | `tap` | enum | `card` `more_info` `none` | `card` with a `card`, else more-info | What a tap does, see [Cards](#cards) |
-| `protected` | bool | | `false` | No “off” switch in its card |
+| `protected` | bool | | `false` | No “off” from the plan: no “off” switch in its card, switch greyed out while on in the room view |
+| `confirm` | bool | | `false` | `true`: its on / off switch (card, room view) asks for confirmation, even for a safe service (e.g. a garage door driven by a `switch`) |
 | `card` | object / list | | — | Its [card](#cards) |
-| `hidden` | bool | | `false` | Hidden in the view |
+| `hidden` | bool | | `false` | Hidden in the view (and left out of the room view) |
 | `level` | number | | `0` | Order inside the Openings layer |
 | `group` | string | group `id` | — | Editor group |
 
@@ -392,7 +401,7 @@ halo, animation and card.
 | `pos` | `[x, y]` | | required | Position. A badge without a valid `pos` is ignored |
 | `icon` | icon | | `mdi:circle` | Icon |
 | `name` | string | | entity name | Tooltip, lists, card header |
-| `color` | colour | | HA active-state colour (`--state-active-color`) | Colour when active |
+| `color` | colour | | HA active state colour (`--state-active-color`, else yellow) | Colour when active |
 | `light_color` | bool | | guessed from `color` | The colour is light: the icon is drawn dark when active |
 | `halo` | number (cm) / bool | | — | Light halo radius while active; `true` = 130 |
 | `room` | string | a room `name` | — | Clip the halo to this room |
@@ -402,13 +411,14 @@ halo, animation and card.
 | `threshold` | number | | — | Active when the active value is above this number. Without it: active for `on`, `open`, `opening`, `closing`, `playing`, `heating`, `cooling`, `cleaning`, `detected`, `home` |
 | `value` | entity | | — | Numeric value shown in the badge |
 | `attribute` | attribute | | — | Show this attribute of `entity` as the value (wins over `value`) |
-| `unit` | string | | entity unit (`value` only) | Unit after the value (written as is, e.g. `" °C"`); with `attribute`, only this unit is shown |
-| `decimals` | number | | `0` | Decimals of `value` (with `attribute`: at most 1) |
+| `unit` | string | | entity unit | Unit after the value (written as is, e.g. `" °C"`) |
+| `decimals` | number | 0–6 | `0` (`attribute`: 1) | Decimals of `value`, or of a numeric `attribute` |
 | `tap` | enum | `card` `more_info` `none` | `card` with a `card`, else more-info | See [Cards](#cards) |
-| `protected` | bool | | `false` | No “off” switch in its card |
+| `protected` | bool | | `false` | No “off” from the plan: no “off” switch in its card, switch greyed out while on in the room view |
+| `confirm` | bool | | `false` | `true`: its on / off switch (card, room view) asks for confirmation, even for a safe service (e.g. a garage door driven by a `switch`) |
 | `card` | object / list | | — | Its [card](#cards) |
 | `animation` | enum / object | see [Animations](#animations) | `animations.light`, `.alert` or `.badge` | Animation while active |
-| `hidden` | bool | | `false` | Hidden in the view (still counted, still in the room view and lists) |
+| `hidden` | bool | | `false` | Hidden in the view and in the room view (still counted in the summary chips) |
 | `level` | number | | `0` | Order inside the Devices layer |
 | `group` | string | group `id` | — | Editor group |
 
@@ -513,7 +523,7 @@ Top-view symbols. Plain furniture never catches clicks in the view; furniture wi
 | `hidden` | bool | | `false` | Hidden in the view |
 | `level` | number | | `0` (`-1` for `rug` and `area`) | Order inside the Furniture layer |
 | `group` | string | group `id` | — | Editor group |
-| `entity`, `value`, `active`, `active_attribute`, `threshold`, `attribute`, `unit`, `decimals`, `color`, `tap`, `protected`, `card`, `animation` | | | | See [Connected furniture](#connected-furniture) |
+| `entity`, `value`, `active`, `active_attribute`, `threshold`, `attribute`, `unit`, `decimals`, `color`, `tap`, `protected`, `confirm`, `card`, `animation` | | | | See [Connected furniture](#connected-furniture) |
 
 ```yaml
 furniture:
@@ -649,6 +659,7 @@ badge, and a tap target that opens its card or more-info. Same keys and meaning 
 | `tint` | bool | | `true` | `false` = coloured only when active |
 | `tap` | enum | `card` `more_info` `none` | `card` with a `card`, `more_info` with an entity or value, else `none` | What a tap does |
 | `protected` | bool | | `false` | No “off” switch in its card (fridge, freezer…) |
+| `confirm` | bool | | `false` | `true`: its card's on / off switch asks for confirmation, even for a safe service |
 | `card` | object / list | | — | Its [card](#cards) |
 | `animation` | enum / object | see [Animations](#animations) | `animations.furniture` | Animation while active; `shape: outline` follows its outline |
 
@@ -692,14 +703,17 @@ on / off switch, *More info* ⓘ button, ✕ to close) and a stack of [widgets](
 | `card` | object / list | | — | The card; a plain list is read as its `widgets` |
 | `card.title` | string | | element name | Card title |
 | `card.widgets` | list | [widgets](#widgets) | `[]` | Widgets, in order (same types and keys as panels) |
-| `card.more_info` | entity / path / URL / `false` | | main entity | What the header's *More info* ⓘ button does: an entity opens its HA more-info, a dashboard path (`/lovelace/energy`) navigates to it, a URL (`https://…`) opens in a new tab, `false` hides the button |
+| `card.more_info` | entity / path / URL / `false` | | main entity | What the header's *More info* ⓘ button does: an entity opens its HA more-info, a dashboard path (`/lovelace/energy`, not `//…`) navigates to it, a URL (`http://…` or `https://…`) opens in a new tab, `false` (or `none`) hides the button. Any other link (`javascript:`, `data:`…) is removed |
 | `tap` | enum | `card` `more_info` `none` | `card` when there is a card | `card` opens the card, `more_info` the HA more-info of the main entity, `none` does nothing |
 | `protected` | bool | | `false` | Never show the “off” switch (a “Turn back on” button only when it is off) |
+| `confirm` | bool | | `false` | The on / off switch asks for confirmation, even for a safe service (the widgets of the card have their own `confirm`) |
 
-The on / off switch only appears for `switch`, `light`, `fan`, `input_boolean` and `humidifier` entities. Inside a
-card, rows show values (no toggles). The services a card can call are the element's own `turn_on` / `turn_off` and the
-buttons of its [cover](#widget-cover), [lock](#widget-lock) and [thermostat](#widget-thermostat) widgets. Scene, script
-and button rows show an *Enable* button, but in 0.1.0 a tap on it inside a card opens the more-info instead.
+The on / off switch only appears for `switch`, `light`, `fan`, `input_boolean` and `humidifier` entities. Inside a card,
+rows show values (no toggles, no *Activate* button). The services a card can call are: the element's own `turn_on` /
+`turn_off` (the switch; never `turn_off` when `protected`), and the buttons of its [cover](#widget-cover) (open / stop /
+close a cover or a valve), [lock](#widget-lock) (lock / unlock / open) and [thermostat](#widget-thermostat)
+(`climate.set_temperature`) widgets. Sensitive ones (unlock, open a garage door…) always ask for confirmation, see
+[Security](#security).
 `card.more_info` also accepts `none` (same as `false`).
 
 ```yaml
@@ -761,10 +775,11 @@ type adds its own (one key always means the same thing).
 | Key | Type | Values | Default | Description |
 |---|---|---|---|---|
 | `type` | enum | `tariff` `ev` `gauge` `tile` `entities` `periods` `divider` `cover` `lock` `thermostat` `climate` | required | Widget type |
-| `title` | string | | — | Header title (`cover`, `lock`, `thermostat`: entity name) |
+| `title` | string | | — | Header title (`tile`, `gauge`, `cover`, `lock`, `thermostat`: entity name by default) |
 | `icon` | icon | | per type | Header icon |
 | `color` | colour | | — | Accent colour (`gauge`: arc colour) |
 | `rows` | list | | — | Extra lines under `tile`, `gauge`, `tariff`, `ev`, `cover`, `lock` and `thermostat`, see below |
+| `confirm` | bool | | `false` (`cover`, `lock`: see their section) | `true`: every service of the widget asks for confirmation, even a safe one: switches and *Activate* buttons of its rows, thermostat set point, cover and lock buttons. `false` never skips the confirmation of a sensitive service |
 
 **Rows** (`rows[]`, also `entities[]` of the [entities](#widget-entities) widget): an entity id, or an object:
 
@@ -799,7 +814,7 @@ Live electricity price, current period (peak / off-peak) and Tempo colours of to
 | Key | Type | Values | Default | Description |
 |---|---|---|---|---|
 | `price` | entity | | — | Price sensor (unit, else €/kWh) |
-| `period` | entity | | — | Current period; green when it contains “creuse” / “off-peak”, orange otherwise |
+| `period` | entity | | — | Current period; green when it contains “creuse” / “off-peak”, orange otherwise, neutral (outline) when unavailable or unknown |
 | `color_today` | entity | | — | Tempo colour of today (`Bleu` / `Blanc` / `Rouge` or `Blue` / `White` / `Red`) |
 | `color_tomorrow` | entity | | — | Tempo colour of tomorrow |
 
@@ -822,8 +837,8 @@ Electric vehicle: battery ring, charging state, range and charging session.
 |---|---|---|---|---|
 | `battery` | entity | | — | Battery level (%) |
 | `range` | entity | | — | Range |
-| `power` | entity | | — | Charging power (W) |
-| `threshold` | number (W) | | `50` | Charging when `power` is above |
+| `power` | entity | | — | Charging power, in the entity's unit (`W`, `kW` or `MW`; no unit = W); shown in W, or kW from 1000 W |
+| `threshold` | number (W) | | `50` | Charging when `power` (converted to W) is above |
 | `plugged` | entity | | — | Plugged state (`on`, `plugged`, `connected`, `true`) |
 | `session_kwh` | entity | | — | Energy of the session |
 | `session_cost` | entity | | — | Cost of the session |
@@ -850,8 +865,8 @@ A value on an arc between a minimum and a maximum (green, then orange from 60 %,
 | Key | Type | Values | Default | Description |
 |---|---|---|---|---|
 | `entity` | entity | | — | Value |
-| `min` | number | | `0` | Start of the arc |
-| `max` | number | | `100` | End of the arc (the editor proposes 9000) |
+| `min` | number | decimals allowed (pH: `6.5`) | `0` | Start of the arc |
+| `max` | number | decimals allowed | `100` | End of the arc (the editor proposes 9000) |
 | `unit` | string | | entity unit | Unit |
 | `decimals` | number | | 1 (0 at 100 and above) | Decimals |
 | `severity` | object | `green`, `yellow`, `red`: numbers | — | Arc colour by value, like the HA gauge card: each colour applies from its value up to the next one (any order, any of the three) |
@@ -883,9 +898,9 @@ panels:
 
 ### Widget: entities
 
-A list of entities; lights, switches, fans, humidifiers and input booleans get a toggle (values only inside a card);
-scenes, scripts, buttons and input buttons get an *Enable* button (`turn_on` / `press`); a problem binary sensor (leak, smoke, gas, CO…) that is `on` shows in
-red.
+A list of entities; lights, switches, fans, humidifiers and input booleans get a toggle, scenes, scripts and buttons an
+*Activate* button (values only inside a card); a script or a button asks for confirmation before it runs (a scene does
+not, unless the widget has `confirm: true`, which confirms its toggles too); a problem binary sensor (leak, smoke, gas, CO…) that is `on` shows in red.
 
 | Key | Type | Values | Default | Description |
 |---|---|---|---|---|
@@ -918,7 +933,7 @@ A day / week / month / year table, from HA long-term statistics or from four ent
 | `name` | string | | — | Column header |
 | `unit` | string | | — | Unit under the header |
 | `stat` | entity | | — | Cumulative sensor: change over the calendar day / week / month / year from HA statistics |
-| `factor` | number | | `1` | Multiplier applied to `stat` (e.g. `0.001` for Wh → kWh) |
+| `factor` | number | | `1` | Multiplier applied to the values, with `stat` or with the four entities (e.g. `0.001` for Wh → kWh) |
 | `decimals` | number | | `2` | Decimals |
 | `day`, `week`, `month`, `year` | entity | | — | Without `stat`: one entity per period |
 | `source` | enum | `stat` `entities` | — | Written by the editor to remember which of the two the column uses |
@@ -964,7 +979,7 @@ position bar, *Open* / *Stop* / *Close*.
 | Key | Type | Values | Default | Description |
 |---|---|---|---|---|
 | `entity` | entity | a `cover.*` or `valve.*` | — | The cover or valve; other domains are dropped |
-| `confirm` | bool | | `true` for device class `garage`, `gate`, `door` and for valves; else `false` | Two-tap confirmation (second tap within 4 s) |
+| `confirm` | bool | | `true` for device class `garage`, `gate`, `door` and for valves; else `false` | Confirmation dialog before each button. Opening is always confirmed for a valve and for a cover that is not a shutter, blind, curtain, awning or window (`false` does not remove it) |
 
 Only `cover.open_cover`, `cover.stop_cover` and `cover.close_cover` (or `valve.open_valve`, `valve.stop_valve`,
 `valve.close_valve`) of this entity are ever called; *Stop* is hidden when the entity does not support it.
@@ -987,7 +1002,7 @@ both when the state is uncertain (jammed, moving, unknown) — plus *Open* when 
 | Key | Type | Values | Default | Description |
 |---|---|---|---|---|
 | `entity` | entity | a `lock.*` | — | The lock; other domains are dropped |
-| `confirm` | bool | | unlock and open only | `true`: every button needs two taps; `false`: none |
+| `confirm` | bool | | unlock and open only | `true`: *Lock* is confirmed too. *Unlock* and *Open* are always confirmed (`false` does not remove it) |
 
 Only `lock.lock`, `lock.unlock` and `lock.open` of this entity are ever called (no code is sent: a lock that needs one is
 operated from its more-info). Nothing happens from the editor's preview.
@@ -1005,6 +1020,7 @@ A `climate` entity: measured temperature, set point with −/+ (device step and 
 | Key | Type | Values | Default | Description |
 |---|---|---|---|---|
 | `entity` | entity | a `climate.*` | — | Thermostat |
+| `confirm` | bool | | `false` | `true`: each −/+ asks for confirmation (`climate.set_temperature`) |
 
 ```yaml
 panels:
@@ -1260,7 +1276,7 @@ ambience:
 ```
 
 Editor: toolbar *Ambience and animations* › **Plan ambience**, then *Intensity*, **Plan north (°)**, *Day and night*,
-*Weather*, *Trails* (duration 0–60 min, step 5), *Energy flow*, *People*.
+*Weather*, *Traces* (duration 0–240 min, step 5), *Energy flow*, *People*.
 
 ### Day and night
 
@@ -1342,7 +1358,7 @@ distance or zone (HA home coordinates + `north`).
 | `people.entities[].entity` | entity | | — | A person |
 | `people.away` | enum | `direction` `zone` `hidden` | `direction` | Away: on the edge in their direction with the distance; `zone`: a row of chips along the bottom with the HA zone name; `hidden`: not shown |
 | `people.at_home` | enum | `grouped` `hidden` | `grouped` | At home: side by side at `home`; or not shown |
-| `people.avatar` | enum | `picture` `initials` | `picture` | HA profile picture (initials when there is none), or always initials |
+| `people.avatar` | enum | `picture` `initials` | `picture` | HA profile picture (initials when there is none, or when it is not served by Home Assistant itself), or always initials |
 | `people.persons` | object | `{person.x: {away, at_home, avatar}}` | — | Per-person overrides of `away`, `at_home`, `avatar` (they win over the shared ones) |
 
 ```yaml
@@ -1512,7 +1528,7 @@ How the card reacts to touch. Without these keys it behaves as before. Never app
 |---|---|---|---|---|
 | `interaction.room_tap` | enum | `room_view` `more_info` `none` | `room_view` | Tapping a room: room view; more-info of its `tap` entity (else `temperature`); nothing. A room with `zoom: false` keeps its own behaviour |
 | `interaction.lock_view` | bool | | `false` | No panning nor wheel / pinch zoom, zoom buttons hidden; taps still work |
-| `interaction.reset_after` | number (s) | 0–86400 (editor: 0–3600, step 10) | `0` | Back to the whole plan after this many seconds without interaction (room view, zoom, cards closed, paused replay back to live); `0` = never |
+| `interaction.reset_after` | number (s) | 0–86400 (editor: step 10) | `0` | Back to the whole plan after this many seconds without interaction (room view, zoom, cards closed, paused replay back to live); `0` = never |
 
 ```yaml
 interaction:
@@ -1598,7 +1614,45 @@ card_mod:
   style: "ha-card {border-radius: 24px}"
 ```
 
-Editor: the HA dashboard editor (*Layout* and *Visibility* tabs); kept by the Maquette editor on save.
+Editor: the HA dashboard editor (*Layout* and *Visibility* tabs); kept by the Maquette editor on save. An imported plan
+never brings these keys: the card keeps its own.
+
+## Security
+
+Maquette runs in your Home Assistant frontend with the rights of the logged-in user. Import plans and templates only from
+people you trust; the card still protects you as follows.
+
+**Sensitive services are always confirmed.** Every service called from the plan (room buttons, widgets in panels and cards,
+switches, *Activate*) is checked against a list of safe services. Any other service opens a short dialog that names the
+real action, the service (`lock.unlock`) and the target entities, whatever the button's label says; the keys of `data`
+are shown, never their values (a code stays hidden). *Cancel* has the focus; Escape cancels.
+
+| Safe (no dialog) | Sensitive (always confirmed) |
+|---|---|
+| `turn_on`, `turn_off`, `toggle` of `light`, `switch`, `fan`, `input_boolean`, `humidifier`, `media_player`, `climate`, `remote`, `automation`; water heater on / off; fan, humidifier, climate, water heater and media player settings (speed, mode, temperature, volume, play / pause…) | `lock.unlock`, `lock.open` |
+| `scene.turn_on`; `input_number`, `number`, `input_select`, `select` values | `alarm_control_panel.alarm_disarm`, `alarm_trigger` |
+| `cover.close_cover`, `stop_cover` (and tilt); `valve.close_valve`, `stop_valve` | opening a cover (`open_cover`, `set_cover_position`, `toggle`, tilt) unless every target is a shutter, blind, curtain, awning or window (`device_class`); garage doors, gates, doors and covers without a class are confirmed |
+| `lock.lock`; `alarm_control_panel.alarm_arm_*` | `valve.open_valve`, `set_valve_position`, `toggle` |
+| `homeassistant.turn_on` / `turn_off` / `toggle` when every target is in a safe domain above; `homeassistant.update_entity` | `script.*`, `button.press`, `input_button.press`, `automation.trigger`, `homeassistant.restart` / `stop`, `shell_command`, `rest_command`, `notify`… and **any service not listed as safe** |
+
+**`confirm: true` forces the confirmation**, even for a safe service, on anything that calls one: room buttons
+(`actions[].confirm`), badges, openings and connected furniture (their on / off switch, in their card and in the room
+view) and widgets (switches and *Activate* of their rows, thermostat −/+, cover and lock buttons). Typical case: a garage
+door, a gate or a heater driven by a `switch`. `confirm: false` never removes the confirmation of a sensitive service.
+`protected: true` (badges, openings, furniture) keeps the device from being turned off from the plan.
+
+**Import check.** *Export / import › Import* first shows a summary and applies nothing until you confirm: the services of
+the room buttons (sensitive ones marked), the entities controlled by widgets (cover, lock, thermostat, *Activate* rows),
+the *More info* links, the values removed as invalid (with their path, e.g. `rooms[0].poly`), elements without valid
+coordinates, and the dashboard keys of the file that are ignored. Re-importing the plan unchanged applies it directly.
+Limits: 2 MB of text, 200,000 values, 40 levels of nesting, 5,000 items per list; YAML is read without its extended
+types; `__proto__`, `constructor` and `prototype` keys are dropped. Drafts and copies kept in the browser are read back the
+same way.
+
+**What is never drawn as code.** Texts, names and HA states are escaped; numbers, enumerated values, colours, icons and links
+are checked (see [Conventions](#conventions)); every piece of HTML the card or the editor builds goes through a filter
+that removes scripts, event handlers (`on…`), links other than `#…`, `url()` other than `url(#…)`, and pictures not served
+by Home Assistant. The card makes no request outside Home Assistant.
 
 ## Key index
 
@@ -1645,7 +1699,7 @@ Every public key, alphabetically, with the sections that document it.
 | `color_today` | [Widgets](#widgets), [Widget: tariff](#widget-tariff) |
 | `color_tomorrow` | [Widgets](#widgets), [Widget: tariff](#widget-tariff) |
 | `columns` | [Widgets](#widgets), [Widget: periods](#widget-periods) |
-| `confirm` | [Rooms and sub-areas](#rooms-and-sub-areas), [Widgets](#widgets), [Widget: cover](#widget-cover), [Widget: lock](#widget-lock) |
+| `confirm` | [Rooms and sub-areas](#rooms-and-sub-areas), [Openings](#openings), [Device badges](#device-badges), [Connected furniture](#connected-furniture), [Cards](#cards), [Widgets](#widgets), [Widget: cover](#widget-cover), [Widget: lock](#widget-lock), [Widget: thermostat](#widget-thermostat), [Security](#security) |
 | `contact` | [Openings](#openings) |
 | `data` | [Rooms and sub-areas](#rooms-and-sub-areas) |
 | `day` | [Widget: periods](#widget-periods) |

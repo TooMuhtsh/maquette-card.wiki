@@ -51,7 +51,7 @@ For an L-shaped room use **P** (*Freeform room*) and click every corner; close t
 Enter. Outdoor spaces (terrace, garden, balcony) are rooms with **Outdoor** ticked: no temperature tint, but they receive
 the weather. See [Drawing the plan](Drawing-the-plan).
 
-![Drawing a room with R, then placing a car from the catalogue](images/editor-draw.gif)
+![Drawing two rooms with R, naming them, then placing a sofa and a bed](images/draw-your-home.gif)
 
 ![Editor with a room selected: name, size, sensors](images/editor-room-pc-light.png)
 

@@ -189,7 +189,7 @@ panel has **Hide in view** and **Bring to front / Send to back** (order in its l
 ![A badge panel](images/editor-badge-pc-light.png)
 
 **Card section** (opening, badge, furniture): *On tap, in view* (default, open its card, more info, nothing),
-**Protected**, card title, *"More info" button*, its widgets, **Add widget**, **Fill from device** (a preview of
+**Protected**, **Always ask for confirmation** (on / off confirmed, see [Security](Security)), card title, *"More info" button*, its widgets, **Add widget**, **Fill from device** (a preview of
 suggested widgets from the same device, then **Add** or **Replace card**), **Save card as template**. While the element
 is selected, the right column shows its real card.
 
@@ -266,7 +266,10 @@ The **Export / import** button shows the whole plan in YAML or JSON (English key
 - **Previous versions**: **Load** puts a saved version in the text box, then **Import**.
 
 Import checks the structure (lists, room outlines) and refuses plans written with the former French keys (`pieces`,
-`murs`…). Only import plans from people you trust: see [Privacy, security and performance](Privacy-security-and-performance).
+`murs`…). A plan that differs from the current one first shows **Check before importing**: the services of its room
+buttons (sensitive ones marked), the entities its widgets control, its links, the values removed as invalid and the
+dashboard keys ignored; nothing is applied until you click **Import**. Only import plans from people you trust: see
+[Security › Import check](Security#import-check).
 
 ## Layers panel
 
@@ -290,6 +293,9 @@ people at home to place them.
 **People on the plan** (when people are shown), **Device badges**, **Interaction**. Changes are previewed live and can
 be undone; a setting put back to its default is removed from the YAML; a number out of range is refused. The full list
 of fields and keys is in [Reference › Global settings](Reference#global-settings).
+
+Under the title: the installed version (*Maquette 0.1.0*) and two links, **Documentation** (the repository's README) and
+**Report an issue** (its issues). Give the version when you report a problem.
 
 ![Settings, General tab](images/settings-general-pc-dark.png)
 

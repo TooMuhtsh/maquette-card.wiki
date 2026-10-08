@@ -201,7 +201,7 @@ sont derrière ⓘ.
 ![Le panneau d'une pastille](images/editor-badge-pc-light.png)
 
 **Section Fiche** (ouverture, pastille, meuble) : *Au toucher, en vue* (par défaut, ouvrir sa fiche, plus d'infos, rien),
-**Protégé**, titre de la fiche, *Bouton « Plus d'infos »*, ses widgets, **Ajouter un widget**, **Remplir depuis
+**Protégé**, **Toujours demander confirmation** (marche / arrêt confirmés, voir [Sécurité](Security-FR)), titre de la fiche, *Bouton « Plus d'infos »*, ses widgets, **Ajouter un widget**, **Remplir depuis
 l'appareil** (un aperçu des widgets proposés depuis le même appareil, puis **Ajouter** ou **Remplacer la fiche**),
 **Enregistrer la fiche comme modèle**. Tant que l'élément est sélectionné, la colonne de droite montre sa vraie fiche.
 
@@ -282,8 +282,10 @@ tableau de bord) :
 - **Versions précédentes** : **Charger** met une version enregistrée dans la zone de texte, puis **Importer**.
 
 L'import vérifie la structure (listes, contours des pièces) et refuse les plans écrits avec les anciennes clés françaises
-(`pieces`, `murs`…). N'importez que des plans de personnes de confiance : voir
-[Vie privée, sécurité et performances](Privacy-security-and-performance-FR).
+(`pieces`, `murs`…). Un plan différent du plan actuel affiche d'abord **Vérifier avant d'importer** : les services de ses
+boutons de pièce (les sensibles marqués), les entités que ses widgets commandent, ses liens, les valeurs retirées car
+invalides et les clés du tableau de bord ignorées ; rien n'est appliqué avant un clic sur **Importer**. N'importez que des
+plans de personnes de confiance : voir [Sécurité › Vérification à l'import](Security-FR#vérification-à-limport).
 
 ## Panneau Calques
 
@@ -309,6 +311,9 @@ glissez les avatars des personnes présentes pour les placer.
 **Interaction**. Les changements sont prévisualisés en direct et annulables ; un réglage remis à sa valeur par défaut sort
 du YAML ; un nombre hors bornes est refusé. La liste complète des champs et des clés est dans
 [Référence › Réglages généraux](Reference-FR#réglages-généraux).
+
+Sous le titre : la version installée (*Maquette 0.1.0*) et deux liens, **Documentation** (le README du dépôt) et
+**Signaler un problème** (ses issues). Indiquez la version quand vous signalez un problème.
 
 ![Paramètres, onglet Général](images/settings-general-pc-dark.png)
 

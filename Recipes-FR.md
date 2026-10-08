@@ -119,7 +119,7 @@ Home Assistant est pris.
 
 ## Serrure connectée sur la porte d'entrée
 
-La porte d'entrée ouvre une fiche avec la serrure ; déverrouiller et ouvrir demandent deux touchers. Une puce s'affiche
+La porte d'entrée ouvre une fiche avec la serrure ; déverrouiller et ouvrir sont confirmés dans un dialogue. Une puce s'affiche
 quand la porte est déverrouillée.
 
 ```yaml
@@ -222,7 +222,7 @@ openings:
         - {type: cover, title: Portail, entity: cover.gate, confirm: true}
 panels:
   right:
-    - {type: cover, title: Garage, entity: cover.garage_door}   # deux touchers par défaut pour la classe garage
+    - {type: cover, title: Garage, entity: cover.garage_door}   # ouverture confirmée pour la classe garage
 alerts:
   - {name: Portail resté ouvert, entity: cover.gate, state: open, level: warning, when_away: true}
 ```

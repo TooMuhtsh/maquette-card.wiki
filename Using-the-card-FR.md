@@ -44,8 +44,8 @@ Un toucher sur une pièce (son sol ou son étiquette) zoome dessus et ne montre 
 - **En-tête** : « Titre › Pièce », un bouton ← **Toute la maison**, et la température et l'humidité de la pièce.
 - **Boutons automatiques** (`auto_actions`, activés par défaut) : **Éteindre tout** / **Allumer tout** pour les lumières de
   la pièce, **Ouvrir** / **Fermer** pour ses volets, stores et rideaux.
-- **Vos boutons** (`actions`) : n'importe quel service, sur une entité ou sur toute la pièce, avec confirmation en deux
-  touchers facultative.
+- **Vos boutons** (`actions`) : n'importe quel service, sur une entité ou sur toute la pièce. Les services sensibles
+  sont toujours confirmés dans un dialogue ; `confirm: true` confirme aussi les autres ([Sécurité](Security-FR)).
 - **Scènes** liées à la pièce Home Assistant, en boutons.
 - **Appareils** : les pastilles posées dans la pièce, avec un interrupteur pour lumières, prises, ventilateurs,
   input_boolean et humidificateurs.
@@ -71,7 +71,7 @@ rooms:
         icon: mdi:power
         action: homeassistant.turn_off
         target: room          # la pièce Home Assistant si elle est liée, sinon les entités de la pièce
-        confirm: true         # deux touchers
+        confirm: true         # dialogue de confirmation
       - name: Lumière chaude
         icon: mdi:lightbulb-on
         action: light.turn_on

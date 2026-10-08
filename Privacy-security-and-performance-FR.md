@@ -37,24 +37,20 @@ dans les `data` des `actions` d'une pièce.
 | `lovelace/config`, `lovelace/config/save` | Enregistrement de l'éditeur |
 | `/static/mdi/iconList.json` (servi par Home Assistant) | Recherche d'icônes dans l'éditeur |
 
-- L'avatar d'une personne est chargé depuis son `entity_picture` (normalement servi par Home Assistant). Le bouton *Plus
+- L'avatar d'une personne est chargé depuis son `entity_picture` seulement s'il est servi par Home Assistant (chemin
+  commençant par `/`) ; sinon ses initiales s'affichent. Le bouton *Plus
   d'infos* d'une fiche réglé sur une URL l'ouvre dans un nouvel onglet.
 
 ## Ce que la carte peut faire chez vous
 
 Rien ne se passe sans un toucher. Les services qu'elle peut appeler sont listés dans
-[Entités › Services que Maquette peut appeler](Entities-FR#services-que-maquette-peut-appeler). En bref :
+[Entités › Services que Maquette peut appeler](Entities-FR#services-que-maquette-peut-appeler) : interrupteurs, boutons
+des widgets `cover`, `lock` et `thermostat`, boutons *Activer* des scènes, scripts et boutons, et `actions` des pièces
+(n'importe quel `domaine.service` écrit par un administrateur).
 
-- marche / arrêt de l'entité de l'élément dans l'en-tête d'une fiche (jamais « arrêt » si `protected`), interrupteurs des
-  panneaux latéraux et de la vue de pièce ;
-- les boutons des widgets `cover`, `lock` et `thermostat`, seulement pour les entités configurées dans ces widgets ;
-- les boutons **Activer** des scènes, scripts et boutons ;
-- **les `actions` d'une pièce : n'importe quel `domaine.service`**, avec la cible et les `data` écrites dans la
-  configuration.
-
-La confirmation en deux touchers est le comportement par défaut pour les `cover` de garage, de portail et de porte, les
-vannes, le déverrouillage et l'ouverture d'une serrure ; `confirm` le modifie. Les actions d'une pièce s'exécutent en un
-toucher sauf avec `confirm: true`.
+Les services sensibles (déverrouiller, ouvrir une porte de garage, désarmer, lancer un script, tout service non reconnu
+comme sûr) ouvrent toujours un dialogue de confirmation qui nomme le vrai service et les entités ; `confirm: true`
+confirme aussi les autres. Voir [Sécurité](Security-FR).
 
 ## Qui peut faire quoi
 
@@ -66,15 +62,15 @@ toucher sauf avec `confirm: true`.
 
 ## Plans et modèles importés
 
-Un plan ou un modèle importé est de la configuration : il peut contenir des `actions` de pièce qui appellent n'importe
-quel service, des fiches, des liens. **N'importez que des plans de personnes de confiance**, lisez le YAML avant
-d'importer, et regardez les boutons d'action des pièces avant de les utiliser. L'import refuse ce qui n'est pas un plan
-Maquette et vérifie la structure, mais il ne contrôle pas les services qu'un plan appelle.
+Un plan ou un modèle importé est de la configuration : il peut contenir des boutons de pièce, des widgets et des liens.
+**N'importez que des plans de personnes de confiance.** Avant d'appliquer quoi que ce soit, l'import montre ce que le
+plan peut commander, ses liens et les valeurs retirées car invalides ; un plan ne peut jamais exécuter de code ni charger
+quoi que ce soit depuis un autre site. Voir [Sécurité › Vérification à l'import](Security-FR#vérification-à-limport).
 
 ## Performances
 
-- Un fichier d'environ 960 Kio (environ 290 Kio compressé), chargé une fois avec le tableau de bord ; il contient la carte,
-  l'éditeur, les deux langues et la démo.
+- Un fichier d'environ 745 Kio (environ 230 Kio compressé ; le fichier minifié de la version), chargé une fois avec le
+  tableau de bord ; il contient la carte, l'éditeur, les deux langues et la démo.
 - Le plan est dessiné une fois, puis chaque mise à jour de Home Assistant ne change que ce qui dépend des entités du plan.
 - Les animations sont en CSS et SVG, et se mettent en pause quand la carte est hors de l'écran ; météo et flux d'énergie
   ne sont redessinés que quand leur entité change.

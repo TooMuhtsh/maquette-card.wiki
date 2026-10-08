@@ -17,10 +17,11 @@ The resource is not loaded. Check *Settings › Dashboards › ⋮ › Resources
 
 ### The card looks old after an update
 The browser still has the previous file. Reload without cache; for a manual install, change the resource URL
-(`?v=2`). The console banner shows the version actually loaded.
+(`?v=2`). ⚙ Settings (top of the dialog) and the console banner show the version actually loaded.
 
 ### Which Home Assistant version?
-2024.1 or later, as declared to HACS: the `valve` domain used by the cover widget appears in 2024.1, and the card relies
+2023.9 or later, as declared to HACS (the card uses Home Assistant's state formatting, `hass.formatEntityState`). Valves
+(`valve.*` in a cover widget) need 2024.1, where the domain appeared. The card also relies
 on the entity, device and area registries and on Home Assistant's state formatting. Browsers: Chrome / Edge 111+,
 Safari 16.4+, Firefox 121+.
 
@@ -55,7 +56,7 @@ Some rooms have fewer than three valid points, or some walls, openings, badges o
 ### My import is refused
 The text must be a Maquette plan (`type: custom:maquette-card`), with lists where lists are expected. Plans written with
 the former French keys (`pieces`, `murs`…) from development versions are refused: convert them to the English keys
-first.
+first ([CHANGELOG › Former French keys](https://github.com/TooMuhtsh/maquette-card/blob/main/CHANGELOG.md#former-french-keys)).
 
 ### Openings are not linked to my sensors when I draw them
 They are looked up in the room the opening borders: give the room its Home Assistant `area` (or name it like the area).
@@ -96,12 +97,17 @@ card is off screen.
 
 ## Entities and widgets
 
-### An Enable button in a card does nothing
-In 0.1.0, scene, script and button rows inside a card open the more-info instead of running: put them in a side panel
+### A scene or script row in a card has no button
+Inside a card, rows show values only (no toggles, no *Activate* button). Put scenes, scripts and buttons in a side panel
 or a room's panel, or use room `actions`.
 
+### A dialog asks me to confirm
+The service is sensitive (unlock, open a garage door, disarm, run a script…) or the element has `confirm: true`. The
+dialog names the real service and entities; see [Security](Security).
+
 ### The EV widget never says "Charging"
-`power` is compared in watts with `threshold` (50 by default). With a kW sensor, set `threshold: 0.05`.
+`power` is converted to watts from its unit (W, kW or MW; no unit = W) and compared with `threshold` (50 W by default).
+Check that the sensor has a unit and that `threshold` is in watts.
 
 ### The periods table shows dashes
 `stat` needs an entity with long-term statistics (a `state_class` of `total` or `total_increasing`). Otherwise use four

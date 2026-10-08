@@ -122,18 +122,19 @@ binary sensor in Home Assistant for anything else.
   animated while `opening` / `closing`. Counted in the **shutters** chip when below 50 %.
 - Opening `entity`: motorised gate or door, its state drives the opening colour when there is no contact.
 - `cover` widget: state, position bar, **Open / Stop / Close** (buttons hidden when `supported_features` lacks them).
-  Two taps by default for device classes `garage`, `gate`, `door`.
+  Confirmation dialog by default for device classes `garage`, `gate`, `door` (see [Security](Security)).
 - Room view: **Open / Close** buttons for the room's covers of class shade, shutter, blind, curtain, awning or window.
 
 ### valve
 
-`cover` widget with `valve.open_valve` / `stop_valve` / `close_valve`; two taps by default. Ready-made widget
+`cover` widget with `valve.open_valve` / `stop_valve` / `close_valve`; opening is always confirmed. Needs Home
+Assistant 2024.1. Ready-made widget
 *Shut-off valve* (Water).
 
 ### lock
 
 `lock` widget: state (red when unlocked, open or jammed), **Unlock** when locked, **Lock** when unlocked, both when the
-state is uncertain, **Open** when the lock supports it. Unlock and Open need two taps by default. No code is ever sent: a
+state is uncertain, **Open** when the lock supports it. Unlock and Open are always confirmed in a dialog. No code is ever sent: a
 lock that needs a code is operated from its more-info.
 
 ### binary_sensor
@@ -190,8 +191,8 @@ opens the camera's more-info. The card does not display video.
 
 ### scene, script, button, input_button
 
-- In side-panel lists: an **Enable** button (`scene.turn_on`, `script.turn_on`, `button.press`, `input_button.press`).
-  In a card, the button is shown but a tap opens the entity's more-info instead (known issue in 0.1.0).
+- In side-panel lists: an **Activate** button (`scene.turn_on`, `script.turn_on`, `button.press`, `input_button.press`);
+  scripts and buttons ask for confirmation first. Inside a card, these rows show their value only.
 - Scenes linked to a room's area appear as buttons in its room view.
 
 ### automation
@@ -224,15 +225,16 @@ Nothing is called without a tap; reading history, statistics and related items i
 |---|---|
 | `homeassistant.toggle` | Toggles of `entities` widgets and `rows` in side panels, device and automation rows of the room view |
 | `light` / `switch` / `fan` / `input_boolean` / `humidifier` `.turn_on` / `.turn_off` | On / off switch of a card header, on the element's own entity; never "off" when `protected` |
-| `scene.turn_on`, `script.turn_on`, `button.press`, `input_button.press` | **Enable** buttons in side-panel lists; scene buttons of the room view |
+| `scene.turn_on`, `script.turn_on`, `button.press`, `input_button.press` | **Activate** buttons in side-panel lists; scene buttons of the room view |
 | `cover.open_cover` / `stop_cover` / `close_cover`, `valve.open_valve` / `stop_valve` / `close_valve` | `cover` widgets (only for an entity configured in such a widget) |
 | `lock.lock` / `unlock` / `open` | `lock` widgets (only for an entity configured in such a widget) |
 | `climate.set_temperature` | `thermostat` widgets |
 | `light.turn_on` / `turn_off`, `cover.open_cover` / `close_cover` | Automatic buttons of the room view |
 | **any** `domain.service` | Room `actions` buttons: the service, `data` and target written in the configuration by an administrator |
 
-Confirmation (two taps) applies where `confirm` is set or defaults to true (garage, gate and door covers, valves, unlock
-and open). Room `actions` run in one tap unless `confirm: true`.
+Sensitive services (unlock, open a garage door, a gate or a valve, disarm, run a script, any service not known as safe)
+always open a confirmation dialog that names the real service, whatever the button says. `confirm: true` asks for it
+even for a safe service (room buttons, badges, openings, furniture, widgets). Details: [Security](Security).
 
 ## Entity pre-fill
 

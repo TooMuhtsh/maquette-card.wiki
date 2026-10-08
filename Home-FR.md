@@ -10,9 +10,6 @@ teintée selon sa température, l'énergie qui circule vers les appareils qui la
 dans le tableau de bord avec un éditeur intégré : pas d'image de plan à préparer, pas d'outil externe, pas de YAML à
 écrire (mais tout reste du YAML lisible si vous le souhaitez).
 
-> **La première version (0.1.0) est en cours de finalisation** et sera publiée très bientôt dans le
-> [dépôt](https://github.com/TooMuhtsh/maquette-card). Ce wiki décrit cette version.
-
 ![L'appartement de démonstration en thème sombre : pièces teintées, lumières, baie ouverte, flux d'énergie, panneaux](images/plan-pc-dark.png)
 
 ## Ce que fait Maquette
@@ -25,7 +22,8 @@ dans le tableau de bord avec un éditeur intégré : pas d'image de plan à pré
 | **Panneaux latéraux** | 11 types de widgets et 65 widgets prêts à l'emploi : tarif en direct, VE, jauge, tuile avec courbe, thermostat, serrure, climat des pièces, tableaux jour / semaine / mois / année tirés des statistiques de HA… |
 | **Ambiance** | Facultative : jour et nuit d'après `sun.sun`, vraie météo sur les espaces extérieurs, traces de ce qui vient de changer, flux d'énergie, personnes à la maison ou absentes dans leur vraie direction. |
 | **Alertes et replay** | Alertes plein plan (fumée, fuite, ouverture alors que la maison est vide…) et rejeu des dernières heures de tout le plan. |
-| **Éditeur** | Murs, pièces, ouvertures, 45 meubles vus du dessus et les vôtres, calques, groupes, magnétisme, annulation, modèles, import des pièces Home Assistant, export et import YAML / JSON. Réservé aux administrateurs. |
+| **Éditeur** | Murs, pièces, ouvertures, 45 meubles vus du dessus et les vôtres, calques, groupes, magnétisme, annulation, modèles, import des pièces Home Assistant, *Nettoyer le plan*, export et import YAML / JSON. Réservé aux administrateurs. |
+| **Sécurité** | Actions sensibles (déverrouiller, ouvrir un garage, désarmer, lancer un script…) toujours confirmées dans un dialogue qui nomme le vrai service ; imports vérifiés avant d'être appliqués. Voir [Sécurité](Security-FR). |
 | **Partout** | Material Design 3 sur votre thème HA, clair et sombre, ordinateur et téléphone, français et anglais. |
 
 | Vue de pièce | Fiche au toucher | Éditeur | Téléphone |
@@ -48,7 +46,7 @@ dans le tableau de bord avec un éditeur intégré : pas d'image de plan à pré
 - **Utilisation** : [Utiliser la carte](Using-the-card-FR) (vue de pièce, fiches, panneaux, tablette murale) ·
   [Puces du résumé et alertes](Summary-chips-and-alerts-FR) · [Ambiance](Ambience-FR) ·
   [Revoir la journée et exemples](Replay-and-showcase-FR) · [Thèmes et langues](Themes-and-languages-FR)
-- **Pratique** : [Recettes](Recipes-FR) · [Dépannage et FAQ](Troubleshooting-and-FAQ-FR) ·
+- **Pratique** : [Recettes](Recipes-FR) · [Dépannage et FAQ](Troubleshooting-and-FAQ-FR) · [Sécurité](Security-FR) ·
   [Vie privée, sécurité et performances](Privacy-security-and-performance-FR)
 - **Référence** : [Référence de configuration](Reference-FR) (chaque clé, valeur et défaut) · 🇬🇧 [Reference](Reference)
 
@@ -60,8 +58,9 @@ fonctionne et où rien n'est jamais envoyé à vos appareils. Voir [Premiers pas
 ## À propos de ce wiki
 
 Les clés de configuration sont en anglais ; l'interface de la carte suit la langue de votre profil Home Assistant
-(français ou anglais). Les changements d'une version à l'autre sont listés dans le `CHANGELOG.md` du dépôt, publié avec
-le code.
+(français ou anglais). Ce wiki décrit la version 0.1.0 ; les changements d'une version à l'autre sont listés dans le
+[CHANGELOG.md](https://github.com/TooMuhtsh/maquette-card/blob/main/CHANGELOG.md) du dépôt. La version installée
+s'affiche en haut de ⚙ Paramètres dans l'éditeur.
 
 Maquette est développée avec [Claude Code](https://claude.com/claude-code) sous la direction de l'auteur (voir le
 README). Licence : MIT.
