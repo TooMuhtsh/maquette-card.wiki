@@ -1,9 +1,63 @@
-# Maquette wiki
+🇫🇷 [Version française](Home-FR)
 
-**A living floor plan for Home Assistant** — see the [README](https://github.com/TooMuhtsh/maquette-card#readme).
+# Maquette
 
-- 🇬🇧 **[Configuration reference](Reference)**: every element, every key, its values, defaults and a YAML example.
-- 🇫🇷 **[Référence de configuration](Reference-FR)** : chaque élément, chaque clé, ses valeurs, ses défauts et un exemple YAML.
+**A living floor plan for Home Assistant.**
 
-Configuration keys are English; the card's interface follows your Home Assistant profile language (English or French).
-Everything can also be set with the built-in editor (⚙ Settings for card-wide options).
+Maquette is a Lovelace custom card (`custom:maquette-card`) that shows your home from above, live: lights glowing in
+their rooms, open windows in red, shutters at their real position, every room tinted by its temperature, power flowing
+to the devices that use it. You draw the plan right inside your dashboard with a built-in editor: no floor-plan image to
+prepare, no external tool, no YAML to write (but everything is plain YAML if you want it).
+
+> **The first release (0.1.0) is being finalised** and will be published in the
+> [repository](https://github.com/TooMuhtsh/maquette-card) very soon. This wiki documents that version.
+
+![The demo apartment in the dark theme: tinted rooms, lights, open bay window, energy flows, side panels](images/plan-pc-dark.png)
+
+## What it does
+
+| | |
+|---|---|
+| **Live plan** | Rooms tinted by temperature, openings red when open, shutters drawn by position, light halos clipped to their room, power badges, connected furniture (charger, fridge, TV…). |
+| **Room view** | Tap a room: it zooms in with its devices, openings, automatic buttons, your own buttons, scenes and linked automations. |
+| **Cards** | Any opening, badge or piece of furniture can open its own card made of widgets (shutter or gate control, charts, counters, EV…). |
+| **Side panels** | 11 widget types and 65 ready-made widgets: live tariff, EV, gauge, chart tile, thermostat, lock, room climate, day / week / month / year tables from HA statistics… |
+| **Ambience** | Optional: day and night from `sun.sun`, real weather on outdoor areas, fading traces of what just changed, energy flows, people at home or away in their real direction. |
+| **Alerts and replay** | Full-plan alerts (smoke, leak, opening while nobody is home…) and a replay of the last hours of the whole plan. |
+| **Editor** | Walls, rooms, openings, 45 furniture symbols and your own, layers, groups, snapping, undo, templates, Home Assistant area import, YAML / JSON export and import. Admins only. |
+| **Everywhere** | Material Design 3 on top of your HA theme, light and dark, desktop and phone, English and French. |
+
+| Room view | Card on tap | Editor | Phone |
+|---|---|---|---|
+| ![Room view](images/room-view-pc-dark.png) | ![EV charger card](images/card-ev-pc-light.png) | ![Editor](images/editor-pc-dark.png) | ![Phone, light theme](images/plan-phone-light.png) |
+
+## Start here
+
+1. [Installation](Installation): HACS or manual, requirements.
+2. [Getting started](Getting-started): your first plan, step by step.
+3. [Editor guide](Editor-guide): every tool, shortcut and dialog.
+
+## Find your way
+
+- **Drawing**: [Drawing the plan](Drawing-the-plan) (rooms, walls, openings, texts, layers) · [Furniture](Furniture)
+- **Connecting Home Assistant**: [Entities](Entities) (what each domain does on the plan) · [Widgets](Widgets) (panels and cards)
+- **Using the card**: [Using the card](Using-the-card) (room view, cards, panels, wall tablet) ·
+  [Summary chips and alerts](Summary-chips-and-alerts) · [Ambience](Ambience) · [Replay and showcase](Replay-and-showcase) ·
+  [Themes and languages](Themes-and-languages)
+- **Practical**: [Recipes](Recipes) · [Troubleshooting and FAQ](Troubleshooting-and-FAQ) ·
+  [Privacy, security and performance](Privacy-security-and-performance)
+- **Reference**: [Configuration reference](Reference) (every key, value and default) · 🇫🇷 [Référence](Reference-FR)
+
+## Try it without touching your home
+
+Add the **Maquette — demo** card (or the **Maquette — demo** dashboard): a simulated apartment where everything works
+and nothing is ever sent to your devices. See [Getting started › The demo](Getting-started#the-demo).
+
+## About this wiki
+
+Screenshots come from the demo apartment, in English. Configuration keys are English; the card interface follows your
+Home Assistant profile language (English or French). Changes between versions are listed in `CHANGELOG.md` in the
+repository, published with the code.
+
+Maquette is developed with [Claude Code](https://claude.com/claude-code) under the author's direction (see the README).
+License: MIT.
