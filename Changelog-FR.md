@@ -6,11 +6,11 @@ Ce qui change à chaque version de Maquette. La liste technique complète est da
 
 | Version | Date | Canal |
 |---|---|---|
-| [0.2.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0) | DATE_0_2_0_FR | stable |
+| [0.2.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0) | 09/10/2026 | stable |
 | [0.2.0-beta.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0-beta.1) | 09/10/2026 | bêta, reprise dans la 0.2.0 |
 | [0.1.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.1.0) | 08/10/2026 | stable |
 
-## 0.2.0 — DATE_0_2_0_FR
+## 0.2.0 — 09/10/2026
 
 Les plans faits en 0.1.0 marchent tels quels. Un seul changement à connaître : **Enregistrer** quitte maintenant l'éditeur (**Appliquer** ou Ctrl+S pour continuer à modifier).
 

@@ -39,7 +39,7 @@ dans le tableau de bord avec un éditeur intégré : pas d'image de plan à pré
 | | |
 |---|---|
 | **[Lumière](Light-FR)** | Soleil par les fenêtres, lumière du ciel en faisceau diffus (`sky_diffusion`), lumière rediffusée, lumière entre pièces par les portes ouvertes et les verrières, lune d'après sa vraie position et sa phase, halos de lampes colorés qui se mélangent ; intensités et teintes en kelvins ; les nuages graduent le soleil, la météo n'est plus peinte à l'intérieur. |
-| **Étages** | Un plan par étage avec un sélecteur en « ascenseur », des escaliers qui mènent à un autre étage, puces et alertes pour toute la maison, fenêtres de toit (`skylight`), image de fond à décalquer avec calibrage en 2 points. Voir l'[historique des versions](Changelog-FR). |
+| **Étages** | Un plan par étage avec un sélecteur en « ascenseur », des escaliers qui mènent à un autre étage, puces et alertes pour toute la maison, fenêtres de toit (`skylight`), image de fond à décalquer avec calibrage en 2 points. Voir [Étages](Floors-FR). |
 | **[Ouvertures](Drawing-the-plan-FR#ouvertures)** | Plusieurs capteurs sur une ouverture (`contact` en liste), `bay` ; pour la lumière : `sill` / `height`, portes vitrées (`glazed`), avancées de toit, lames des volets. |
 | **[Éditeur](Editor-guide-FR#barre-flottante-et-fenêtres-dédition)** | Plus de panneau latéral : barre flottante, puis fenêtre d'édition à onglets avec aperçu en direct pour tous les éléments ; sélection multiple ; *Calques* et *Ambiance* en fenêtres (6 onglets, pièce fictive) ; verrou, **Appliquer** (Ctrl+S), couleurs nommées, pastilles seulement dans la vue de leur pièce. |
 | **[Nettoyer le plan](Clean-up-the-plan-FR)** | Contrôles facultatifs : côté dehors des fenêtres, volets reliés à rien. |

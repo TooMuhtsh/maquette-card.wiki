@@ -6,11 +6,11 @@ What changed in each version of Maquette. The full technical list is in [CHANGEL
 
 | Version | Date | Channel |
 |---|---|---|
-| [0.2.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0) | DATE_0_2_0 | stable |
+| [0.2.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0) | 2026-10-09 | stable |
 | [0.2.0-beta.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0-beta.1) | 2026-10-09 | beta, included in 0.2.0 |
 | [0.1.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.1.0) | 2026-10-08 | stable |
 
-## 0.2.0 — DATE_0_2_0
+## 0.2.0 — 2026-10-09
 
 Plans made with 0.1.0 work as they are. One change to know: **Save** now also leaves the editor (use **Apply** or Ctrl+S to keep editing).
 
