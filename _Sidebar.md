@@ -28,6 +28,7 @@
 - [Security](Security)
 - [Privacy, security and performance](Privacy-security-and-performance)
 - [Reference](Reference)
+- [Changelog](Changelog)
 
 ---
 
@@ -40,4 +41,4 @@
 - [Ambiance](Ambience-FR) · [Lumière](Light-FR) · [Revoir la journée](Replay-and-showcase-FR) · [Thèmes et langues](Themes-and-languages-FR)
 - [Recettes](Recipes-FR) · [Dépannage et FAQ](Troubleshooting-and-FAQ-FR)
 - [Sécurité](Security-FR) · [Vie privée et performances](Privacy-security-and-performance-FR)
-- [Référence](Reference-FR)
+- [Référence](Reference-FR) · [Historique des versions](Changelog-FR)

@@ -32,6 +32,8 @@ dans le tableau de bord avec un éditeur intégré : pas d'image de plan à pré
 
 > Les captures viennent de la démo ; celles de la 0.2.0 montrent l'interface en français, les plus anciennes l'interface en anglais.
 
+- [Historique des versions](Changelog-FR) : ce qui change à chaque version.
+
 ## Nouveautés de la 0.2.0
 
 | | |

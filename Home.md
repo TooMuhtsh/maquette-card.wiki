@@ -11,6 +11,8 @@ prepare, no external tool, no YAML to write (but everything is plain YAML if you
 
 ![The demo apartment in the dark theme: tinted rooms, lights, open bay window, energy flows, side panels](images/plan-pc-dark.png)
 
+- [Changelog](Changelog): what changed in each version.
+
 ## What it does
 
 | | |
