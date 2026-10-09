@@ -36,6 +36,7 @@ prepare, no external tool, no YAML to write (but everything is plain YAML if you
 | | |
 |---|---|
 | **[Light](Light)** | Sun through the windows, sky light in a soft beam (`sky_diffusion`), bounced light, light between rooms through open doors and glass walls, moon from its real position and phase, colored lamp halos that blend; strengths and color temperatures; clouds grade the sun, weather no longer painted indoors. |
+| **Floors** | One plan per floor with an elevator-style selector, stairs that lead to another floor, chips and alerts for the whole house, roof windows (`skylight`), a background image to trace over with 2-point calibration. See the [Changelog](Changelog). |
 | **[Openings](Drawing-the-plan#openings)** | Several sensors on one opening (`contact` as a list), `bay`; for the light: `sill` / `height`, glazed doors (`glazed`), roof overhangs, shutter slats. |
 | **[Editor](Editor-guide#floating-toolbar-and-edit-dialogs)** | No more side panel: floating toolbar, then a tabbed edit dialog with a live preview for every element; multiple selection; *Layers* and *Ambience* as dialogs (6 tabs, sample room); lock, **Apply** (Ctrl+S), named colors, badges only in their room view. |
 | **[Clean up the plan](Clean-up-the-plan)** | Optional checks: outside side of windows, shutters linked to nothing. |
@@ -44,7 +45,7 @@ prepare, no external tool, no YAML to write (but everything is plain YAML if you
 |---|---|
 | ![Daylight in the demo apartment](images/light-day-pc-dark.png) | ![Edit dialog of a room](images/editor-room-dialog-pc-dark.png) |
 
-New pages and sections are marked *New in 0.2.0*. Until 0.2.0 is released, a card in version 0.1.0 does not have them.
+New pages and sections are marked *New in 0.2.0*.
 
 ## Start here
 

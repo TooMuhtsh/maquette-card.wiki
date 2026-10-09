@@ -2,36 +2,29 @@
 
 # Historique des versions
 
-Ce qui change à chaque version de Maquette. La liste technique complète est dans le [CHANGELOG.md](https://github.com/TooMuhtsh/maquette-card/blob/dev/CHANGELOG.md) (en anglais) ; l'installation dans [Installation](Installation-FR).
+Ce qui change à chaque version de Maquette. La liste technique complète est dans le [CHANGELOG.md](https://github.com/TooMuhtsh/maquette-card/blob/main/CHANGELOG.md) (en anglais) ; l'installation dans [Installation](Installation-FR).
 
 | Version | Date | Canal |
 |---|---|---|
-| 0.2.0 (en cours) | — | prochaine bêta |
-| [0.2.0-beta.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0-beta.1) | 09/10/2026 | bêta (interrupteur *Pre-release* de HACS) |
+| [0.2.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0) | DATE_0_2_0_FR | stable |
+| [0.2.0-beta.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0-beta.1) | 09/10/2026 | bêta, reprise dans la 0.2.0 |
 | [0.1.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.1.0) | 08/10/2026 | stable |
 
-## 0.2.0 — en cours (prochaine bêta)
+## 0.2.0 — DATE_0_2_0_FR
 
-Déjà dans le code, pour la prochaine bêta :
-
-- **Étages** (`floors`) : un plan par étage, à la même échelle. Un petit « ascenseur » en haut à droite du plan change d'étage (ou des onglets en haut, `floor_selector: tabs`). La carte se souvient du dernier étage vu ; `default_floor` l'emporte s'il est indiqué. Un plan sans `floors` ne change pas.
-- **Toute la maison d'un coup d'œil** : les puces du résumé et les alertes comptent tous les étages ; une pastille sur le bouton d'un étage signale une ouverture ou une alerte ; toucher un élément d'un autre étage y emmène.
-- **Escaliers** (`floor:` sur un escalier) : un appui fait changer d'étage.
-- **Éditeur** : gérer les étages (ajouter un étage vide, avec les murs extérieurs ou en copie ; renommer, réordonner, supprimer), annulation entre étages, copier-coller d'un étage à l'autre (Ctrl+C / Ctrl+V).
-- **Image de fond** à décalquer, par étage (`background`) : envoi depuis l'éditeur, opacité, position, rotation, **calibrage en 2 points** pour retrouver l'échelle réelle. Les images viennent uniquement de votre Home Assistant.
-- **Panneaux latéraux** communs à la maison ou propres à un étage.
-- **Nettoyer le plan** et **Revoir la journée** étage par étage.
-- **Démo** à deux niveaux.
-- Avant la 0.2.0 : **fenêtres de toit** (`skylight`) et la documentation des étages.
-
-## 0.2.0-beta.1 — 09/10/2026
-
-Tout ce qui marchait en 0.1.0 marche pareil, à une exception près : **Enregistrer** quitte maintenant l'éditeur (**Appliquer** ou Ctrl+S pour continuer à modifier).
+Les plans faits en 0.1.0 marchent tels quels. Un seul changement à connaître : **Enregistrer** quitte maintenant l'éditeur (**Appliquer** ou Ctrl+S pour continuer à modifier).
 
 **Lumière** ([Lumière](Light-FR))
 - Taches de soleil au sol derrière les fenêtres qui voient le soleil, coupées par les volets ; lumière douce du ciel par toutes les fenêtres, même à l'ombre ; la lune dans sa vraie direction la nuit ; halos des lampes à la couleur de l'ampoule, qui se mélangent.
 - Les nuages adoucissent le soleil direct, les avancées de toit coupent le soleil haut de l'été, la météo reste dehors, la lumière du jour passe dans la pièce voisine par une porte ouverte ou une verrière.
 - Curseurs pour la lumière du ciel, rediffusée et directe, leur teinte en kelvin et la diffusion de la lumière du ciel, avec aperçu en direct.
+
+**Étages**
+- Un plan par étage (`floors`), à la même échelle. Un petit « ascenseur » en haut à droite du plan change d'étage (ou des onglets en haut, `floor_selector: tabs`). La carte se souvient du dernier étage vu ; `default_floor` l'emporte s'il est indiqué. Un plan sans `floors` ne change pas.
+- Les puces du résumé et les alertes comptent tous les étages ; une pastille sur le bouton d'un étage signale une ouverture ou une alerte ; toucher un élément d'un autre étage y emmène.
+- Escaliers (`floor:` sur un escalier) : un appui fait changer d'étage.
+- Fenêtres de toit (`skylight`) : pente et hauteur, tache de soleil qui suit le soleil, la lune la nuit, store relié.
+- Panneaux latéraux communs à la maison ou propres à un étage ; *Revoir la journée* sur tous les étages ; démo à deux niveaux.
 
 **Ouvertures**
 - Plusieurs capteurs sur une ouverture (`contact` en liste) : ouverte dès que l'un l'est.
@@ -40,10 +33,17 @@ Tout ce qui marchait en 0.1.0 marche pareil, à une exception près : **Enregist
 **Éditeur**
 - Plus de panneau latéral : une petite barre à côté de la sélection, puis une fenêtre d'édition à onglets avec aperçu en direct, pour tous les éléments.
 - Fenêtre Ambiance à 6 onglets avec une pièce d'essai (heure, météo).
+- Gérer les étages (ajouter un étage vide, avec les murs extérieurs ou en copie ; renommer, réordonner, supprimer), annulation entre étages, copier-coller d'un étage à l'autre (Ctrl+C / Ctrl+V).
+- Image de fond à décalquer, par étage (`background`) : envoi depuis l'éditeur, opacité, position, rotation ; **calibrage en 2 points** pour retrouver l'échelle réelle, ou alignement sur un mur. Les images viennent uniquement de votre Home Assistant.
 - Verrouiller un élément, **Appliquer** (Ctrl+S), couleurs nommées, appareils visibles seulement dans la vue de leur pièce.
 
 **Nettoyer le plan**
-- Contrôles facultatifs : fenêtres sans côté dehors, volets reliés à rien.
+- Étage par étage. Contrôles facultatifs : fenêtres sans côté dehors, volets reliés à rien, escaliers vers un étage disparu, fenêtres intérieures qui ont aussi un côté dehors.
+
+**Corrections**
+- Une fenêtre entre deux pièces intérieures qui a aussi un côté dehors n'est plus éclairée deux fois ; la barre flottante de l'éditeur ne recouvre plus la sélection.
+
+**Mise à jour** : HACS propose la 0.2.0 comme une mise à jour normale (voir [Installation](Installation-FR)). Si vous aviez essayé la bêta, vous pouvez éteindre l'interrupteur *Pre-release*.
 
 ## 0.1.0 — 08/10/2026
 

@@ -22,7 +22,7 @@ et la démo sont dedans. Rien d'autre à installer : ni intégration, ni module 
 4. Chercher **Maquette** dans HACS, l'ouvrir et cliquer sur **Télécharger**.
 5. Recharger le navigateur (ou fermer et rouvrir l'application) quand HACS le demande.
 
-HACS ajoute la ressource du tableau de bord. Les mises à jour apparaissent ensuite dans HACS comme pour toute carte.
+HACS ajoute la ressource du tableau de bord. Les mises à jour apparaissent ensuite dans HACS comme pour toute carte ; la 0.2.0 est une version stable, l'interrupteur *Pre-release* n'est pas nécessaire.
 
 ## Installation manuelle
 
@@ -42,9 +42,9 @@ recharger, par exemple `/local/maquette-card.js?v=2`.
 
 ## Vérifier que c'est chargé
 
-- Dans l'éditeur, **⚙ Paramètres** affiche la version installée sous son titre (*Maquette 0.1.0*), avec les liens
+- Dans l'éditeur, **⚙ Paramètres** affiche la version installée sous son titre (*Maquette 0.2.0*), avec les liens
   *Documentation* et *Signaler un problème*.
-- La console du navigateur (F12) affiche aussi un bandeau bleu **MAQUETTE 0.1.0** au chargement du fichier.
+- La console du navigateur (F12) affiche aussi un bandeau bleu **MAQUETTE 0.2.0** au chargement du fichier.
 - Dans un tableau de bord, **Ajouter une carte** propose **Maquette** et **Maquette — démo**.
 - **Paramètres › Tableaux de bord › Ajouter un tableau de bord** propose **Maquette** (un plan vierge) et **Maquette —
   démo** (dans les versions de Home Assistant qui listent les stratégies de tableau de bord personnalisées ; sinon,

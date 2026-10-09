@@ -20,7 +20,7 @@ demo are all inside. Nothing else to install, no integration, no add-on.
 4. Search for **Maquette** in HACS, open it and click **Download**.
 5. Reload the browser (or close and reopen the app) when HACS asks for it.
 
-HACS adds the dashboard resource for you. Updates then show up in HACS like any other card.
+HACS adds the dashboard resource for you. Updates then show up in HACS like any other card; 0.2.0 is a stable version, the *Pre-release* switch is not needed.
 
 ## Manual installation
 
@@ -40,9 +40,9 @@ To update manually, replace the file and change the resource URL to force the br
 
 ## Check that it is loaded
 
-- In the editor, **⚙ Settings** shows the installed version under its title (*Maquette 0.1.0*), with links to the
+- In the editor, **⚙ Settings** shows the installed version under its title (*Maquette 0.2.0*), with links to the
   *Documentation* and to *Report an issue*.
-- The browser console (F12) also prints a blue **MAQUETTE 0.1.0** banner when the file is loaded.
+- The browser console (F12) also prints a blue **MAQUETTE 0.2.0** banner when the file is loaded.
 - In a dashboard, **Add card** lists **Maquette** and **Maquette — demo**.
 - **Settings › Dashboards › Add dashboard** offers **Maquette** (a blank plan) and **Maquette — demo** (in Home
   Assistant versions that list custom dashboard strategies; otherwise add the card to any dashboard).
