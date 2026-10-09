@@ -11,15 +11,15 @@ tableau de bord quand vous cliquez sur **Enregistrer**.
 - [Sélectionner, déplacer, grouper](#sélectionner-déplacer-grouper)
 - [Annuler, brouillon, enregistrement et versions](#annuler-brouillon-enregistrement-et-versions)
 - [Le catalogue Ajouter](#le-catalogue-ajouter)
-- [Panneaux des éléments](#panneaux-des-éléments)
+- [Barre flottante et fenêtres d'édition](#barre-flottante-et-fenêtres-dédition) *(nouveau en 0.2.0)*
 - [Ateliers](#ateliers) : [Créer un widget](#créer-un-widget) · [Créer une ouverture](#créer-une-ouverture) · [Créer un meuble](#créer-un-meuble)
 - [Mes modèles](#mes-modèles)
 - [Export et import](#export-et-import)
-- [Panneau Calques](#panneau-calques) · [Panneau Ambiance et animations](#panneau-ambiance-et-animations) · [Paramètres](#paramètres)
+- [Calques](#calques) · [Ambiance et animations](#ambiance-et-animations) · [Paramètres](#paramètres)
 - [Sur téléphone ou tablette](#sur-téléphone-ou-tablette)
 - [Nettoyer le plan](Clean-up-the-plan-FR)
 
-![L'éditeur sur ordinateur : barre d'outils, plan, panneaux](images/editor-pc-dark.png)
+![L'éditeur sur ordinateur : barre d'outils et plan](images/editor-pc-dark.png)
 
 ## Ouvrir l'éditeur
 
@@ -51,10 +51,10 @@ Sur ordinateur, de gauche à droite :
 | | **Texte** | T |
 | Grille | **Grille : 5 cm ▾** : pas de 1, 5, 10 ou 25 cm (aussi le pas du magnétisme et des flèches) | |
 | | **Recadrer** : tout le plan avec la marge de 5 m | |
-| Panneaux | **Calques** · **Ambiance et animations** | |
+| Fenêtres | **Calques** · **Ambiance et animations** | |
 | Fichiers | **Nettoyer le plan** (baguette magique, voir [Nettoyer le plan](Clean-up-the-plan-FR)) · **Exporter / importer le plan (YAML, JSON)** · **Paramètres** ⚙ · **Raccourcis clavier** ⌨ | ? |
 | Fin | **Ajouter** | A |
-| | **Quitter** · **Enregistrer** (un point = modifications non enregistrées) | Ctrl+S |
+| | **Quitter** · **Appliquer** (enregistrer sans quitter) · **Enregistrer** (enregistrer et quitter ; un point = modifications non enregistrées) | Ctrl+S = Appliquer |
 
 Au téléphone, la barre a deux rangées : *Grille*, ⋮ **Plus d'outils** (Recadrer, Calques, Ambiance et animations,
 Nettoyer le plan, Restaurer un plan d'avant nettoyage s'il y en a un, Importer / exporter, Paramètres), **Ajouter**,
@@ -67,9 +67,10 @@ Appuyez sur **?** (ou sur le bouton ⌨) pour afficher cette liste dans l'édite
 | Touches | Action |
 |---|---|
 | Ctrl+Z · Ctrl+Y / Ctrl+Maj+Z | Annuler · rétablir |
-| Ctrl+S | Enregistrer (même pendant la saisie dans un champ) |
+| Ctrl+S | Appliquer : enregistrer sans quitter (même pendant la saisie dans un champ) |
+| Entrée · double-clic | Ouvrir la fenêtre d'édition de la sélection |
 | A | Ajouter un objet ou un widget |
-| Échap | Annuler l'outil, désélectionner, fermer un panneau |
+| Échap | Annuler l'outil, désélectionner, fermer une fenêtre (← revient à la précédente) |
 | V M L O R P T | Sélection, Mur, Limite / clôture, Ouverture, Pièce rectangulaire, Pièce de forme libre, Texte |
 | Clic · Ctrl+clic (ou Maj+clic) | Sélectionner · ajouter à la sélection ou en retirer |
 | Glisser dans le vide | Cadre de sélection |
@@ -92,7 +93,7 @@ Sur Mac, Cmd fonctionne comme Ctrl.
 |---|---|
 | **Mur (M)** | Cliquez pour enchaîner les segments ; terminez avec Entrée, Échap, clic droit ou double clic (**Terminer** sur écran tactile). Chaque segment est une étape d'annulation. |
 | **Limite / clôture (L)** | Comme les murs ; trait plus fin (`fences`). |
-| **Pièce rectangulaire (R)** | Cliquez deux coins opposés : la pièce et ses quatre murs sont créés, sans doubler un mur existant. Une bulle affiche *largeur × hauteur · surface*. Réglez ensuite la **Largeur** et la **Hauteur** exactes (cm) dans le panneau. |
+| **Pièce rectangulaire (R)** | Cliquez deux coins opposés : la pièce et ses quatre murs sont créés, sans doubler un mur existant. Une bulle affiche *largeur × hauteur · surface*. Réglez ensuite la **Largeur** et la **Hauteur** exactes (cm) dans sa fenêtre d'édition. |
 | **Pièce de forme libre (P)** | Cliquez chaque sommet ; refermez sur le premier, avec Entrée ou **Terminer**. |
 | **Ouverture (O)** | Cliquez ses deux extrémités sur un mur. Le côté extérieur est réglé tout seul (à l'opposé de la pièce intérieure). Armée depuis un préréglage, ses capteurs sont cherchés dans la pièce. |
 | **Texte (T)** | Un clic pose un texte et sélectionne son champ. *Ajouter › Zone d'informations* pose plutôt un cadre de valeurs en direct. |
@@ -116,7 +117,7 @@ Les poignées des coins les redimensionnent (Maj garde les proportions).
   et les sous-zones qu'elle contient. L'étiquette se déplace seule. Un second clic sur une sous-zone sélectionne la pièce
   qui l'entoure.
 - **Cadre de sélection** : glissez dans le vide ; garde ce qui est entièrement dedans. Ctrl ou Maj ajoute à la sélection.
-- **Panneau de multi-sélection** : nombres, **Aligner** (gauche, centre, droite, haut, milieu, bas) avec au moins deux
+- **Sélection multiple** ([détails](#sélection-multiple)) : nombres, **Aligner** (gauche, centre, droite, haut, milieu, bas) avec au moins deux
   pastilles, textes ou meubles, **Répartir** horizontalement ou verticalement avec au moins trois, **Grouper**,
   **Dupliquer**, **Supprimer**.
 - **Groupes** (`groups`) : le premier clic sur un membre sélectionne tout le groupe, un second clic l'élément seul.
@@ -133,7 +134,8 @@ Les poignées des coins les redimensionnent (Maj garde les proportions).
 - **Brouillon** : chaque modification est gardée dans le navigateur (`localStorage`). À l'ouverture de l'éditeur, si un
   brouillon existe, un message propose **Reprendre** ou **Supprimer**. Quitter la page avec des modifications non
   enregistrées demande confirmation.
-- **Enregistrer** écrit dans le tableau de bord (`lovelace/config/save`). La carte est retrouvée par son `id` (écrit au
+- **Appliquer** (Ctrl+S) enregistre et garde l'éditeur ouvert (*Plan enregistré.*) ; **Enregistrer** enregistre et
+  quitte l'éditeur. *Nouveau en 0.2.0.* Les deux écrivent dans le tableau de bord (`lovelace/config/save`). La carte est retrouvée par son `id` (écrit au
   premier enregistrement s'il manque). Si la carte a changé entre-temps (autre navigateur, éditeur YAML), le dialogue
   **Plan modifié ailleurs** propose **Exporter mon plan**, **Annuler** ou **Écraser avec mon plan**. Un tableau de bord en
   mode YAML ne peut pas être enregistré : exportez le plan et collez-le dans votre YAML.
@@ -181,24 +183,64 @@ La pièce est son `area`, sinon la pièce Home Assistant de même nom (accents e
 le nom contient celui de la pièce ou y est contenu (quatre lettres au moins). Détails par élément :
 [Entités](Entities-FR#pré-remplissage-des-entités).
 
-## Panneaux des éléments
+## Barre flottante et fenêtres d'édition
 
-Sélectionnez un élément pour ouvrir son panneau (une feuille flottante à droite sur ordinateur, une feuille en bas au
-téléphone). Chaque panneau a **Masquer en vue** et **Premier plan / Arrière-plan** (ordre dans son calque). Les aides
-sont derrière ⓘ.
+*Nouveau en 0.2.0* : le panneau latéral n'existe plus. Tous les éléments (pièce, ouverture, pastille, meuble, texte, zone
+d'informations, mur, limite, widget, puce du résumé) fonctionnent de la même façon :
 
-| Élément | Champs principaux |
+1. **Cliquez**-le : ses poignées apparaissent, avec une petite **barre flottante** à côté, toujours hors de l'élément et
+   visible (elle suit le zoom et le déplacement) : *Modifier*, *Dupliquer*, verrou, *Premier plan* / *Arrière-plan*,
+   *Supprimer*.
+2. **Modifier**, un double-clic ou **Entrée** ouvre sa **fenêtre d'édition**, en onglets, avec un **aperçu en direct** :
+   l'élément découpé dans le vrai plan, dans sa pièce (un widget ou une puce se montre lui-même). Ctrl+Z y fonctionne ;
+   **Appliquer** garde le changement, Échap ferme. Plein écran au téléphone.
+3. Un élément choisi dans une fenêtre (ou dans *Calques*) ouvre la sienne ; **←** ou Échap revient en arrière.
+
+![Une pièce sélectionnée : poignées et barre flottante](images/editor-toolbar-pc-dark-fr.png)
+
+| Élément | Onglets et champs principaux |
 |---|---|
-| **Pièce** | Nom · Largeur / Hauteur (rectangles) · Température · Humidité · *Réglages avancés* : attribut de température / d'humidité, entité ouverte depuis l'étiquette · **Extérieur** · **Sous-zone** · **Vue de la pièce au toucher** · **Afficher l'étiquette** · **Pièce Home Assistant** + *Intégrer les appareils de la pièce* · **À placer sur les murs** · vue de la pièce : panneaux gauche / droit, **Boutons automatiques**, **Afficher les automatisations liées**, **Boutons d'action** |
-| **Mur / clôture** | Coordonnées · **En limite / En mur** · **Couper en deux** |
-| **Ouverture** | Suggestions (contact ou volet libre de la pièce, type d'après le contact) · Nom · **Baie (vantaux regroupés)** · Type · **Vantaux** · **Ouverture** (aucune, gauche, droite, coulissant) · **Ouvre vers l'extérieur** · Contact · Volet · Entité motorisée · Volet seul · Côté extérieur · Fiche · Animations · **Modifier dans l'atelier** |
-| **Pastille** | Entité · Nom · Icône · **Couleur quand actif** · **Halo quand allumée** · Valeur affichée · Clignote quand actif · Fiche · Animation · *Réglages avancés* : entité ou attribut « actif », **Actif au-dessus de**, valeur d'attribut, unité, décimales, halo limité à une pièce |
-| **Meuble** | Nom · Type · Largeur / Profondeur · Chaises · rotation et **Miroir** · **Connecté** (entité, valeur, couleur, toujours teinté, toucher, protégé, fiche, **Remplir depuis l'appareil**, **Fusionner avec** une pastille proche) · Animation · **Personnaliser la forme** |
+| **Pièce** | **Général** : nom, largeur / hauteur (rectangles), température, humidité, *Réglages avancés*, **Extérieur**, **Sous-zone**, **Vue de la pièce au toucher**, **Afficher l'étiquette** · **Pièce Home Assistant** : liaison, *Intégrer les appareils de la pièce*, **À placer sur les murs** · **Vue de la pièce** : panneaux gauche / droit, **Boutons automatiques**, **Afficher les automatisations liées**, **Boutons d'action** |
+| **Ouverture** | **Général** : nom, type, **Vantaux**, **Ouverture** (aucune, gauche, droite, coulissant), **Ouvre vers l'extérieur**, côté extérieur, **Baie (vantaux regroupés)** · **Capteurs** : contact (*Ajouter un capteur*), volet, entité motorisée, volet seul · **Lumière** : vitrage de la porte, allège, hauteur, avancée de toit, lames · **Fiche** · **Animation**. En bas : **Modifier dans l'atelier** |
+| **Pastille** | **Général** : entité, nom, icône, **Couleur quand actif**, **Halo quand allumée**, valeur affichée, clignote quand actif · **Réglages avancés** : entité ou attribut « actif », **Actif au-dessus de**, unité, décimales, halo limité à une pièce · **Fiche** · **Animation** |
+| **Meuble** | Nom · type · largeur / profondeur · chaises · rotation et **Miroir** · **Connecté** (entité, valeur, couleur, toucher, protégé, fiche, **Remplir depuis l'appareil**, **Fusionner avec** une pastille proche) · Animation · **Personnaliser la forme** |
 | **Texte / Zone d'informations** | Texte, taille · pour une zone d'informations : style (encadré ou discret) et ses lignes d'entités |
+| **Mur / clôture** | Coordonnées · **En limite / En mur** · **Couper en deux** |
 | **Widget** | Titre, icône, couleur d'accent et les champs de son type ; monter / descendre, vers l'autre panneau, dupliquer, modèle |
 | **Puce du résumé** | Type, champs de la puce entité, alerte, masquage, affichage (toujours / personne à la maison / quelqu'un à la maison), empilement |
 
-![Le panneau d'une pastille](images/editor-badge-pc-light.png)
+Chaque fenêtre a **Masquer en vue** et **Premier plan / Arrière-plan** (ordre dans son calque). Les aides sont derrière ⓘ.
+
+| Pièce | Ouverture |
+|---|---|
+| ![Fenêtre d'édition d'une pièce avec son aperçu en direct](images/editor-room-dialog-pc-dark-fr.png) | ![Fenêtre d'édition d'une ouverture, onglet Lumière](images/editor-opening-dialog-pc-dark-fr.png) |
+
+### Sélection multiple
+
+Sélectionnez plusieurs éléments (cadre, Ctrl+clic, Ctrl+A) : la barre flottante agit sur tous (*Modifier*, *Dupliquer*,
+verrou, *Supprimer*). *Modifier* ouvre une fenêtre avec les réglages communs (**Aligner**, **Masquer en vue**, nom du
+groupe), la liste de la sélection et les actions groupées (**Grouper**, verrou, dupliquer, supprimer), en aperçu ensemble.
+
+### Verrou, couleurs nommées, pastilles dans leur pièce
+
+*Nouveau en 0.2.0* :
+
+- **Verrou** (cadenas dans la barre flottante, la fenêtre d'édition et *Calques › Éléments du plan* ; `locked: true` sur
+  une pièce, une ouverture, une pastille, un texte ou un meuble) : toujours sélectionnable et modifiable, mais plus
+  déplacé ni redimensionné à la souris ou aux flèches, et un clic dessus va à l'élément dessous. Les murs et les limites
+  se verrouillent par calque.
+- **Couleurs nommées** (⚙ Paramètres › Affichage › *Couleurs nommées*, `palette`) : proposées dans chaque sélecteur de
+  couleur ; un élément qui utilise un nom suit la palette quand elle change.
+
+  ```yaml
+  palette:
+    accent: "#e8710a"
+    bleu_mur: "rgb(30, 90, 160)"
+  badges:
+    - {entity: light.sejour, pos: [200, 150], color: accent}
+  ```
+- **Pastilles seulement dans la vue de leur pièce** : `zoom_only: true` sur une pastille, ou `badge_style.zoom_only: true`
+  pour toutes (⚙ Paramètres › Pastilles d'appareils).
 
 **Section Fiche** (ouverture, pastille, meuble) : *Au toucher, en vue* (par défaut, ouvrir sa fiche, plus d'infos, rien),
 **Protégé**, **Toujours demander confirmation** (marche / arrêt confirmés, voir [Sécurité](Security-FR)), titre de la fiche, *Bouton « Plus d'infos »*, ses widgets, **Ajouter un widget**, **Remplir depuis
@@ -260,7 +302,7 @@ Presque tout s'enregistre pour être réutilisé, dans la configuration de la ca
 
 | Depuis | Bouton | Option |
 |---|---|---|
-| Une pastille, une ouverture, un widget | **Modèle** dans son panneau | **Garder les entités** (sinon elles sont demandées à chaque usage) |
+| Une pastille, une ouverture, un widget | **Modèle** dans sa fenêtre d'édition | **Garder les entités** (sinon elles sont demandées à chaque usage) |
 | Un meuble | **Modèle** | Garder les entités (seulement s'il est connecté) |
 | Une fiche | **Enregistrer la fiche comme modèle** | Garder les entités |
 | Un atelier | **Enregistrer dans Mes modèles** | Entités à choisir à chaque ajout |
@@ -287,32 +329,36 @@ boutons de pièce (les sensibles marqués), les entités que ses widgets command
 invalides et les clés du tableau de bord ignorées ; rien n'est appliqué avant un clic sur **Importer**. N'importez que des
 plans de personnes de confiance : voir [Sécurité › Vérification à l'import](Security-FR#vérification-à-limport).
 
-## Panneau Calques
+## Calques
 
-**Calques** liste les calques en deux groupes, **Au-dessus du dessin** (étiquettes des pièces, étiquettes des zones,
+**Calques** (une fenêtre depuis la 0.2.0) liste les calques en deux groupes, **Au-dessus du dessin** (étiquettes des pièces, étiquettes des zones,
 appareils, textes) et **Dessin** (pièces, sous-zones, halos de lumière, meubles, limites, murs, ouvertures). Glissez une
 ligne (ou ↑ / ↓) pour changer l'ordre, 👁 pour masquer un calque en vue, 🔒 pour laisser passer les clics dans l'éditeur.
-**Éléments du plan** liste chaque pièce, appareil, ouverture, meuble, texte, widget, puce et groupe : un clic le
-sélectionne. Voir [Dessiner le plan › Calques et groupes](Drawing-the-plan-FR#calques-et-groupes).
+**Éléments du plan** liste chaque pièce, appareil, ouverture, meuble, texte, widget, puce et groupe : un clic ouvre
+sa fenêtre d'édition, Échap revient à *Calques*. Voir [Dessiner le plan › Calques et groupes](Drawing-the-plan-FR#calques-et-groupes).
 
-![Le panneau Calques](images/layers-pc-light.png)
+![Calques](images/layers-pc-light.png)
 
-## Panneau Ambiance et animations
+## Ambiance et animations
 
-Règle l'[ambiance](Ambience-FR) (intensité, nord, jour et nuit, météo, traces, flux d'énergie, personnes), les
-[animations](Ambience-FR#animations) par événement et les [alertes plein plan](Summary-chips-and-alerts-FR#alertes-plein-plan).
-L'ambiance n'est dessinée dans l'éditeur que pendant que ce panneau est ouvert (un aperçu en direct) ; panneau ouvert,
-glissez les avatars des personnes présentes pour les placer.
+*Nouveau en 0.2.0* : une fenêtre à 6 onglets, comme ⚙ Paramètres : **Général** ([ambiance](Ambience-FR) : intensité,
+nord, jour et nuit, météo, traces), **Lumière** ([lumière](Light-FR), avec une pièce fictive à n'importe quelle heure et
+par n'importe quel temps), **Personnes**, **Énergie**, **Animations** ([par événement](Ambience-FR#animations)) et
+**Alertes** ([alertes plein plan](Summary-chips-and-alerts-FR#alertes-plein-plan)). L'ambiance n'est dessinée dans
+l'éditeur que pendant qu'elle est ouverte (un aperçu en direct sur le plan derrière). *Personnes › Placer sur le plan*
+permet de glisser les avatars des personnes présentes.
+
+![La fenêtre Ambiance, onglet Lumière](images/ambience-light-tab-pc-light-fr.png)
 
 ## Paramètres
 
 ⚙ **Paramètres** regroupe les options de toute la carte, en onglets : **Général**, **Affichage**, **Fonctions**,
 **Pièces et légende**, **Personnes sur le plan** (quand les personnes sont affichées), **Pastilles d'appareils**,
-**Interaction**. Les changements sont prévisualisés en direct et annulables ; un réglage remis à sa valeur par défaut sort
+**Interaction**. *Affichage* contient aussi les *Couleurs nommées* et un lien vers l'onglet *Lumière*. Les changements sont prévisualisés en direct et annulables ; un réglage remis à sa valeur par défaut sort
 du YAML ; un nombre hors bornes est refusé. La liste complète des champs et des clés est dans
 [Référence › Réglages généraux](Reference-FR#réglages-généraux).
 
-Sous le titre : la version installée (*Maquette 0.1.0*) et deux liens, **Documentation** (le README du dépôt) et
+Sous le titre : la version installée (*Maquette 0.2.0*) et deux liens, **Documentation** (le README du dépôt) et
 **Signaler un problème** (ses issues). Indiquez la version quand vous signalez un problème.
 
 ![Paramètres, onglet Général](images/settings-general-pc-dark.png)
@@ -320,13 +366,12 @@ Sous le titre : la version installée (*Maquette 0.1.0*) et deux liens, **Docume
 ## Sur téléphone ou tablette
 
 - La barre a deux rangées ; les boutons moins fréquents sont dans ⋮ **Plus d'outils**.
-- Les panneaux sont une feuille en bas qui se déplie quand vous touchez un élément et se replie quand vous choisissez un
-  outil de dessin.
+- Touchez un élément pour sa barre flottante ; sa fenêtre d'édition et les autres fenêtres sont en plein écran.
 - Terminez murs, clôtures et pièces de forme libre avec **Terminer**. Pincez pour zoomer.
 - Le dialogue Ajouter un widget et les ateliers sont en plein écran ; dans *Créer un meuble*, l'aperçu reste en haut
   pendant qu'on fait défiler le formulaire, et un appui long retire un point.
 - Les indications clavier et le bouton des raccourcis sont masqués sur les écrans seulement tactiles.
 
-| Éditeur | Pièce sélectionnée (feuille du bas) | Plus d'outils |
-|---|---|---|
-| ![L'éditeur au téléphone](images/editor-phone-light.png) | ![Feuille du bas](images/editor-room-phone-dark.png) | ![Menu Plus d'outils](images/editor-more-menu-phone-light.png) |
+| Éditeur | Plus d'outils |
+|---|---|
+| ![L'éditeur au téléphone](images/editor-phone-light.png) | ![Menu Plus d'outils](images/editor-more-menu-phone-light.png) |

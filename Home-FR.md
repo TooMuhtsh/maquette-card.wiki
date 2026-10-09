@@ -20,9 +20,9 @@ dans le tableau de bord avec un éditeur intégré : pas d'image de plan à pré
 | **Vue de pièce** | Un appui sur une pièce : elle s'agrandit avec ses appareils, ses ouvertures, ses boutons automatiques, vos propres boutons, ses scènes et ses automatisations. |
 | **Fiches** | Toute ouverture, pastille ou meuble peut ouvrir sa propre fiche faite de widgets (commande de volet ou de portail, courbes, compteurs, VE…). |
 | **Panneaux latéraux** | 11 types de widgets et 65 widgets prêts à l'emploi : tarif en direct, VE, jauge, tuile avec courbe, thermostat, serrure, climat des pièces, tableaux jour / semaine / mois / année tirés des statistiques de HA… |
-| **Ambiance** | Facultative : jour et nuit d'après `sun.sun`, vraie météo sur les espaces extérieurs, traces de ce qui vient de changer, flux d'énergie, personnes à la maison ou absentes dans leur vraie direction. |
+| **Ambiance** | Facultative : jour et nuit d'après `sun.sun`, vraie météo sur les espaces extérieurs, traces de ce qui vient de changer, flux d'énergie, personnes à la maison ou absentes dans leur vraie direction, et [lumière](Light-FR) : soleil et ciel par les fenêtres, lune, halos colorés des lampes. |
 | **Alertes et replay** | Alertes plein plan (fumée, fuite, ouverture alors que la maison est vide…) et rejeu des dernières heures de tout le plan. |
-| **Éditeur** | Murs, pièces, ouvertures, 45 meubles vus du dessus et les vôtres, calques, groupes, magnétisme, annulation, modèles, import des pièces Home Assistant, *Nettoyer le plan*, export et import YAML / JSON. Réservé aux administrateurs. |
+| **Éditeur** | Murs, pièces, ouvertures, 45 meubles vus du dessus et les vôtres, barre flottante et fenêtres d'édition avec aperçu en direct, calques, groupes, magnétisme, annulation, modèles, import des pièces Home Assistant, *Nettoyer le plan*, export et import YAML / JSON. Réservé aux administrateurs. |
 | **Sécurité** | Actions sensibles (déverrouiller, ouvrir un garage, désarmer, lancer un script…) toujours confirmées dans un dialogue qui nomme le vrai service ; imports vérifiés avant d'être appliqués. Voir [Sécurité](Security-FR). |
 | **Partout** | Material Design 3 sur votre thème HA, clair et sombre, ordinateur et téléphone, français et anglais. |
 
@@ -30,7 +30,23 @@ dans le tableau de bord avec un éditeur intégré : pas d'image de plan à pré
 |---|---|---|---|
 | ![Vue de pièce](images/room-view-pc-dark.png) | ![Fiche de la borne](images/card-ev-pc-light.png) | ![Éditeur](images/editor-pc-dark.png) | ![Téléphone, thème clair](images/plan-phone-light.png) |
 
-> Les captures viennent de la démo, avec l'interface en anglais ; l'interface de la carte est aussi en français.
+> Les captures viennent de la démo ; celles de la 0.2.0 montrent l'interface en français, les plus anciennes l'interface en anglais.
+
+## Nouveautés de la 0.2.0
+
+| | |
+|---|---|
+| **[Lumière](Light-FR)** | Soleil par les fenêtres, lumière du ciel en faisceau diffus (`sky_diffusion`), lumière rediffusée, lumière entre pièces par les portes ouvertes et les verrières, lune d'après sa vraie position et sa phase, halos de lampes colorés qui se mélangent ; intensités et teintes en kelvins ; les nuages graduent le soleil, la météo n'est plus peinte à l'intérieur. |
+| **[Ouvertures](Drawing-the-plan-FR#ouvertures)** | Plusieurs capteurs sur une ouverture (`contact` en liste), `bay` ; pour la lumière : `sill` / `height`, portes vitrées (`glazed`), avancées de toit, lames des volets. |
+| **[Éditeur](Editor-guide-FR#barre-flottante-et-fenêtres-dédition)** | Plus de panneau latéral : barre flottante, puis fenêtre d'édition à onglets avec aperçu en direct pour tous les éléments ; sélection multiple ; *Calques* et *Ambiance* en fenêtres (6 onglets, pièce fictive) ; verrou, **Appliquer** (Ctrl+S), couleurs nommées, pastilles seulement dans la vue de leur pièce. |
+| **[Nettoyer le plan](Clean-up-the-plan-FR)** | Contrôles facultatifs : côté dehors des fenêtres, volets reliés à rien. |
+
+| Lumière du jour | Fenêtre d'édition |
+|---|---|
+| ![Lumière du jour dans l'appartement de démo](images/light-day-pc-dark-fr.png) | ![Fenêtre d'édition d'une pièce](images/editor-room-dialog-pc-dark-fr.png) |
+
+Les nouvelles pages et sections sont marquées *Nouveau en 0.2.0*. Tant que la 0.2.0 n'est pas publiée, une carte en
+version 0.1.0 ne les a pas.
 
 ## Par où commencer
 
@@ -44,7 +60,7 @@ dans le tableau de bord avec un éditeur intégré : pas d'image de plan à pré
   [Nettoyer le plan](Clean-up-the-plan-FR)
 - **Home Assistant** : [Entités](Entities-FR) (ce que chaque domaine fait sur le plan) · [Widgets](Widgets-FR) (panneaux et fiches)
 - **Utilisation** : [Utiliser la carte](Using-the-card-FR) (vue de pièce, fiches, panneaux, tablette murale) ·
-  [Puces du résumé et alertes](Summary-chips-and-alerts-FR) · [Ambiance](Ambience-FR) ·
+  [Puces du résumé et alertes](Summary-chips-and-alerts-FR) · [Ambiance](Ambience-FR) · [Lumière](Light-FR) ·
   [Revoir la journée et exemples](Replay-and-showcase-FR) · [Thèmes et langues](Themes-and-languages-FR)
 - **Pratique** : [Recettes](Recipes-FR) · [Dépannage et FAQ](Troubleshooting-and-FAQ-FR) · [Sécurité](Security-FR) ·
   [Vie privée, sécurité et performances](Privacy-security-and-performance-FR)
@@ -58,7 +74,7 @@ fonctionne et où rien n'est jamais envoyé à vos appareils. Voir [Premiers pas
 ## À propos de ce wiki
 
 Les clés de configuration sont en anglais ; l'interface de la carte suit la langue de votre profil Home Assistant
-(français ou anglais). Ce wiki décrit la version 0.1.0 ; les changements d'une version à l'autre sont listés dans le
+(français ou anglais). Ce wiki décrit la version 0.2.0 ; les changements d'une version à l'autre sont listés dans le
 [CHANGELOG.md](https://github.com/TooMuhtsh/maquette-card/blob/main/CHANGELOG.md) du dépôt. La version installée
 s'affiche en haut de ⚙ Paramètres dans l'éditeur.
 

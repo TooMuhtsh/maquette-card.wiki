@@ -47,7 +47,7 @@ summary:
   vient du `presence` de la puce, sinon du `presence` de la carte (⚙ *Paramètres › Fonctions › Présence par défaut*),
   sinon de `zone.home` : un nombre > 0, ou `home` / `on`, signifie que quelqu'un est là.
 - Un toucher sur une puce `entity` ouvre son plus d'infos.
-- Dans l'éditeur, cliquez une puce pour la modifier, **+ Puce** en ajoute une (chaque type intégré une fois, autant de
+- Dans l'éditeur, cliquez une puce, puis *Modifier* dans sa barre flottante (aperçu : la puce elle-même) ; **+ Puce** en ajoute une (chaque type intégré une fois, autant de
   puces d'entité que vous voulez), et glissez une puce à côté d'une autre, sous elle (empilée) ou sous toutes (nouvelle
   ligne).
 - Le mode tablette masque les puces sauf avec `tablet.summary: true`.

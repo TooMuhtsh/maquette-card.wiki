@@ -155,10 +155,33 @@ vantaux, `outward: true` les ouvre vers l'extérieur, `sliding` dessine deux pan
 ### Volets, contacts et moteurs
 
 - `contact` : un `binary_sensor` (door, window, opening, garage_door) ou toute entité dont l'état est `on` / `open`.
+  *Nouveau en 0.2.0* : une **liste** de 8 capteurs au plus pour une même ouverture (un capteur par vantail) : ouverte dès
+  que l'un l'est, fermée quand l'un répond et qu'aucun n'est ouvert, indisponible seulement quand tous le sont. Comptée une
+  fois dans les puces et les alertes, une ligne par capteur dans sa fiche.
 - `shutter` : un `cover` ; `shutter_only: true` ne dessine que le volet (un volet sur un mur sans fenêtre modélisée).
 - `entity` : un `cover` motorisé (portail, porte de garage), utilisé pour l'état quand il n'y a pas de `contact`.
 - `bay` : donnez le même nom à chaque vantail d'une baie : une seule fiche, une seule ligne dans la vue de pièce, comptée
-  une fois dans la puce des ouvertures ouvertes.
+  une fois dans la puce des ouvertures ouvertes (et une seule tache de soleil).
+
+```yaml
+  - type: window
+    seg: [600, 0, 840, 0]
+    name: Baie de la chambre
+    contact: [binary_sensor.chambre_gauche, binary_sensor.chambre_droite]
+    leaves: 2
+    swing: sliding
+```
+
+### Clés de lumière
+
+*Nouveau en 0.2.0*, utilisées seulement par la [lumière de l'ambiance](Light-FR), toutes facultatives :
+
+| Clé | Rôle |
+|---|---|
+| `sill` · `height` | Bas et haut du vitrage (cm). Défaut 90 / 215 ; 180 cm de large ou plus = jusqu'au sol |
+| `glazed` | Porte seulement : `full` (porte vitrée) ou `top` (petite vitre en haut) : laisse entrer le jour comme une fenêtre |
+| `overhang` · `overhang_height` | Avancée de toit au-dessus de l'ouverture (cm) : arrête le soleil haut d'été |
+| `slats` | Avec un volet : `tilt` (lames orientables, `current_tilt_position`) ou `vented` (rais de lumière une fois fermé) |
 
 ### Toucher et fiche
 
@@ -168,12 +191,16 @@ contact (sinon de son entité, sinon de son volet). Voir [Utiliser la carte › 
 
 ### Dans l'éditeur
 
-*Ajouter › Ouvertures* propose des préréglages et **Créer une ouverture** ([Guide de l'éditeur](Editor-guide-FR#créer-une-ouverture)).
-Quand une ouverture est tracée, ses capteurs sont cherchés parmi les entités libres de la pièce qu'elle borde ; `outside`
-est réglé à l'opposé de la pièce intérieure. Le panneau suggère un contact ou un volet libre de la pièce, ou le type qui
+*Ajouter › Ouvertures* propose des préréglages et **Créer une ouverture** ([Guide de l'éditeur](Editor-guide-FR#créer-une-ouverture)) ;
+le préréglage *Porte-fenêtre* est vitré. Quand une ouverture est tracée, ses capteurs sont cherchés parmi les entités
+libres de la pièce qu'elle borde ; `outside` est réglé à l'opposé de la pièce intérieure. Un clic l'entoure de sa
+[barre flottante](Editor-guide-FR#barre-flottante-et-fenêtres-dédition), puis *Modifier* (ou double-clic) ouvre sa
+fenêtre d'édition, avec l'aperçu dans sa pièce : onglets **Général** (type, vantaux, sens d'ouverture, côté dehors, baie),
+**Capteurs** (contact, *Ajouter un capteur*, volet, entité motorisée), **Lumière** (vitrage de la porte, allège, hauteur,
+avancée de toit, lames), **Fiche** et **Animation**. Elle suggère un contact ou un volet libre de la pièce, ou le type qui
 correspond à la classe d'appareil du contact (« Type d'après le contact : Porte » › **Appliquer**).
 
-![Panneau d'une ouverture](images/editor-opening-pc-dark.png)
+![Fenêtre d'édition d'une ouverture, avec son aperçu en direct](images/editor-opening-dialog-pc-dark-fr.png)
 
 ## Textes et zones d'informations
 
@@ -196,7 +223,7 @@ texts:
 
 Chaque ligne affiche une icône (d'après `icon`, le nom de l'attribut, l'icône de l'entité ou sa classe d'appareil), le nom
 et la valeur ; la toucher ouvre son plus d'infos. Éditeur : **T**, ou *Ajouter › Zone d'informations*, puis **+ Entité**
-dans son panneau.
+dans sa fenêtre d'édition.
 
 ## Étiquettes des pièces, couleurs et légende
 
@@ -240,6 +267,10 @@ layers:
 
 Par élément : `hidden: true` le masque en vue (il compte toujours dans les puces), `level` le range dans son calque (plus
 haut = au-dessus ; tapis et espaces nommés valent `-1` par défaut).
+
+*Nouveau en 0.2.0* : `locked: true` sur une pièce, une ouverture, une pastille, un texte ou un meuble l'empêche de bouger
+ou d'être redimensionné à la souris ou aux flèches (il reste modifiable dans sa fenêtre d'édition ; un clic va à ce qui est
+dessous). Les murs et les limites se verrouillent par calque (`layers.locked`).
 
 Les **groupes** lient des éléments pour qu'ils se sélectionnent et se déplacent ensemble : `groups: [{id, name}]`,
 `group: <id>` sur un élément, une 5e valeur sur un mur ou une limite. Éditeur : sélectionnez plusieurs éléments,

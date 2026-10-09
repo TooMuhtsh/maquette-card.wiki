@@ -3,12 +3,13 @@
 # Ambiance
 
 Des calques facultatifs qui rendent le plan vivant : le jour et la nuit, la vraie météo, les traces de ce qui vient de
-changer, les flux d'énergie et les personnes. Discrets par défaut, dessinés sous les pastilles, jamais dans l'éditeur
-(sauf en aperçu en direct tant que le panneau *Ambiance et animations* est ouvert). Tout vient de Home Assistant : aucun
+changer, les flux d'énergie, les personnes et, *nouveau en 0.2.0*, la [lumière](Light-FR) (soleil, ciel, lune et lampes).
+Discrets par défaut, dessinés sous les pastilles, jamais dans l'éditeur (sauf en aperçu en direct tant que la fenêtre
+*Ambiance et animations* est ouverte). Tout vient de Home Assistant : aucun
 service extérieur.
 
 - [L'activer](#lactiver) · [Intensité et nord](#intensité-et-nord)
-- [Jour et nuit](#jour-et-nuit) · [Météo](#météo) · [Traces](#traces) · [Flux d'énergie](#flux-dénergie) · [Personnes](#personnes)
+- [Jour et nuit](#jour-et-nuit) · [Lumière](Light-FR) · [Météo](#météo) · [Traces](#traces) · [Flux d'énergie](#flux-dénergie) · [Personnes](#personnes)
 - [Animations](#animations) · [Niveau d'animation](#niveau-danimation)
 
 ![Du jour à la nuit, les lumières s'allument](images/day-night.gif)
@@ -24,15 +25,19 @@ ambience:
   traces: 10                # activé par défaut (minutes)
   energy: true              # désactivé sauf s'il est réglé
   people: true              # désactivé sauf s'il est réglé
+  light: true               # activée par défaut, voir Lumière
 ```
 
 Dès que `ambience` existe (même `ambience: {}`), **jour et nuit** et **traces** sont activés ; mettez-les à `false` pour
-les couper. Météo, flux d'énergie et personnes restent désactivés tant que vous ne les réglez pas.
+les couper. La **lumière** aussi est activée (`light: false` pour la couper). Météo, flux d'énergie et personnes restent
+désactivés tant que vous ne les réglez pas.
 
-Éditeur : *Ambiance et animations* › **Ambiance du plan**, puis *Intensité*, **Nord du plan (°)**, *Jour et nuit*,
-*Météo*, *Traces*, *Flux d'énergie*, *Personnes*.
+Éditeur : *Ambiance et animations*. *Nouveau en 0.2.0* : une fenêtre à 6 onglets, comme ⚙ Paramètres : **Général**
+(ambiance du plan, intensité, **Nord du plan (°)**, jour et nuit, météo, traces), **Lumière** (voir [Lumière](Light-FR)),
+**Personnes**, **Énergie**, **Animations** et **Alertes**. Le plan derrière montre l'ambiance en direct ; l'onglet Lumière
+ajoute une pièce fictive avec une heure et une météo d'aperçu. Rien n'est enregistré avant **Appliquer** ou **Enregistrer**.
 
-![Le panneau Ambiance et animations](images/ambience-panel-pc-dark.png)
+![La fenêtre Ambiance, onglet Lumière, avec la pièce fictive](images/ambience-light-tab-pc-light-fr.png)
 
 ## Intensité et nord
 
@@ -59,6 +64,7 @@ ambience:
 - **Lumière du soleil** : tant que le soleil est levé, les espaces extérieurs reçoivent un dégradé de lumière venant du
   côté du soleil (azimut + `north`), orange chaud quand le soleil est bas, jaune pâle plus haut.
 - Rafraîchi toutes les 30 secondes, avec des transitions lentes.
+- À l'intérieur, le soleil, le ciel et la lune sont dessinés par la [lumière](Light-FR).
 
 ![La nuit sur l'appartement de démo](images/night-pc-dark.png)
 
@@ -86,6 +92,8 @@ ambience:
 
 - **Nuages** : leur nombre suit `cloud_coverage` quand l'entité l'a, sinon la condition ; ils dérivent plus vite avec le
   vent et s'estompent la nuit.
+- *Nouveau en 0.2.0* : `cloud_coverage` gradue aussi le soleil direct de la [lumière](Light-FR) ; nuages, brouillard et
+  pluie ne sont peints que sur les extérieurs, jamais sur les pièces intérieures.
 - **Direction** : `direction` en degrés (135 par défaut : du haut gauche vers le bas droite), ou `wind` pour suivre le vrai
   vent (`wind_bearing` + `north`, au-dessus de 3 km/h ; `wind_speed` en km/h, m/s, mph ou nœuds).
 - `intensity` : facteur de 0 à 2 appliqué à `ambience.intensity`.
@@ -151,7 +159,8 @@ ambience:
 ```
 
 - **À la maison** (état `home`) : avatars côte à côte à `home` (défaut : le centre des pièces intérieures). Dans l'éditeur,
-  panneau Ambiance ouvert, glissez les avatars pour régler `home` en `[x, y]`.
+  *Ambiance et animations* › *Personnes* › **Placer sur le plan**, glissez les avatars pour régler `home` en `[x, y]`,
+  puis Échap.
 - **Absente, `direction`** : au bord du plan, dans la vraie direction de la personne depuis la position de la maison dans
   Home Assistant (`latitude` / `longitude` + `north`), avec la distance (« 8,1 km ») ou le nom de la zone.
 - **Absente, `zone`** : une rangée de puces en bas, avec le nom de la zone (« Absent » hors de toute zone).

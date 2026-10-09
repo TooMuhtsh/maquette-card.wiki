@@ -7,7 +7,8 @@ corner, a wall drawn twice, a stub sticking out, walls left under a door. **Clea
 and fixes what you tick, in one undoable step.
 
 The room outlines are the reference: walls and openings are checked against them. No configuration key is added: the
-result is plain `rooms`, `walls` and `openings`.
+result is plain `rooms`, `walls` and `openings`. *New in 0.2.0*: it also flags windows without an outside side and
+shutters linked to nothing.
 
 ![Clean up the plan: defects circled on the left, fixes to tick on the right](images/cleanup-pc-dark.png)
 
@@ -48,14 +49,16 @@ Under **Optional**, unticked by default:
 | **Close passages between rooms** | Shared edges without a wall, also **room by room** (leave open plan spaces open) |
 | **Snap nearly matching corners** | Room corners less than 6 cm apart. With rounding, the only fix that changes room shapes |
 | **Round to 5 cm** | Corners, walls and openings. Offered only when at least 30 % of the coordinates are off the 5 cm grid, which is typical of a plan traced from an image |
+| **Set the outside side of windows** *(new in 0.2.0)* | A window or glazed door without `outside` (an indoor room on one side only) gets no [daylight](Light): sets `outside` towards the exterior. An interior glass wall between two rooms is left alone |
+| **Remove shutters linked to nothing** *(new in 0.2.0)* | A `shutter` pointing to an entity that does not exist, or `shutter_only` without a `shutter`: the link is removed |
 
 ![Optional fixes, room by room](images/cleanup-options-pc-dark.png)
 
 **Apply · n** runs the ticked fixes. The result is the same whatever the way the walls were drawn and whatever the
 orientation of the plan; running it again right away finds nothing more.
 
-> **Tip: mark outdoor spaces.** Set `outside: true` on carports, terraces, balconies and gardens (**Outdoor** in the room
-> panel): *Add missing walls* never adds a wall around them.
+> **Tip: mark outdoor spaces.** Set `outside: true` on carports, terraces, balconies and gardens (**Outdoor** in the room's
+> edit dialog): *Add missing walls* never adds a wall around them.
 
 ## Undo, three ways
 

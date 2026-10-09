@@ -60,7 +60,19 @@ first ([CHANGELOG › Former French keys](https://github.com/TooMuhtsh/maquette-
 
 ### Openings are not linked to my sensors when I draw them
 They are looked up in the room the opening borders: give the room its Home Assistant `area` (or name it like the area).
-Entities already on the plan are skipped. Use the suggestions of the opening panel, or pick the entity by hand.
+Entities already on the plan are skipped. Use the suggestions of the opening's edit dialog (*Sensors* tab), or pick the entity by hand.
+
+### Where is the side panel? *(0.2.0)*
+It is gone. Click an element: a small floating toolbar appears next to it; *Edit*, a double-click or Enter opens its
+edit dialog with a live preview. *Layers* and *Ambience and animations* are dialogs too. See
+[Editor guide › Floating toolbar and edit dialogs](Editor-guide#floating-toolbar-and-edit-dialogs).
+
+### Save closes the editor *(0.2.0)*
+Yes: **Save** saves and leaves. To save and keep editing, use **Apply** (Ctrl+S).
+
+### An element no longer moves with the mouse
+It is locked (`locked: true`, padlock in its floating toolbar), or its layer is locked in *Layers*. A click on a locked
+element goes to what lies underneath: select it from *Layers › Plan elements*.
 
 ## Display
 
@@ -82,10 +94,20 @@ Check the [active rule](Entities#the-active-rule): without `threshold`, only `on
 For a thermostat use `active_attribute: hvac_action`, for a plug `active: <power sensor>` with `threshold`.
 
 ### The weather doesn't show
-It is painted only on rooms with `outside: true`. The editor's Ambience panel warns when there are none.
+It is painted only on rooms with `outside: true`, never over indoor rooms. The editor's Ambience dialog warns when there
+are none.
 
 ### The ambience doesn't show in the editor
-It is drawn in the editor only while the *Ambience and animations* panel is open.
+It is drawn in the editor only while the *Ambience and animations* dialog is open.
+
+### No sun or daylight in a room *(0.2.0)*
+Daylight only comes through `window` openings and glazed doors (`glazed`) that have an `outside` side; check
+`ambience.north`, then the shutter (closed = no sun) and the weather (`cloud_coverage` 90 % or more, rain, fog or snow =
+no direct sun). *Clean up the plan* can set the missing `outside` sides. See [Light](Light#tips).
+
+### The light is too strong, too pale or too sharp
+Set `light.sky`, `light.bounce` and `light.sun` (0 to 2), and `light.sky_diffusion` (0.6 by default; higher = softer
+beam), or use the sliders of *Ambience and animations › Light* with the sample room. `light: false` turns it off.
 
 ### People are not at the right place when away
 Their direction comes from their `latitude` / `longitude` and the Home Assistant home location; check `ambience.north`

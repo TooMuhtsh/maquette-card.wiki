@@ -252,7 +252,7 @@ ambience:
   energy: {threshold: 20}
 ```
 
-Éditeur : *Remplir depuis l'appareil* sur le tableau construit cette fiche avec les entités du compteur.
+Éditeur : *Remplir depuis l'appareil* (onglet *Fiche* de la fenêtre d'édition du tableau) construit cette fiche avec les entités du compteur.
 
 ## Frigo à ne jamais éteindre
 

@@ -41,7 +41,8 @@ On an empty plan the card offers three ways to start:
 
 1. Press **R** (or the *Rectangular room with walls* tool) and click two opposite corners. The room and its four walls
    are created; walls shared with a neighbour are not duplicated.
-2. The new room is selected: type its **Name**, then its exact **Width (cm)** and **Height (cm)** in the panel.
+2. The new room is selected, with its floating toolbar: **Edit** (or double-click) opens its edit dialog; type its
+   **Name**, then its exact **Width (cm)** and **Height (cm)**.
 3. Pick its **Temperature** and **Humidity** sensors: the room is tinted by temperature (blue at 17 °C, red at 28 °C)
    and its label shows both values.
 4. Link it to a **Home Assistant area**: the room view then lists the area's devices, scenes and automations, and the
@@ -53,11 +54,11 @@ the weather. See [Drawing the plan](Drawing-the-plan).
 
 ![Drawing two rooms with R, naming them, then placing a sofa and a bed](images/draw-your-home.gif)
 
-![Editor with a room selected: name, size, sensors](images/editor-room-pc-light.png)
+![Edit dialog of a room: name, size, sensors, with its live preview](images/editor-room-dialog-pc-dark.png)
 
 ## 4. Place the doors and windows
 
-- The room panel lists the contacts and covers of its area that are not on the plan yet (**To place on the walls**):
+- The room's edit dialog (tab *Home Assistant area*) lists the contacts and covers of its area that are not on the plan yet (**To place on the walls**):
   click one, then click its two ends on a wall.
 - Or **Add › Openings** and pick a preset (*Window + shutter + contact*, *Door + contact*, *Sliding bay window*,
   *Garage door*…), then click both ends on a wall. Its sensors are looked up among the free entities of the room it

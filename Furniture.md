@@ -14,7 +14,7 @@ power and opens its own card.
 ## Placing furniture
 
 *Add › Furniture*, then click (or drag) on the plan. A piece snaps to the grid and sticks to the inside of horizontal and
-vertical walls (Alt: free). In its panel: **Type**, **Width / Depth** (or diameter for round pieces), **Chairs** for
+vertical walls (Alt: free). In its edit dialog: **Type**, **Width / Depth** (or diameter for round pieces), **Chairs** for
 tables, rotation (−15°, −90°, +90°, +15°, or an angle) and **Mirror**. Furniture inside a room follows the room when it
 is moved or resized.
 
@@ -129,7 +129,7 @@ furniture:
 Only connected furniture is clickable in the view, through a centred target of at least 44 × 44 px; keyboard and screen
 readers get its name, state and value.
 
-**In the editor**, the *Connected* section of the furniture panel sets the entity, the value, the colour, *Always
+**In the editor**, the *Connected* section of the furniture's edit dialog sets the entity, the value, the colour, *Always
 tinted*, the tap behaviour, *Protected* and the advanced keys (`active`, `active_attribute`, `threshold`, unit,
 decimals). Then:
 

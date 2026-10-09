@@ -7,7 +7,8 @@ d'un angle, un mur tracé deux fois, un bout qui dépasse, des murs restés sous
 les montre, et corrige ce que vous cochez, en une seule étape annulable.
 
 Les contours des pièces servent de référence : murs et ouvertures sont vérifiés par rapport à eux. Aucune clé de
-configuration n'est ajoutée : le résultat, ce sont de simples `rooms`, `walls` et `openings`.
+configuration n'est ajoutée : le résultat, ce sont de simples `rooms`, `walls` et `openings`. *Nouveau en 0.2.0* : il
+signale aussi les fenêtres sans côté dehors et les volets reliés à rien.
 
 ![Nettoyer le plan : défauts entourés à gauche, corrections à cocher à droite](images/cleanup-pc-dark.png)
 
@@ -49,6 +50,8 @@ Sous **Facultatif**, décochées par défaut :
 | **Fermer les passages entre pièces** | Bords communs sans mur, aussi **pièce par pièce** (laissez ouverts les espaces décloisonnés) |
 | **Aimanter les sommets presque confondus** | Sommets de pièces à moins de 6 cm l'un de l'autre. Avec l'arrondi, la seule correction qui change la forme des pièces |
 | **Arrondir à 5 cm** | Sommets, murs et ouvertures. Proposé seulement quand au moins 30 % des coordonnées sont hors de la grille de 5 cm, ce qui est typique d'un plan décalqué d'une image |
+| **Poser le côté dehors des fenêtres** *(nouveau en 0.2.0)* | Une fenêtre ou une porte vitrée sans `outside` (une pièce intérieure d'un seul côté) ne reçoit pas de [lumière du jour](Light-FR) : pose `outside` vers l'extérieur. Une verrière entre deux pièces n'est pas touchée |
+| **Retirer les volets reliés à rien** *(nouveau en 0.2.0)* | Un `shutter` qui pointe vers une entité qui n'existe pas, ou `shutter_only` sans `shutter` : le lien est retiré |
 
 ![Corrections facultatives, pièce par pièce](images/cleanup-options-pc-dark.png)
 
@@ -56,7 +59,7 @@ Sous **Facultatif**, décochées par défaut :
 tracés et quelle que soit l'orientation du plan ; relancé aussitôt, il ne trouve plus rien.
 
 > **Astuce : marquez les espaces extérieurs.** Réglez `outside: true` sur les carports, terrasses, balcons et jardins
-> (**Extérieur** dans le panneau de la pièce) : *Ajouter les murs manquants* n'ajoute jamais de mur autour d'eux.
+> (**Extérieur** dans la fenêtre d'édition de la pièce) : *Ajouter les murs manquants* n'ajoute jamais de mur autour d'eux.
 
 ## Annuler, de trois façons
 

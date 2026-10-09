@@ -14,7 +14,7 @@ l'appareil est actif, affiche sa puissance et ouvre sa propre fiche.
 ## Poser un meuble
 
 *Ajouter › Meubles*, puis cliquez (ou glissez) sur le plan. Un meuble s'aimante à la grille et se colle à l'intérieur des
-murs horizontaux et verticaux (Alt : libre). Dans son panneau : **Type**, **Largeur / Profondeur** (ou diamètre pour les
+murs horizontaux et verticaux (Alt : libre). Dans sa fenêtre d'édition : **Type**, **Largeur / Profondeur** (ou diamètre pour les
 meubles ronds), **Chaises** pour les tables, rotation (−15°, −90°, +90°, +15°, ou un angle) et **Miroir**. Un meuble
 posé dans une pièce suit la pièce quand on la déplace ou la redimensionne.
 
@@ -129,7 +129,7 @@ furniture:
 Seuls les meubles connectés sont cliquables en vue, par une cible centrée d'au moins 44 × 44 px ; le clavier et les
 lecteurs d'écran reçoivent son nom, son état et sa valeur.
 
-**Dans l'éditeur**, la section *Connecté* du panneau du meuble règle l'entité, la valeur, la couleur, *Toujours teinté*,
+**Dans l'éditeur**, la section *Connecté* de la fenêtre d'édition du meuble règle l'entité, la valeur, la couleur, *Toujours teinté*,
 le toucher, *Protégé* et les clés avancées (`active`, `active_attribute`, `threshold`, unité, décimales). Ensuite :
 
 - **Remplir depuis l'appareil** : propose une fiche construite avec les autres entités du même appareil Home Assistant,

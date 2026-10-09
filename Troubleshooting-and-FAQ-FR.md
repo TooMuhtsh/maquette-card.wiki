@@ -65,8 +65,20 @@ convertissez-les d'abord vers les clés anglaises
 
 ### Les ouvertures ne sont pas reliées à mes capteurs quand je les trace
 Ils sont cherchés dans la pièce que l'ouverture borde : donnez à la pièce son `area` Home Assistant (ou nommez-la comme la
-pièce Home Assistant). Les entités déjà sur le plan sont écartées. Utilisez les suggestions du panneau de l'ouverture, ou
-choisissez l'entité à la main.
+pièce Home Assistant). Les entités déjà sur le plan sont écartées. Utilisez les suggestions de la fenêtre d'édition de
+l'ouverture (onglet *Capteurs*), ou choisissez l'entité à la main.
+
+### Où est passé le panneau latéral ? *(0.2.0)*
+Il n'existe plus. Cliquez un élément : une petite barre flottante apparaît à côté ; *Modifier*, un double-clic ou Entrée
+ouvre sa fenêtre d'édition, avec un aperçu en direct. *Calques* et *Ambiance et animations* sont aussi des fenêtres. Voir
+[Guide de l'éditeur › Barre flottante et fenêtres d'édition](Editor-guide-FR#barre-flottante-et-fenêtres-dédition).
+
+### Enregistrer ferme l'éditeur *(0.2.0)*
+Oui : **Enregistrer** enregistre et quitte. Pour enregistrer sans quitter, utilisez **Appliquer** (Ctrl+S).
+
+### Un élément ne bouge plus à la souris
+Il est verrouillé (`locked: true`, cadenas dans sa barre flottante), ou son calque l'est dans *Calques*. Un clic sur un
+élément verrouillé va à ce qui est dessous : sélectionnez-le depuis *Calques › Éléments du plan*.
 
 ## Affichage
 
@@ -90,11 +102,20 @@ Vérifiez la [règle de l'état actif](Entities-FR#règle-de-létat-actif) : san
 puissance>` avec `threshold`.
 
 ### La météo ne s'affiche pas
-Elle n'est peinte que sur les pièces avec `outside: true`. Le panneau Ambiance de l'éditeur prévient quand il n'y en a
-aucune.
+Elle n'est peinte que sur les pièces avec `outside: true`, jamais sur les pièces intérieures. La fenêtre Ambiance de
+l'éditeur prévient quand il n'y en a aucune.
 
 ### L'ambiance ne s'affiche pas dans l'éditeur
-Elle n'est dessinée dans l'éditeur que tant que le panneau *Ambiance et animations* est ouvert.
+Elle n'est dessinée dans l'éditeur que tant que la fenêtre *Ambiance et animations* est ouverte.
+
+### Pas de soleil ni de lumière du jour dans une pièce *(0.2.0)*
+Le jour n'entre que par les ouvertures `window` et les portes vitrées (`glazed`) qui ont un côté `outside` ; vérifiez
+`ambience.north`, puis le volet (fermé = pas de soleil) et la météo (`cloud_coverage` à 90 % ou plus, pluie, brouillard ou
+neige = pas de soleil direct). *Nettoyer le plan* peut poser les côtés dehors manquants. Voir [Lumière](Light-FR#conseils).
+
+### La lumière est trop forte, trop pâle ou trop nette
+Réglez `light.sky`, `light.bounce` et `light.sun` (0 à 2), et `light.sky_diffusion` (0,6 par défaut ; plus haut =
+faisceau plus doux), ou les curseurs de *Ambiance et animations › Lumière* avec la pièce fictive. `light: false` l'éteint.
 
 ### Les personnes absentes ne sont pas au bon endroit
 Leur direction vient de leurs `latitude` / `longitude` et de la position de la maison dans Home Assistant ; vérifiez

@@ -3,11 +3,11 @@
 # Ambience
 
 Optional layers that make the plan feel alive: day and night, the real weather, traces of what just changed, energy
-flows and people. Discreet by default, drawn under the badges, never in the editor (except as a live preview while the
-*Ambience and animations* panel is open). Everything comes from Home Assistant: no external service.
+flows, people and, *new in 0.2.0*, [light](Light) (sun, sky, moon and lamps). Discreet by default, drawn under the
+badges, never in the editor (except as a live preview while the *Ambience and animations* dialog is open). Everything comes from Home Assistant: no external service.
 
 - [Turning it on](#turning-it-on) · [Intensity and north](#intensity-and-north)
-- [Day and night](#day-and-night) · [Weather](#weather) · [Traces](#traces) · [Energy flows](#energy-flows) · [People](#people)
+- [Day and night](#day-and-night) · [Light](Light) · [Weather](#weather) · [Traces](#traces) · [Energy flows](#energy-flows) · [People](#people)
 - [Animations](#animations) · [Animation level](#animation-level)
 
 ![Day to night, lights turning on](images/day-night.gif)
@@ -23,15 +23,18 @@ ambience:
   traces: 10                # on by default (minutes)
   energy: true              # off unless set
   people: true              # off unless set
+  light: true               # on by default, see Light
 ```
 
 As soon as `ambience` exists (even `ambience: {}`), **day and night** and **traces** are on; set them to `false` to turn
-them off. Weather, energy flows and people are off until you set them.
+them off. **Light** is on too (`light: false` to turn it off). Weather, energy flows and people are off until you set them.
 
-Editor: *Ambience and animations* › **Plan ambience**, then *Intensity*, **Plan north (°)**, *Day and night*,
-*Weather*, *Traces*, *Energy flow*, *People*.
+Editor: *Ambience and animations*. *New in 0.2.0*: a dialog with 6 tabs, like ⚙ Settings: **General** (plan ambience,
+intensity, **Plan north (°)**, day and night, weather, traces), **Light** (see [Light](Light)), **People**, **Energy**,
+**Animations** and **Alerts**. The plan behind it shows the ambience live; the Light tab adds a sample room with a
+preview time and weather. Nothing is saved until **Apply** or **Save**.
 
-![The Ambience and animations panel](images/ambience-panel-pc-dark.png)
+![The Ambience dialog, Light tab, with the sample room](images/ambience-light-tab-pc-light.png)
 
 ## Intensity and north
 
@@ -58,6 +61,7 @@ ambience:
 - **Sunlight**: while the sun is up, outdoor rooms get a light gradient coming from the sun's side (azimuth + `north`),
   warm orange when the sun is low, pale yellow higher up.
 - Refreshed every 30 seconds, with slow transitions.
+- Indoors, the sun, the sky and the moon are drawn by the [light](Light).
 
 ![Night on the demo apartment](images/night-pc-dark.png)
 
@@ -84,6 +88,8 @@ ambience:
 
 - **Clouds**: their number follows `cloud_coverage` when the entity has it, else the condition; they drift faster with
   the wind and fade at night.
+- *New in 0.2.0*: `cloud_coverage` also grades the direct sun of the [light](Light); clouds, fog and rain are painted on
+  outdoor rooms only, never over indoor rooms.
 - **Direction**: `direction` in degrees (default 135: from top left to bottom right), or `wind` to follow the real wind
   (`wind_bearing` + `north`, above 3 km/h; `wind_speed` in km/h, m/s, mph or kn).
 - `intensity`: factor 0–2 on `ambience.intensity`.
@@ -146,7 +152,7 @@ ambience:
 ```
 
 - **At home** (state `home`): avatars side by side at `home` (default: the centre of the indoor rooms). In the editor,
-  with the Ambience panel open, drag the avatars to set `home` as `[x, y]`.
+  *Ambience and animations* › *People* › **Place on the plan**, drag the avatars to set `home` as `[x, y]`, then Esc.
 - **Away, `direction`**: on the edge of the plan, in the person's real direction from the Home Assistant home location
   (`latitude` / `longitude` + `north`), with the distance ("8.1 km") or the zone name.
 - **Away, `zone`**: a row of chips along the bottom, with the zone name ("Away" outside any zone).

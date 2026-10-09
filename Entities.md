@@ -262,7 +262,7 @@ from the contact: Door" › **Apply**.
 
 ## Fill from device
 
-In the card section of a furniture, opening or badge panel, **Fill from device** builds a card from the entities sharing
+In the *Card* tab of the edit dialog of a furniture, opening or badge, **Fill from device** builds a card from the entities sharing
 the same Home Assistant device (hidden and configuration entities left out), shows the real result, then **Add** or
 **Replace card**:
 

@@ -152,10 +152,33 @@ plan: `left` / `right` is the hinge side **seen from inside** (facing `outside`)
 ### Shutters, contacts and motors
 
 - `contact`: a `binary_sensor` (door, window, opening, garage_door) or anything whose state is `on` / `open`.
+  *New in 0.2.0*: a **list** of up to 8 sensors for one opening (a sensor on each leaf): open as soon as one is, closed
+  when one answers and none is open, unavailable only when all are. Counted once in the chips and alerts, one line per
+  sensor in its card.
 - `shutter`: a `cover`; `shutter_only: true` draws only the shutter (a shutter on a wall without a modelled window).
 - `entity`: a motorised `cover` (gate, garage door), used for the state when there is no `contact`.
 - `bay`: give the same name to every leaf of a bay window: one card, one line in the room view, counted once in the
-  open-openings chip.
+  open-openings chip (and one sun patch).
+
+```yaml
+  - type: window
+    seg: [600, 0, 840, 0]
+    name: Bedroom bay
+    contact: [binary_sensor.bedroom_left, binary_sensor.bedroom_right]
+    leaves: 2
+    swing: sliding
+```
+
+### Light keys
+
+*New in 0.2.0*, used by the [ambience light](Light) only, all optional:
+
+| Key | Meaning |
+|---|---|
+| `sill` · `height` | Bottom and top of the glazing (cm). Default 90 / 215; 180 cm wide or more = down to the floor |
+| `glazed` | Door only: `full` (glazed door) or `top` (small pane at the top): lets daylight in like a window |
+| `overhang` · `overhang_height` | Roof overhang above the opening (cm): blocks the high summer sun |
+| `slats` | With a shutter: `tilt` (tilting slats, `current_tilt_position`) or `vented` (streaks of light when closed) |
 
 ### Tap and card
 
@@ -164,12 +187,15 @@ An opening with a `card` (or `tap: card`) opens its card on tap; otherwise a tap
 
 ### In the editor
 
-*Add › Openings* offers presets and **Create an opening** ([Editor guide](Editor-guide#create-an-opening)). When an
-opening is drawn, its sensors are looked up among the free entities of the room it borders; `outside` is set away from the
-indoor room. The panel suggests a free contact or shutter of the room, or the type matching the contact's device class
-("Type from the contact: Door" › **Apply**).
+*Add › Openings* offers presets and **Create an opening** ([Editor guide](Editor-guide#create-an-opening)); the
+*French window* preset is glazed. When an opening is drawn, its sensors are looked up among the free entities of the room
+it borders; `outside` is set away from the indoor room. Click it for its [floating toolbar](Editor-guide#floating-toolbar-and-edit-dialogs),
+then *Edit* (or double-click) for its edit dialog, previewed in its room: tabs **General** (type, leaves, opening side,
+outside side, bay), **Sensors** (contact, *Add a sensor*, shutter, motorised entity), **Light** (door glazing, sill,
+height, overhang, slats), **Card** and **Animation**. It suggests a free contact or shutter of the room, or the type
+matching the contact's device class ("Type from the contact: Door" › **Apply**).
 
-![Opening panel](images/editor-opening-pc-dark.png)
+![Edit dialog of an opening, with its live preview](images/editor-opening-dialog-pc-dark.png)
 
 ## Texts and info boxes
 
@@ -190,7 +216,7 @@ texts:
 ```
 
 Each line shows an icon (from `icon`, the attribute name, the entity icon or its device class), the name and the value;
-a tap opens its more-info. Editor: **T**, or *Add › Info box*, then **+ Entity** in its panel.
+a tap opens its more-info. Editor: **T**, or *Add › Info box*, then **+ Entity** in its edit dialog.
 
 ## Room labels, colours and legend
 
@@ -233,6 +259,10 @@ layers:
 
 Per element: `hidden: true` hides it in the view (it still counts in the chips), `level` orders it inside its layer
 (higher is on top; rugs and named areas default to `-1`).
+
+*New in 0.2.0*: `locked: true` on a room, opening, badge, text or piece of furniture keeps it from moving or
+resizing with the mouse or the arrow keys (it stays editable in its edit dialog; a click goes to what lies underneath).
+Walls and fences lock by layer (`layers.locked`).
 
 **Groups** bind elements so that they select and move together: `groups: [{id, name}]`, `group: <id>` on an element,
 a 5th value on a wall or fence. Editor: select several elements, **Group** (Ctrl+G).

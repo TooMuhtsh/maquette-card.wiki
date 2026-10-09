@@ -406,6 +406,6 @@ d'appareil ; les mots sont cherchés dans l'identifiant ou le nom de l'entité (
   les noms d'abord), ← / → sur une tuile pour le panneau gauche ou droit.
 - **Créer un widget** ouvre un [atelier](Editor-guide-FR#créer-un-widget) avec un aperçu en direct, et peut enregistrer le
   résultat dans *Mes modèles* avec des entités à choisir à chaque usage.
-- Cliquez un widget pour le modifier ; glissez-le pour le réordonner ou le passer dans l'autre panneau.
+- Cliquez un widget, puis *Modifier* dans sa barre flottante : sa fenêtre d'édition montre le widget lui-même en aperçu ; glissez-le pour le réordonner ou le passer dans l'autre panneau.
 
 ![Recherche de « co2 » dans le catalogue des widgets](images/add-widget-search-pc-dark.png)

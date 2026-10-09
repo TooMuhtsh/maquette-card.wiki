@@ -47,7 +47,7 @@ summary:
   chip's `presence`, else the card's `presence` (⚙ *Settings › Features › Default presence*), else `zone.home`: a
   number > 0, or `home` / `on`, means somebody is home.
 - A tap on an `entity` chip opens its more-info.
-- In the editor, click a chip to edit it, **+ Chip** adds one (each built-in type once, entity chips as many as you
+- In the editor, click a chip, then *Edit* in its floating toolbar (preview: the chip itself); **+ Chip** adds one (each built-in type once, entity chips as many as you
   like), and drag a chip next to another, under it (stack) or below all of them (new line).
 - Tablet mode hides the chips unless `tablet.summary: true`.
 

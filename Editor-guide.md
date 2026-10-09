@@ -11,15 +11,15 @@ configuration when you **Save**.
 - [Selecting, moving, grouping](#selecting-moving-grouping)
 - [Undo, drafts, saving and versions](#undo-drafts-saving-and-versions)
 - [The Add catalogue](#the-add-catalogue)
-- [Element panels](#element-panels)
+- [Floating toolbar and edit dialogs](#floating-toolbar-and-edit-dialogs) *(new in 0.2.0)*
 - [Workshops](#workshops): [Create a widget](#create-a-widget) · [Create an opening](#create-an-opening) · [Create furniture](#create-furniture)
 - [My templates](#my-templates)
 - [Export and import](#export-and-import)
-- [Layers panel](#layers-panel) · [Ambience and animations panel](#ambience-and-animations-panel) · [Settings](#settings)
+- [Layers](#layers) · [Ambience and animations](#ambience-and-animations) · [Settings](#settings)
 - [On a phone or tablet](#on-a-phone-or-tablet)
 - [Clean up the plan](Clean-up-the-plan)
 
-![The editor on a desktop: toolbar, plan, side panels](images/editor-pc-dark.png)
+![The editor on a desktop: toolbar and plan](images/editor-pc-dark.png)
 
 ## Opening the editor
 
@@ -50,10 +50,10 @@ On a desktop, from left to right:
 | | **Text** | T |
 | Grid | **Grid: 5 cm ▾**: grid step 1, 5, 10 or 25 cm (also the snapping and arrow-key step) | |
 | | **Reframe**: the whole plan with the 5 m margin | |
-| Panels | **Layers** · **Ambience and animations** | |
+| Dialogs | **Layers** · **Ambience and animations** | |
 | Files | **Clean up the plan** (magic wand, see [Clean up the plan](Clean-up-the-plan)) · **Export / import the plan (YAML, JSON)** · **Settings** ⚙ · **Keyboard shortcuts** ⌨ | ? |
 | End | **Add** | A |
-| | **Exit** · **Save** (a dot = unsaved changes) | Ctrl+S |
+| | **Exit** · **Apply** (save and keep editing) · **Save** (save and leave; a dot = unsaved changes) | Ctrl+S = Apply |
 
 On a phone the bar has two rows: *Grid*, ⋮ **More tools** (Reframe, Layers, Ambience and animations, Clean up the plan,
 Restore a plan from before clean-up when there is one, Import / export, Settings), **Add**, **Exit** and **Save** on top; Undo, Redo and the seven tools below.
@@ -65,9 +65,10 @@ Press **?** (or the ⌨ button) to show this list in the editor.
 | Keys | Action |
 |---|---|
 | Ctrl+Z · Ctrl+Y / Ctrl+Shift+Z | Undo · redo |
-| Ctrl+S | Save (also while typing in a field) |
+| Ctrl+S | Apply: save without leaving (also while typing in a field) |
+| Enter · double click | Open the edit dialog of the selection |
 | A | Add an object or a widget |
-| Esc | Cancel the tool, deselect, close a panel |
+| Esc | Cancel the tool, deselect, close a dialog (← goes back to the previous one) |
 | V M L O R P T | Select, Wall, Boundary / fence, Opening, Rectangular room, Freeform room, Text |
 | Click · Ctrl+click (or Shift+click) | Select · add to or remove from the selection |
 | Drag on empty space | Selection box |
@@ -90,7 +91,7 @@ On a Mac, Cmd works like Ctrl.
 |---|---|
 | **Wall (M)** | Click to chain segments; finish with Enter, Esc, right click or double click (**Done** on touch screens). Each segment is one undo step. |
 | **Boundary / fence (L)** | Same as walls; drawn as a thinner line (`fences`). |
-| **Rectangular room (R)** | Click two opposite corners: the room and its four walls are created, without duplicating a wall that already exists. A bubble shows *width × height · area*. Then set the exact **Width** and **Height** (cm) in the panel. |
+| **Rectangular room (R)** | Click two opposite corners: the room and its four walls are created, without duplicating a wall that already exists. A bubble shows *width × height · area*. Then set the exact **Width** and **Height** (cm) in its edit dialog. |
 | **Freeform room (P)** | Click every corner; close on the first corner, with Enter or **Done**. |
 | **Opening (O)** | Click both ends on a wall. The outside side is set automatically (away from the indoor room). Armed from a preset, the sensors are looked up in the room. |
 | **Text (T)** | One click places a text and selects its field. *Add › Info box* places a box of live values instead. |
@@ -112,7 +113,7 @@ resize it (Shift keeps the proportions).
 - **Rooms**: the first click selects the room; once it is selected, drag it to move it with the furniture and
   sub-areas inside. The label can be dragged alone. A second click on a sub-area selects the room around it.
 - **Box selection**: drag on empty space; keeps what is fully inside. Ctrl or Shift adds to the selection.
-- **Multi-selection panel**: counts, **Align** (left, centre, right, top, middle, bottom) with two or more badges, texts
+- **Multiple selection** ([details](#multiple-selection)): counts, **Align** (left, centre, right, top, middle, bottom) with two or more badges, texts
   or furniture, **Distribute** horizontally or vertically with three or more, **Group**, **Duplicate**, **Delete**.
 - **Groups** (`groups`): the first click on a member selects the whole group, a second click the element alone.
 - **Duplicate** offsets the copy by 40 cm; there is no copy / paste between plans (use [templates](#my-templates) or
@@ -126,7 +127,8 @@ resize it (Shift keeps the proportions).
 - **Undo / redo**: 150 steps. The **Undo** button of a message only works if nothing else changed since.
 - **Draft**: every change is kept in the browser (`localStorage`). When you open the editor and a draft exists, a
   message offers **Resume** or **Delete**. Leaving the page with unsaved changes asks for confirmation.
-- **Save** writes into the dashboard (`lovelace/config/save`). The card is found by its `id` (written on the first save
+- **Apply** (Ctrl+S) saves and keeps the editor open (*Plan saved.*); **Save** saves and leaves the editor. *New in
+  0.2.0.* Both write into the dashboard (`lovelace/config/save`). The card is found by its `id` (written on the first save
   if missing). If the dashboard card changed in the meantime (another browser, the YAML editor), a dialog **Plan changed
   elsewhere** offers **Export my plan**, **Cancel** or **Overwrite with my plan**. A dashboard in YAML mode cannot be
   saved: export the plan and paste it into your YAML.
@@ -170,23 +172,62 @@ words in the name) in the room they go to:
 The room is its `area`, else the Home Assistant area with the same name (accents and case ignored), else the only area
 whose name contains the room name or is contained in it (four letters at least). Details per element: [Entities](Entities#entity-pre-fill).
 
-## Element panels
+## Floating toolbar and edit dialogs
 
-Select an element to open its panel (a floating sheet on the right on a desktop, a bottom sheet on a phone). Every
-panel has **Hide in view** and **Bring to front / Send to back** (order in its layer). Help texts are behind ⓘ.
+*New in 0.2.0*: the side panel is gone. Every element (room, opening, badge, furniture, text, info box, wall, fence,
+widget, summary chip) works the same way:
 
-| Element | Main fields |
+1. **Click** it: its handles appear with a small **floating toolbar** next to it, kept outside the element and in view
+   (it follows zoom and pan): *Edit*, *Duplicate*, lock, *Bring to front* / *Send to back*, *Delete*.
+2. **Edit**, a double-click or **Enter** opens its **edit dialog**, in tabs, with a **live preview**: the element cropped
+   from the real plan in its room (a widget or a chip shows itself). Ctrl+Z works inside; **Apply** keeps the change,
+   Esc closes. Full screen on a phone.
+3. An element picked inside a dialog (or in *Layers*) opens its own dialog; **←** or Esc goes back.
+
+![A room selected: handles and floating toolbar](images/editor-toolbar-pc-dark.png)
+
+| Element | Tabs and main fields |
 |---|---|
-| **Room** | Name · Width / Height (rectangles) · Temperature · Humidity · *Advanced*: temperature / humidity attribute, entity opened from the label · **Outdoor** · **Sub-area** · **Room view on tap** · **Show label** · **Home Assistant area** + *Add the area's devices* · **To place on the walls** · room view: left / right panels, **Automatic buttons**, **Show related automations**, **Action buttons** |
-| **Wall / fence** | Coordinates · **To boundary / To wall** · **Split in two** |
-| **Opening** | Suggestions (free contact or shutter of the room, type from the contact) · Name · **Bay (grouped leaves)** · Type · **Leaves** · **Opening** (none, left, right, sliding) · **Opens outward** · Contact · Shutter · Motorized entity · Shutter only · Outside side · Card · Animations · **Edit in the workshop** |
-| **Badge** | Entity · Name · Icon · **Color when active** · **Halo when on** · Value shown · Blinks when active · Card · Animation · *Advanced*: active entity or attribute, **Active above**, attribute value, unit, decimals, halo limited to a room |
-| **Furniture** | Name · Type · Width / Depth · Chairs · rotation and **Mirror** · **Connected** (entity, value, colour, always tinted, tap, protected, card, **Fill from device**, **Merge with** a nearby badge) · Animation · **Customize the shape** |
+| **Room** | **General**: name, width / height (rectangles), temperature, humidity, *Advanced*, **Outdoor**, **Sub-area**, **Room view on tap**, **Show label** · **Home Assistant area**: link, *Add the area's devices*, **To place on the walls** · **Room view**: left / right panels, **Automatic buttons**, **Show related automations**, **Action buttons** |
+| **Opening** | **General**: name, type, **Leaves**, **Opening** (none, left, right, sliding), **Opens outward**, outside side, **Bay (grouped leaves)** · **Sensors**: contact (*Add a sensor*), shutter, motorized entity, shutter only · **Light**: door glazing, sill, height, roof overhang, slats · **Card** · **Animation**. Footer: **Edit in the workshop** |
+| **Badge** | **General**: entity, name, icon, **Color when active**, **Halo when on**, value shown, blinks when active · **Advanced settings**: active entity or attribute, **Active above**, unit, decimals, halo limited to a room · **Card** · **Animation** |
+| **Furniture** | Name · type · width / depth · chairs · rotation and **Mirror** · **Connected** (entity, value, colour, tap, protected, card, **Fill from device**, **Merge with** a nearby badge) · Animation · **Customize the shape** |
 | **Text / Info box** | Text, size · for an info box: style (boxed or subtle) and its entity rows |
+| **Wall / fence** | Coordinates · **To boundary / To wall** · **Split in two** |
 | **Widget** | Title, icon, accent colour and the fields of its type; move up / down, to the other panel, duplicate, template |
 | **Summary chip** | Type, entity chip fields, alert, hide rule, show (always / nobody home / somebody home), stacking |
 
-![A badge panel](images/editor-badge-pc-light.png)
+Every dialog has **Hide in view** and **Bring to front / Send to back** (order in its layer). Help texts are behind ⓘ.
+
+| Room | Opening |
+|---|---|
+| ![Edit dialog of a room with its live preview](images/editor-room-dialog-pc-dark.png) | ![Edit dialog of an opening, Light tab](images/editor-opening-dialog-pc-dark.png) |
+
+### Multiple selection
+
+Select several elements (box, Ctrl+click, Ctrl+A): the floating toolbar acts on all of them (*Edit*, *Duplicate*, lock,
+*Delete*). *Edit* opens a dialog with the shared settings (**Align**, **Hide in view**, group name), the list of the
+selection and grouped actions (**Group**, lock, duplicate, delete), previewed together.
+
+### Lock, named colors, badges in their room
+
+*New in 0.2.0*:
+
+- **Lock** (padlock in the floating toolbar, the edit dialog and *Layers › Plan elements*; `locked: true` on a room,
+  opening, badge, text or furniture): still selectable and editable, but no longer moved or resized by the mouse or the
+  arrow keys, and a click on it goes to the element underneath. Walls and fences lock by layer.
+- **Named colors** (⚙ Settings › Display › *Named colors*, `palette`): offered in every color picker; an element using a
+  name follows the palette when it changes.
+
+  ```yaml
+  palette:
+    accent: "#e8710a"
+    wall_blue: "rgb(30, 90, 160)"
+  badges:
+    - {entity: light.living_room, pos: [200, 150], color: accent}
+  ```
+- **Badges only in their room view**: `zoom_only: true` on a badge, or `badge_style.zoom_only: true` for all of them
+  (⚙ Settings › Device badges).
 
 **Card section** (opening, badge, furniture): *On tap, in view* (default, open its card, more info, nothing),
 **Protected**, **Always ask for confirmation** (on / off confirmed, see [Security](Security)), card title, *"More info" button*, its widgets, **Add widget**, **Fill from device** (a preview of
@@ -245,7 +286,7 @@ Save almost anything for reuse, in the card configuration (`templates`):
 
 | From | Button | Option |
 |---|---|---|
-| A badge, an opening, a widget | **Template** in its panel | **Keep the entities** (otherwise they are asked at each use) |
+| A badge, an opening, a widget | **Template** in its edit dialog | **Keep the entities** (otherwise they are asked at each use) |
 | A piece of furniture | **Template** | Keep the entities (only if it is connected) |
 | A card | **Save card as template** | Keep entities |
 | A workshop | **Save to My templates** | Choose entities each time |
@@ -271,30 +312,33 @@ buttons (sensitive ones marked), the entities its widgets control, its links, th
 dashboard keys ignored; nothing is applied until you click **Import**. Only import plans from people you trust: see
 [Security › Import check](Security#import-check).
 
-## Layers panel
+## Layers
 
-**Layers** lists the layers in two groups, **Above the drawing** (room labels, area labels, devices, texts) and
+**Layers** (a dialog since 0.2.0) lists the layers in two groups, **Above the drawing** (room labels, area labels, devices, texts) and
 **Drawing** (rooms, sub-areas, light halos, furniture, boundaries, walls, openings). Drag a row (or ↑ / ↓) to reorder,
 👁 to hide a layer in the view, 🔒 to let clicks go through in the editor. **Plan elements** lists every room, device,
-opening, piece of furniture, text, widget, chip and group: a click selects it. See [Drawing the plan › Layers](Drawing-the-plan#layers-and-groups).
+opening, piece of furniture, text, widget, chip and group: a click opens its edit dialog, Esc comes back to *Layers*. See [Drawing the plan › Layers](Drawing-the-plan#layers-and-groups).
 
-![Layers panel](images/layers-pc-light.png)
+![Layers](images/layers-pc-light.png)
 
-## Ambience and animations panel
+## Ambience and animations
 
-Sets the [ambience](Ambience) (intensity, north, day and night, weather, traces, energy flows, people), the
-[animations](Ambience#animations) per event and the [full-plan alerts](Summary-chips-and-alerts#full-plan-alerts). The
-ambience is drawn in the editor only while this panel is open (a live preview); with it open, drag the avatars of the
-people at home to place them.
+*New in 0.2.0*: a dialog in 6 tabs, like ⚙ Settings: **General** ([ambience](Ambience): intensity, north, day and night,
+weather, traces), **Light** ([light](Light), with a sample room previewed at any time of day and in any weather),
+**People**, **Energy**, **Animations** ([per event](Ambience#animations)) and **Alerts**
+([full-plan alerts](Summary-chips-and-alerts#full-plan-alerts)). The ambience is drawn in the editor only while it is open
+(a live preview on the plan behind). *People › Place on the plan* lets you drag the avatars of the people at home.
+
+![The Ambience dialog, Light tab](images/ambience-light-tab-pc-light.png)
 
 ## Settings
 
 ⚙ **Settings** holds the card-wide options, in tabs: **General**, **Display**, **Features**, **Rooms and legend**,
-**People on the plan** (when people are shown), **Device badges**, **Interaction**. Changes are previewed live and can
+**People on the plan** (when people are shown), **Device badges**, **Interaction**. *Display* also holds *Named colors* and a link to the *Light* tab. Changes are previewed live and can
 be undone; a setting put back to its default is removed from the YAML; a number out of range is refused. The full list
 of fields and keys is in [Reference › Global settings](Reference#global-settings).
 
-Under the title: the installed version (*Maquette 0.1.0*) and two links, **Documentation** (the repository's README) and
+Under the title: the installed version (*Maquette 0.2.0*) and two links, **Documentation** (the repository's README) and
 **Report an issue** (its issues). Give the version when you report a problem.
 
 ![Settings, General tab](images/settings-general-pc-dark.png)
@@ -302,12 +346,12 @@ Under the title: the installed version (*Maquette 0.1.0*) and two links, **Docum
 ## On a phone or tablet
 
 - The bar has two rows; less frequent buttons are in ⋮ **More tools**.
-- Panels are a bottom sheet that unfolds when you touch an element and folds when you pick a drawing tool.
+- Touch an element for its floating toolbar; its edit dialog and the other dialogs are full screen.
 - Finish walls, fences and freeform rooms with **Done**. Pinch to zoom.
 - The Add widget dialog and the workshops are full screen; in *Create furniture* the preview stays at the top while
   you scroll the form, and a long press removes a point.
 - Keyboard hints and the shortcuts button are hidden on touch-only screens.
 
-| Editor | Room selected (bottom sheet) | More tools |
-|---|---|---|
-| ![Editor on a phone](images/editor-phone-light.png) | ![Bottom sheet](images/editor-room-phone-dark.png) | ![More tools menu](images/editor-more-menu-phone-light.png) |
+| Editor | More tools |
+|---|---|
+| ![Editor on a phone](images/editor-phone-light.png) | ![More tools menu](images/editor-more-menu-phone-light.png) |

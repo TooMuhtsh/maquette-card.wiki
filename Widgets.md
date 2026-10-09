@@ -398,6 +398,6 @@ sensible bounds and colours; on insertion its entity fields are filled from your
   box ("co2", "leak", "lock"…; every word must match, name matches first), ← / → on a tile for the left or right panel.
 - **Create a widget** opens a [workshop](Editor-guide#create-a-widget) with a live preview, and can save the result to
   *My templates* with entities to choose at each use.
-- Click a widget to edit it; drag it to reorder or to move it to the other panel.
+- Click a widget, then *Edit* in its floating toolbar: its edit dialog shows the widget itself as the preview; drag it to reorder or to move it to the other panel.
 
 ![Searching "co2" in the widget catalogue](images/add-widget-search-pc-dark.png)

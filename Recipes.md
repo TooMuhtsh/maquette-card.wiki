@@ -242,7 +242,7 @@ ambience:
   energy: {threshold: 20}
 ```
 
-Editor: *Fill from device* on the panel builds this card from the meter's entities.
+Editor: *Fill from device* (*Card* tab of the panel's edit dialog) builds this card from the meter's entities.
 
 ## Fridge that must never be switched off
 

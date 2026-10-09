@@ -42,8 +42,8 @@ Sur un plan vide, la carte propose trois façons de commencer :
 
 1. Appuyez sur **R** (outil *Pièce rectangulaire avec ses murs*) et cliquez deux coins opposés. La pièce et ses quatre
    murs sont créés ; un mur partagé avec une voisine n'est pas doublé.
-2. La nouvelle pièce est sélectionnée : tapez son **Nom**, puis sa **Largeur (cm)** et sa **Hauteur (cm)** exactes dans
-   le panneau.
+2. La nouvelle pièce est sélectionnée, avec sa barre flottante : **Modifier** (ou double-clic) ouvre sa fenêtre
+   d'édition ; tapez son **Nom**, puis sa **Largeur (cm)** et sa **Hauteur (cm)** exactes.
 3. Choisissez ses capteurs de **Température** et d'**Humidité** : la pièce est teintée selon la température (bleu à
    17 °C, rouge à 28 °C) et son étiquette affiche les deux valeurs.
 4. Reliez-la à une **pièce Home Assistant** : la vue de pièce liste alors ses appareils, scènes et automatisations, et
@@ -55,11 +55,11 @@ température, mais ils reçoivent la météo. Voir [Dessiner le plan](Drawing-th
 
 ![Tracer deux pièces avec R, les nommer, puis poser un canapé et un lit](images/draw-your-home.gif)
 
-![L'éditeur avec une pièce sélectionnée : nom, taille, capteurs](images/editor-room-pc-light.png)
+![Fenêtre d'édition d'une pièce : nom, taille, capteurs, avec son aperçu en direct](images/editor-room-dialog-pc-dark-fr.png)
 
 ## 4. Placer portes et fenêtres
 
-- Le panneau de la pièce liste les contacts et volets de sa pièce HA qui ne sont pas encore sur le plan (**À placer sur
+- La fenêtre d'édition de la pièce (onglet *Pièce Home Assistant*) liste les contacts et volets de sa pièce HA qui ne sont pas encore sur le plan (**À placer sur
   les murs**) : cliquez-en un, puis ses deux extrémités sur un mur.
 - Ou **Ajouter › Ouvertures** et choisissez un préréglage (*Fenêtre + volet + contact*, *Porte + contact*, *Baie
   coulissante*, *Porte de garage*…), puis cliquez ses deux extrémités sur un mur. Ses capteurs sont cherchés parmi les

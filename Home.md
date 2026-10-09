@@ -19,15 +19,30 @@ prepare, no external tool, no YAML to write (but everything is plain YAML if you
 | **Room view** | Tap a room: it zooms in with its devices, openings, automatic buttons, your own buttons, scenes and linked automations. |
 | **Cards** | Any opening, badge or piece of furniture can open its own card made of widgets (shutter or gate control, charts, counters, EV…). |
 | **Side panels** | 11 widget types and 65 ready-made widgets: live tariff, EV, gauge, chart tile, thermostat, lock, room climate, day / week / month / year tables from HA statistics… |
-| **Ambience** | Optional: day and night from `sun.sun`, real weather on outdoor areas, fading traces of what just changed, energy flows, people at home or away in their real direction. |
+| **Ambience** | Optional: day and night from `sun.sun`, real weather on outdoor areas, fading traces of what just changed, energy flows, people at home or away in their real direction, and [light](Light): sun and sky through the windows, moon, colored lamp halos. |
 | **Alerts and replay** | Full-plan alerts (smoke, leak, opening while nobody is home…) and a replay of the last hours of the whole plan. |
-| **Editor** | Walls, rooms, openings, 45 furniture symbols and your own, layers, groups, snapping, undo, templates, Home Assistant area import, *Clean up the plan*, YAML / JSON export and import. Admins only. |
+| **Editor** | Walls, rooms, openings, 45 furniture symbols and your own, floating toolbar and edit dialogs with a live preview, layers, groups, snapping, undo, templates, Home Assistant area import, *Clean up the plan*, YAML / JSON export and import. Admins only. |
 | **Security** | Sensitive actions (unlock, open a garage, disarm, run a script…) always confirmed in a dialog naming the real service; imports checked before they apply. See [Security](Security). |
 | **Everywhere** | Material Design 3 on top of your HA theme, light and dark, desktop and phone, English and French. |
 
 | Room view | Card on tap | Editor | Phone |
 |---|---|---|---|
 | ![Room view](images/room-view-pc-dark.png) | ![EV charger card](images/card-ev-pc-light.png) | ![Editor](images/editor-pc-dark.png) | ![Phone, light theme](images/plan-phone-light.png) |
+
+## What's new in 0.2.0
+
+| | |
+|---|---|
+| **[Light](Light)** | Sun through the windows, sky light in a soft beam (`sky_diffusion`), bounced light, light between rooms through open doors and glass walls, moon from its real position and phase, colored lamp halos that blend; strengths and color temperatures; clouds grade the sun, weather no longer painted indoors. |
+| **[Openings](Drawing-the-plan#openings)** | Several sensors on one opening (`contact` as a list), `bay`; for the light: `sill` / `height`, glazed doors (`glazed`), roof overhangs, shutter slats. |
+| **[Editor](Editor-guide#floating-toolbar-and-edit-dialogs)** | No more side panel: floating toolbar, then a tabbed edit dialog with a live preview for every element; multiple selection; *Layers* and *Ambience* as dialogs (6 tabs, sample room); lock, **Apply** (Ctrl+S), named colors, badges only in their room view. |
+| **[Clean up the plan](Clean-up-the-plan)** | Optional checks: outside side of windows, shutters linked to nothing. |
+
+| Day light | Edit dialog |
+|---|---|
+| ![Daylight in the demo apartment](images/light-day-pc-dark.png) | ![Edit dialog of a room](images/editor-room-dialog-pc-dark.png) |
+
+New pages and sections are marked *New in 0.2.0*. Until 0.2.0 is released, a card in version 0.1.0 does not have them.
 
 ## Start here
 
@@ -40,7 +55,7 @@ prepare, no external tool, no YAML to write (but everything is plain YAML if you
 - **Drawing**: [Drawing the plan](Drawing-the-plan) (rooms, walls, openings, texts, layers) · [Furniture](Furniture)
 - **Connecting Home Assistant**: [Entities](Entities) (what each domain does on the plan) · [Widgets](Widgets) (panels and cards)
 - **Using the card**: [Using the card](Using-the-card) (room view, cards, panels, wall tablet) ·
-  [Summary chips and alerts](Summary-chips-and-alerts) · [Ambience](Ambience) · [Replay and showcase](Replay-and-showcase) ·
+  [Summary chips and alerts](Summary-chips-and-alerts) · [Ambience](Ambience) · [Light](Light) · [Replay and showcase](Replay-and-showcase) ·
   [Themes and languages](Themes-and-languages)
 - **Practical**: [Recipes](Recipes) · [Troubleshooting and FAQ](Troubleshooting-and-FAQ) · [Security](Security) ·
   [Privacy, security and performance](Privacy-security-and-performance)
@@ -53,7 +68,7 @@ and nothing is ever sent to your devices. See [Getting started › The demo](Get
 
 ## About this wiki
 
-This wiki documents version 0.1.0. Screenshots come from the demo apartment, in English. Configuration keys are
+This wiki documents version 0.2.0. Screenshots come from the demo apartment, in English. Configuration keys are
 English; the card interface follows your Home Assistant profile language (English or French). Changes between versions
 are listed in [CHANGELOG.md](https://github.com/TooMuhtsh/maquette-card/blob/main/CHANGELOG.md). The installed version
 is shown at the top of ⚙ Settings in the editor.

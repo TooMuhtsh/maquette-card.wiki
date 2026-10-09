@@ -278,7 +278,7 @@ Une ouverture sélectionnée affiche aussi des **suggestions** : « Contact libr
 
 ## Remplir depuis l'appareil
 
-Dans la section Fiche du panneau d'un meuble, d'une ouverture ou d'une pastille, **Remplir depuis l'appareil** construit
+Dans l'onglet *Fiche* de la fenêtre d'édition d'un meuble, d'une ouverture ou d'une pastille, **Remplir depuis l'appareil** construit
 une fiche avec les entités du même appareil Home Assistant (entités masquées et de configuration écartées), montre le vrai
 résultat, puis **Ajouter** ou **Remplacer la fiche** :
 
