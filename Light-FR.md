@@ -105,7 +105,13 @@ sur les extérieurs, jamais sur les pièces intérieures.
 l'aperçu** et **météo de l'aperçu** : rien n'est enregistré. ⚙ Paramètres › Affichage › Lumière renvoie vers cet onglet. Par
 ouverture : sa fenêtre d'édition › onglet **Lumière**.
 
-![La fenêtre Ambiance, onglet Lumière, avec la pièce fictive](images/ambience-light-tab-pc-light-fr.png)
+| Ordinateur | Téléphone |
+|---|---|
+| ![La fenêtre Ambiance, onglet Lumière, avec la pièce fictive](images/ambience-light-tab-pc-light-fr.png) | <img src="images/ambience-light-tab-phone-light-fr.png" width="260" alt="La fenêtre Ambiance, onglet Lumière, au téléphone"> |
+
+| Ordinateur | Téléphone |
+|---|---|
+| ![Fenêtre d'édition d'une baie avec volet, onglet Lumière : lames orientables et avancée de toit](images/editor-opening-dialog-pc-dark-fr.png) | <img src="images/editor-opening-dialog-phone-light-fr.png" width="260" alt="Fenêtre d’édition d’une ouverture, onglet Lumière, au téléphone"> |
 
 ## Conseils
 

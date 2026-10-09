@@ -34,7 +34,9 @@ intensity, **Plan north (°)**, day and night, weather, traces), **Light** (see 
 **Animations** and **Alerts**. The plan behind it shows the ambience live; the Light tab adds a sample room with a
 preview time and weather. Nothing is saved until **Apply** or **Save**.
 
-![The Ambience dialog, Light tab, with the sample room](images/ambience-light-tab-pc-light.png)
+| Desktop | Phone |
+|---|---|
+| ![The Ambience dialog, Light tab, with the sample room](images/ambience-light-tab-pc-light.png) | <img src="images/ambience-light-tab-phone-light.png" width="260" alt="The Ambience dialog, Light tab, on a phone"> |
 
 ## Intensity and north
 
@@ -63,7 +65,7 @@ ambience:
 - Refreshed every 30 seconds, with slow transitions.
 - Indoors, the sun, the sky and the moon are drawn by the [light](Light).
 
-![Night on the demo apartment](images/night-pc-dark.png)
+![Night on the demo apartment: the moon, at its computed position, shines through the bathroom window](images/night-pc-dark.png)
 
 ## Weather
 

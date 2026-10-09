@@ -37,7 +37,9 @@ désactivés tant que vous ne les réglez pas.
 **Personnes**, **Énergie**, **Animations** et **Alertes**. Le plan derrière montre l'ambiance en direct ; l'onglet Lumière
 ajoute une pièce fictive avec une heure et une météo d'aperçu. Rien n'est enregistré avant **Appliquer** ou **Enregistrer**.
 
-![La fenêtre Ambiance, onglet Lumière, avec la pièce fictive](images/ambience-light-tab-pc-light-fr.png)
+| Ordinateur | Téléphone |
+|---|---|
+| ![La fenêtre Ambiance, onglet Lumière, avec la pièce fictive](images/ambience-light-tab-pc-light-fr.png) | <img src="images/ambience-light-tab-phone-light-fr.png" width="260" alt="La fenêtre Ambiance, onglet Lumière, au téléphone"> |
 
 ## Intensité et nord
 
@@ -66,7 +68,7 @@ ambience:
 - Rafraîchi toutes les 30 secondes, avec des transitions lentes.
 - À l'intérieur, le soleil, le ciel et la lune sont dessinés par la [lumière](Light-FR).
 
-![La nuit sur l'appartement de démo](images/night-pc-dark.png)
+![La nuit sur l'appartement de démo : la lune, à sa position calculée, éclaire par la fenêtre de la salle de bain](images/night-pc-dark.png)
 
 ## Météo
 

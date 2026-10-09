@@ -103,7 +103,13 @@ indoor rooms.
 with a shutter facing south, a window facing east, a lamp) previews them at any **preview time** and **preview weather**:
 nothing is saved. ⚙ Settings › Display › Light links to this tab. Per opening: its edit dialog › **Light** tab.
 
-![The Ambience dialog, Light tab, with the sample room](images/ambience-light-tab-pc-light.png)
+| Desktop | Phone |
+|---|---|
+| ![The Ambience dialog, Light tab, with the sample room](images/ambience-light-tab-pc-light.png) | <img src="images/ambience-light-tab-phone-light.png" width="260" alt="The Ambience dialog, Light tab, on a phone"> |
+
+| Desktop | Phone |
+|---|---|
+| ![Edit dialog of a window with a shutter, Light tab: tilting slats and roof overhang](images/editor-opening-dialog-pc-dark.png) | <img src="images/editor-opening-dialog-phone-light.png" width="260" alt="Edit dialog of an opening, Light tab, on a phone"> |
 
 ## Tips
 

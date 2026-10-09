@@ -184,30 +184,33 @@ widget, summary chip) works the same way:
    Esc closes. Full screen on a phone.
 3. An element picked inside a dialog (or in *Layers*) opens its own dialog; **←** or Esc goes back.
 
-![A room selected: handles and floating toolbar](images/editor-toolbar-pc-dark.png)
+| Desktop | Phone |
+|---|---|
+| ![A room selected: handles and floating toolbar](images/editor-toolbar-pc-dark.png) | <img src="images/editor-toolbar-phone-light.png" width="260" alt="A room selected on a phone: floating toolbar above it"> |
 
 | Element | Tabs and main fields |
 |---|---|
 | **Room** | **General**: name, width / height (rectangles), temperature, humidity, *Advanced*, **Outdoor**, **Sub-area**, **Room view on tap**, **Show label** · **Home Assistant area**: link, *Add the area's devices*, **To place on the walls** · **Room view**: left / right panels, **Automatic buttons**, **Show related automations**, **Action buttons** |
 | **Opening** | **General**: name, type, **Leaves**, **Opening** (none, left, right, sliding), **Opens outward**, outside side, **Bay (grouped leaves)** · **Sensors**: contact (*Add a sensor*), shutter, motorized entity, shutter only · **Light**: door glazing, sill, height, roof overhang, slats · **Card** · **Animation**. Footer: **Edit in the workshop** |
 | **Badge** | **General**: entity, name, icon, **Color when active**, **Halo when on**, value shown, blinks when active · **Advanced settings**: active entity or attribute, **Active above**, unit, decimals, halo limited to a room · **Card** · **Animation** |
-| **Furniture** | Name · type · width / depth · chairs · rotation and **Mirror** · **Connected** (entity, value, colour, tap, protected, card, **Fill from device**, **Merge with** a nearby badge) · Animation · **Customize the shape** |
-| **Text / Info box** | Text, size · for an info box: style (boxed or subtle) and its entity rows |
-| **Wall / fence** | Coordinates · **To boundary / To wall** · **Split in two** |
-| **Widget** | Title, icon, accent colour and the fields of its type; move up / down, to the other panel, duplicate, template |
-| **Summary chip** | Type, entity chip fields, alert, hide rule, show (always / nobody home / somebody home), stacking |
+| **Furniture** | **General**: name, type, width / depth, chairs, orientation and **Mirror**, *Position* · **Connected**: entity, value, colour, tap, protected, card, **Fill from device**, **Merge with** a nearby badge · **Animation** (once connected). Footer: **Customize the shape**, template |
+| **Text / Info box** | **General**: text, size, position · for an info box: **General** (title, style boxed or subtle, size, position) and **Entities (n)**: its entity rows |
+| **Wall / fence** | **General**: start and end coordinates. Footer: **To boundary / To wall**, **Split in two** |
+| **Widget** | **General**: title, icon, accent colour and the fields of its type; move up / down, to the other panel, duplicate, template |
+| **Summary chip** | **General**: entity chip fields, alert, hide rule, show (always / nobody home / somebody home), icon, stacking. Footer: ← / → to move it |
 
 Every dialog has **Hide in view** and **Bring to front / Send to back** (order in its layer). Help texts are behind ⓘ.
 
 | Room | Opening |
 |---|---|
-| ![Edit dialog of a room with its live preview](images/editor-room-dialog-pc-dark.png) | ![Edit dialog of an opening, Light tab](images/editor-opening-dialog-pc-dark.png) |
+| ![Edit dialog of a room with its live preview](images/editor-room-dialog-pc-dark.png) | ![Edit dialog of a window with a shutter, Light tab: tilting slats and roof overhang](images/editor-opening-dialog-pc-dark.png) |
+| <img src="images/editor-room-dialog-phone-light.png" width="300" alt="Edit dialog of a room on a phone"> | <img src="images/editor-opening-dialog-phone-light.png" width="300" alt="Edit dialog of an opening, Light tab, on a phone"> |
 
 ### Multiple selection
 
 Select several elements (box, Ctrl+click, Ctrl+A): the floating toolbar acts on all of them (*Edit*, *Duplicate*, lock,
-*Delete*). *Edit* opens a dialog with the shared settings (**Align**, **Hide in view**, group name), the list of the
-selection and grouped actions (**Group**, lock, duplicate, delete), previewed together.
+*Delete*). *Edit* opens a dialog with the shared settings (**General**: **Align**, **Hide in view**, group name), the list of the
+selection (**Selection**) and grouped actions (**Group**, lock, duplicate, delete), previewed together.
 
 ### Lock, named colors, badges in their room
 
@@ -329,7 +332,9 @@ weather, traces), **Light** ([light](Light), with a sample room previewed at any
 ([full-plan alerts](Summary-chips-and-alerts#full-plan-alerts)). The ambience is drawn in the editor only while it is open
 (a live preview on the plan behind). *People › Place on the plan* lets you drag the avatars of the people at home.
 
-![The Ambience dialog, Light tab](images/ambience-light-tab-pc-light.png)
+| Desktop | Phone |
+|---|---|
+| ![The Ambience dialog, Light tab](images/ambience-light-tab-pc-light.png) | <img src="images/ambience-light-tab-phone-light.png" width="260" alt="The Ambience dialog, Light tab, on a phone"> |
 
 ## Settings
 

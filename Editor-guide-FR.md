@@ -196,30 +196,33 @@ d'informations, mur, limite, widget, puce du résumé) fonctionnent de la même 
    **Appliquer** garde le changement, Échap ferme. Plein écran au téléphone.
 3. Un élément choisi dans une fenêtre (ou dans *Calques*) ouvre la sienne ; **←** ou Échap revient en arrière.
 
-![Une pièce sélectionnée : poignées et barre flottante](images/editor-toolbar-pc-dark-fr.png)
+| Ordinateur | Téléphone |
+|---|---|
+| ![Une pièce sélectionnée : poignées et barre flottante](images/editor-toolbar-pc-dark-fr.png) | <img src="images/editor-toolbar-phone-light-fr.png" width="260" alt="Une pièce sélectionnée au téléphone : la barre flottante au-dessus"> |
 
 | Élément | Onglets et champs principaux |
 |---|---|
 | **Pièce** | **Général** : nom, largeur / hauteur (rectangles), température, humidité, *Réglages avancés*, **Extérieur**, **Sous-zone**, **Vue de la pièce au toucher**, **Afficher l'étiquette** · **Pièce Home Assistant** : liaison, *Intégrer les appareils de la pièce*, **À placer sur les murs** · **Vue de la pièce** : panneaux gauche / droit, **Boutons automatiques**, **Afficher les automatisations liées**, **Boutons d'action** |
 | **Ouverture** | **Général** : nom, type, **Vantaux**, **Ouverture** (aucune, gauche, droite, coulissant), **Ouvre vers l'extérieur**, côté extérieur, **Baie (vantaux regroupés)** · **Capteurs** : contact (*Ajouter un capteur*), volet, entité motorisée, volet seul · **Lumière** : vitrage de la porte, allège, hauteur, avancée de toit, lames · **Fiche** · **Animation**. En bas : **Modifier dans l'atelier** |
 | **Pastille** | **Général** : entité, nom, icône, **Couleur quand actif**, **Halo quand allumée**, valeur affichée, clignote quand actif · **Réglages avancés** : entité ou attribut « actif », **Actif au-dessus de**, unité, décimales, halo limité à une pièce · **Fiche** · **Animation** |
-| **Meuble** | Nom · type · largeur / profondeur · chaises · rotation et **Miroir** · **Connecté** (entité, valeur, couleur, toucher, protégé, fiche, **Remplir depuis l'appareil**, **Fusionner avec** une pastille proche) · Animation · **Personnaliser la forme** |
-| **Texte / Zone d'informations** | Texte, taille · pour une zone d'informations : style (encadré ou discret) et ses lignes d'entités |
-| **Mur / clôture** | Coordonnées · **En limite / En mur** · **Couper en deux** |
-| **Widget** | Titre, icône, couleur d'accent et les champs de son type ; monter / descendre, vers l'autre panneau, dupliquer, modèle |
-| **Puce du résumé** | Type, champs de la puce entité, alerte, masquage, affichage (toujours / personne à la maison / quelqu'un à la maison), empilement |
+| **Meuble** | **Général** : nom, type, largeur / profondeur, chaises, orientation et **Miroir**, *Position* · **Connecté** : entité, valeur, couleur, toucher, protégé, fiche, **Remplir depuis l'appareil**, **Fusionner avec** une pastille proche · **Animation** (une fois connecté). En bas : **Personnaliser la forme**, modèle |
+| **Texte / Zone d'informations** | **Général** : texte, taille, position · pour une zone d'informations : **Général** (titre, style encadré ou discret, taille, position) et **Entités (n)** : ses lignes d'entités |
+| **Mur / clôture** | **Général** : coordonnées de départ et d'arrivée. En bas : **En limite / En mur**, **Couper en deux** |
+| **Widget** | **Général** : titre, icône, couleur d'accent et les champs de son type ; monter / descendre, vers l'autre panneau, dupliquer, modèle |
+| **Puce du résumé** | **Général** : champs de la puce entité, alerte, masquage, affichage (toujours / personne à la maison / quelqu'un à la maison), icône, empilement. En bas : ← / → pour la déplacer |
 
 Chaque fenêtre a **Masquer en vue** et **Premier plan / Arrière-plan** (ordre dans son calque). Les aides sont derrière ⓘ.
 
 | Pièce | Ouverture |
 |---|---|
-| ![Fenêtre d'édition d'une pièce avec son aperçu en direct](images/editor-room-dialog-pc-dark-fr.png) | ![Fenêtre d'édition d'une ouverture, onglet Lumière](images/editor-opening-dialog-pc-dark-fr.png) |
+| ![Fenêtre d'édition d'une pièce avec son aperçu en direct](images/editor-room-dialog-pc-dark-fr.png) | ![Fenêtre d'édition d'une baie avec volet, onglet Lumière : lames orientables et avancée de toit](images/editor-opening-dialog-pc-dark-fr.png) |
+| <img src="images/editor-room-dialog-phone-light-fr.png" width="300" alt="Fenêtre d’édition d’une pièce au téléphone"> | <img src="images/editor-opening-dialog-phone-light-fr.png" width="300" alt="Fenêtre d’édition d’une ouverture, onglet Lumière, au téléphone"> |
 
 ### Sélection multiple
 
 Sélectionnez plusieurs éléments (cadre, Ctrl+clic, Ctrl+A) : la barre flottante agit sur tous (*Modifier*, *Dupliquer*,
-verrou, *Supprimer*). *Modifier* ouvre une fenêtre avec les réglages communs (**Aligner**, **Masquer en vue**, nom du
-groupe), la liste de la sélection et les actions groupées (**Grouper**, verrou, dupliquer, supprimer), en aperçu ensemble.
+verrou, *Supprimer*). *Modifier* ouvre une fenêtre avec les réglages communs (**Général** : **Aligner**, **Masquer en vue**, nom du
+groupe), la liste de la sélection (**Sélection**) et les actions groupées (**Grouper**, verrou, dupliquer, supprimer), en aperçu ensemble.
 
 ### Verrou, couleurs nommées, pastilles dans leur pièce
 
@@ -348,7 +351,9 @@ par n'importe quel temps), **Personnes**, **Énergie**, **Animations** ([par év
 l'éditeur que pendant qu'elle est ouverte (un aperçu en direct sur le plan derrière). *Personnes › Placer sur le plan*
 permet de glisser les avatars des personnes présentes.
 
-![La fenêtre Ambiance, onglet Lumière](images/ambience-light-tab-pc-light-fr.png)
+| Ordinateur | Téléphone |
+|---|---|
+| ![La fenêtre Ambiance, onglet Lumière](images/ambience-light-tab-pc-light-fr.png) | <img src="images/ambience-light-tab-phone-light-fr.png" width="260" alt="La fenêtre Ambiance, onglet Lumière, au téléphone"> |
 
 ## Paramètres
 
