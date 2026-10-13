@@ -137,8 +137,14 @@ resize it (Shift keeps the proportions).
   elsewhere** offers **Export my plan**, **Cancel** or **Overwrite with my plan**. A dashboard in YAML mode cannot be
   saved: export the plan and paste it into your YAML.
 - A **Maquette** dashboard created from *Add dashboard* is converted to normal views on the first save.
-- **Previous versions**: the last five versions replaced by a save are kept in the browser and listed in the
-  [Export / import](#export-and-import) dialog with **Load**.
+- **Previous versions**: the last five versions replaced by a save (and the last three plans before a clean-up) are
+  listed in the [Export / import](#export-and-import) dialog with **Load**. *New in 0.3.0:* they are stored in your Home
+  Assistant account (user data, compressed, 1 MB per card), so they follow you on every device and each user has their
+  own; the browser keeps a copy as a fallback, merged into your account the first time the editor opens.
+- **Before saving**, items the card ignores (no valid coordinates, invalid or unknown values or keys) are listed with
+  what, where and why: **Remove them** or **Keep them as they are**. *New in 0.3.0.*
+- **Switches**: giving an element a `switch.*` entity asks *Confirm every tap?* (Yes is preselected when the switch looks
+  like a door, gate, garage or lock) and writes `confirm`. *New in 0.3.0.*
 - **Exit** with unsaved changes asks: **Keep editing**, **Discard changes** or **Exit** (the draft stays in the browser).
 
 ## The Add catalogue
@@ -301,6 +307,31 @@ Save almost anything for reuse, in the card configuration (`templates`):
 Templates appear in **Add › My templates** (custom furniture in its catalogue category, with ✎ to edit it); 🗑 deletes
 one (undo with Ctrl+Z). Entity fields to choose (`ask`) are emptied and highlighted for widgets, looked up in the room for
 openings and furniture.
+
+## Widget library
+
+*New in 0.3.0.* **Add › Widgets › Widget library** (or *Library* in *Add a widget*, or ✎ on a widget template) opens every
+widget template in one window: search, a real preview at PC panel or phone size, the widget's own settings and, under
+each entity field, *Ask each time it is placed*. **Place left** / **Place right** add a copy to the home or room panel;
+**New template**, **Duplicate**, **Delete** (copies are detached, nothing breaks).
+
+A copy placed from a template is **linked** (`template`): its dialog shows *Copy of the “…” template* with **Update**
+(applies the template, keeps the copy's own entities), **Open** and **Detach**. **Update the N copies** in the library
+does it for the whole plan, after a confirmation, in one undo step.
+
+## Share and import a share
+
+*New in 0.3.0.* **Share** on a selected widget, badge, opening or piece of furniture (floating toolbar), in the widget
+library, or **Share…** in *Export / import the plan*. Tick what to share; you get a readable YAML (`maquette_share: 1`)
+or a **compact code** (`MAQ1:`) for messaging apps. By default your entities become placeholders (`"<<battery>>"`, with
+domain, device class and unit), and row names, action data and links are removed; *Keep my entities* shares them as
+they are. Copy or download: nothing is sent anywhere.
+
+To import, paste the text or open the file in *Export / import the plan* (plan, share and compact code are detected).
+Before anything changes you see what is imported, the commands it holds (sensitive ones marked), what was ignored, and
+one row per placeholder to match with your entities (*Fill from a device* proposes a whole device). Add it to your
+templates (default) or place it on the plan; the plan is never replaced, and every imported command gets
+`confirm: true`. Format: [Reference › Share format](Reference#share-format).
 
 ## Export and import
 

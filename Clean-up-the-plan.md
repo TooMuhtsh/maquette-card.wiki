@@ -75,6 +75,12 @@ orientation of the plan; running it again right away finds nothing more.
 
 Clean-up never saves by itself: after applying, check the plan and **Save** as usual.
 
+## Missing entities
+
+*New in 0.3.0.* When entities of the plan no longer exist in Home Assistant (renamed, removed), the dialog shows
+**Missing entities (N)**: where each one is used (rooms, buttons, badges, openings, furniture, cards, widgets, chips,
+ambience, templates) and **Choose…** to replace it everywhere, in one undo step.
+
 ## On a phone
 
 The dialog is full screen; the preview is on top and the fixes below.

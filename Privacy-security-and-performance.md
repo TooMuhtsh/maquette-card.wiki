@@ -15,9 +15,13 @@ What Maquette stores, what it sends, what it can do in your home, and what it co
 | Key | Content | When |
 |---|---|---|
 | `maquette-brouillon:<id>` | The unsaved editor draft (the whole plan) | While editing, removed when it equals the saved plan |
-| `maquette-versions:<id>` | The last 5 saved versions, and the last 3 plans before clean-up | After a save or a clean-up |
+| `maquette-versions:<id>` | Fallback copy of the last 5 saved versions and the last 3 plans before clean-up (since 0.3.0 they live in your Home Assistant account, see below) | After a save or a clean-up |
 | `maquette-calques:<id>` | Layers a viewer hid with the Layers button | When used |
 | `maquette-rouvrir:<id>` (sessionStorage) | Selection and grid, to reopen the editor after a save | 30 seconds |
+
+- *Since 0.3.0*, the saved versions are also stored in **your Home Assistant user data** (`frontend/set_user_data`, key
+  `maquette-versions:<id>`, compressed, 1 MB per card): only your own account reads them, on every device, and nothing
+  leaves your Home Assistant.
 
 These copies stay in the browser in clear text, without expiry. Clear the site data of the browser to remove them (for
 example on a shared or wall-mounted device). Do not put secrets such as codes in the `data` of room `actions`.
@@ -65,8 +69,14 @@ removed as invalid; a plan can never run code nor load anything from another sit
 
 ## Performance
 
-- One file of about 745 KiB (about 230 KiB compressed; the minified file of the release), loaded once with the
-  dashboard; it contains the card, the editor, both languages and the demo.
+- *Since 0.3.0*, two files: `maquette-card.js` (about 300 KB minified: the card, both languages, the demo), loaded with
+  the dashboard, and `maquette-editeur.js` (the editor, the clean-up engine, the YAML reader), loaded only the first time
+  someone opens the editor. People who never edit never download it.
+- At rest the plan barely uses the CPU: energy flow dots move at 10 steps per second, dawn and dusk fade in small steps,
+  rain and snow slide with a CSS animation that Chromium-based browsers and the Android app run on the compositor, and
+  every animation pauses while the card is off screen or the page is hidden.
+- `effects: light` (default on touch screens with `effects: auto`) draws the window light without blur and keeps clouds
+  and fog still; force `effects: full` on a powerful wall tablet if you prefer the full rendering.
 - The plan is drawn once, then each Home Assistant update only changes what depends on the entities of the plan.
 - Animations are CSS and SVG, and pause while the card is off screen; weather and energy flows are redrawn only when
   their entity changes.

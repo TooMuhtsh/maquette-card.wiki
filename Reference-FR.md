@@ -129,6 +129,7 @@ La carte elle-même : son type, son identité, son titre, et les listes de tous 
 | `interaction` | objet | | — | [Interaction](#interaction) |
 | `tablet` | booléen / objet | | — | [Tablette murale](#tablette-murale) |
 | `animation_level` | énum | `full` `reduced` `none` | `full` | [Niveau d'animation](#niveau-danimation) |
+| `effects` | énum | `auto` `full` `light` | `auto` | [Niveau d'animation](#niveau-danimation) (effets) |
 | `demo` | booléen | | — | [Démo](#démo) |
 | `language`, `full_page`, `margin`, `editor`, `show_furniture`, `presence`, `room_labels`, `temperature_tint`, `legend` | | | | [Réglages généraux](#réglages-généraux) |
 | `view_layout`, `layout_options`, `grid_options`, `visibility`, `card_mod` | | | | [Clés Home Assistant conservées](#clés-home-assistant-conservées) |
@@ -859,6 +860,7 @@ ci-dessous sont communes, et chaque type ajoute les siennes (une même clé a to
 | `icon` | icône | | selon le type | Icône de l'en-tête |
 | `color` | couleur | | — | Couleur d'accent (`gauge` : couleur de l'arc) |
 | `rows` | liste | | — | Lignes supplémentaires sous `tile`, `gauge`, `tariff`, `ev`, `cover`, `lock` et `thermostat`, voir ci-dessous |
+| `template` | texte | un `id` de modèle | — | Copie d'un [modèle](#modèles) de la bibliothèque de widgets, écrite par l'éditeur : *Mettre à jour depuis le modèle* et *Mettre à jour les N copies* la rafraîchissent, *Détacher* retire la clé |
 | `confirm` | booléen | | `false` (`cover`, `lock` : voir leur section) | `true` : chaque service du widget demande confirmation, même sûr : interrupteurs et boutons *Activer* de ses lignes, consigne du thermostat, boutons de cover et de serrure. `false` ne retire jamais la confirmation d'un service sensible |
 
 **Lignes** (`rows[]`, ainsi que `entities[]` du widget [entities](#widget-entities)) : un id d'entité, ou un objet :
@@ -1338,6 +1340,52 @@ templates:
 widget › Créer un widget*, *Ajouter › Créer une ouverture* ou *Créer un meuble* › *Enregistrer dans Mes modèles* ;
 réutiliser depuis *Ajouter › Mes modèles*.
 
+### Format de partage
+
+*Partager* (barre flottante d'un widget, d'une pastille, d'une ouverture ou d'un meuble sélectionné ; *Partager* dans la
+bibliothèque de widgets ; *Partager…* dans *Exporter / importer le plan*) écrit des modèles dans un format à part, lisible.
+Rien n'est envoyé : on copie le texte ou on télécharge le fichier.
+
+| Clé | Type | Valeurs | Description |
+|---|---|---|---|
+| `maquette_share` | entier | `1` | Version du format (une version plus récente est refusée avec un message clair) |
+| `elements` | liste | [modèles](#modèles) | Les éléments partagés : `kind` `widget`, `badge`, `opening` ou `furniture`, `item`, `name`, `icon`… (sans `id`) |
+| `placeholders` | table | rôle → `{label, domain, device_class?, unit?, state_class?}` | Entités à associer à l'import ; dans `item`, une entité s'écrit `"<<rôle>>"` |
+
+Par défaut (*Garder mes entités* décoché), chaque entité devient un emplacement nommé d'après son champ (`battery`,
+`range`, `power`…) ou sa classe d'appareil / son domaine (`light`, `lock`…) ; noms des lignes et des pastilles, données
+d'action et liens sont retirés, comme `template`, `group`, positions, segments, `room`, `area` et `locked`. Titres, icônes,
+couleurs et réglages sont gardés.
+
+```yaml
+maquette_share: 1
+elements:
+  - name: Voiture
+    kind: widget
+    item: {type: ev, title: Voiture, battery: "<<battery>>", range: "<<range>>"}
+placeholders:
+  battery: {label: Batterie, domain: sensor, device_class: battery, unit: "%"}
+  range: {label: Autonomie, domain: sensor, device_class: distance, unit: km}
+```
+
+**Code compact** : `MAQ1:` suivi du même contenu en JSON, compressé (deflate-raw) et encodé en base64url, pour les
+messageries.
+
+**Import** (*Importer un partage…*, ou un partage collé dans *Exporter / importer le plan* : plan, partage et code compact
+sont reconnus) : avant tout changement, le dialogue liste les éléments, les commandes qu'ils portent (*Sensible* signalé),
+ce qui est ignoré (sorte ou type de widget inconnus, réglages inconnus ou invalides) et une ligne par emplacement :
+*Choisir…* propose les entités du même domaine (classe d'appareil et unité d'abord), *Remplir d'après un appareil*
+propose un appareil entier (une voiture : batterie, autonomie, puissance), une seule correspondance est proposée ; rien
+n'est appliqué en silence. Un emplacement laissé vide devient un champ *à compléter* (*ask* dans un modèle). Destination :
+*Ajouter à mes modèles* (défaut) ou *Placer dans le plan* (widgets dans le panneau choisi ; un objet seul se pose d'un
+clic). Le plan n'est jamais remplacé. Toute commande importée reçoit `confirm: true`. Même sécurité qu'un import de plan :
+2 Mo de texte (1 Mo une fois décompressé), 200 éléments, `__proto__` retiré, validation de la carte (couleurs, icônes,
+nombres), clés inconnues écartées, nouveaux identifiants de modèles.
+
+**Entités introuvables** : *Nettoyer le plan* montre *Entités introuvables (N)* quand des entités du plan n'existent plus
+dans Home Assistant : où chacune sert (pièces, boutons, pastilles, ouvertures, meubles, fiches, widgets, puces, ambiance,
+modèles) et *Choisir…* pour la remplacer partout, en un seul pas d'annulation.
+
 ## Ambiance
 
 Calques facultatifs et discrets, dessinés sous les pastilles : teinte de nuit et ensoleillement, météo sur les pièces
@@ -1692,12 +1740,16 @@ Une limite globale aux mouvements. Le réglage système « réduire les animatio
 | Clé | Type | Valeurs | Défaut | Description |
 |---|---|---|---|---|
 | `animation_level` | énum | `full` `reduced` `none` | `full` | `full` : toutes les animations ; `reduced` : rien ne tourne en boucle (pulsations, ondes, météo, flux), transitions courtes ; `none` : ni animation ni transition. La relecture et les exemples sous le plan le suivent |
+| `effects` | énum | `auto` `full` `light` | `auto` | `light` : lumière des fenêtres sans flou, nuages et brouillard immobiles ; `auto` : `light` sur écran tactile (`pointer: coarse`), `full` sinon |
+
+Comment ils se combinent : `animation_level` (et le réglage système) décide **si** ça bouge ; `effects` décide **ce que coûte** ce qui est montré. `reduced` + `full` = boucles figées, lumière floue ; `full` + `light` = flux et pluie qui bougent, nuages immobiles, lumière sans flou.
 
 ```yaml
 animation_level: reduced
+effects: light
 ```
 
-Éditeur : ⚙ Paramètres › Interaction › *Animations* › *Niveau d'animation*.
+Éditeur : ⚙ Paramètres › Interaction › *Animations* › *Niveau d'animation*, *Effets*.
 
 ## Démo
 
@@ -1768,6 +1820,18 @@ de serrure). Cas typique : une porte de garage, un portail ou un chauffage comma
 retire jamais la confirmation d'un service sensible. `protected: true` (pastilles, ouvertures, meubles) empêche
 d'éteindre l'appareil depuis le plan.
 
+**Interrupteurs : l'éditeur demande.** Un `switch` peut commander un portail, une porte de garage ou une gâche, mais il
+reste un service sûr sur le plan. Quand vous donnez une entité `switch.*` à une pastille, un meuble, une ouverture, un
+bouton de pièce ou un widget, l'éditeur écrit `confirm` aussitôt et demande dans une notification : *Confirmer chaque
+appui sur « … » ?* **Oui** / **Non**. *Oui* est présélectionné quand l'interrupteur ressemble à un accès : un mot d'accès
+(`porte`, `portail`, `portillon`, `garage`, `barriere`, `serrure`, `verrou`, `gache`, `interphone`, `door`, `gate`,
+`barrier`, `lock`, `latch`, `opener`, `intercom` ; mots entiers, sans tenir compte des accents ni d'un *s* final) dans son
+identifiant, son nom, son icône ou le nom / modèle de son appareil, sauf si son propre identifiant ou son nom dit lumière,
+prise ou appareil (`lumiere`, `lampe`, `eclairage`, `light`, `prise`, `plug`, `outlet`, `chauffage`, `congelateur`,
+`child`…) ou que sa `device_class` est `outlet` ; ou quand son appareil porte aussi une `lock`, une `cover` garage /
+portail / porte ou un capteur `garage_door`. Exemples : `switch.porte_garage`, *Portail d'entrée*, `mdi:gate` → *Oui* ;
+*Lumière garage*, *Prise portail*, `switch.outdoor_lights` → *Non*. Les interrupteurs déjà dans un plan restent tels quels.
+
 **Vérification à l'import.** *Exporter / importer › Importer* montre d'abord un récapitulatif et n'applique rien avant
 votre accord : services des boutons des pièces (les sensibles marqués), entités commandées par les widgets (cover, lock,
 thermostat, lignes *Activer*), liens *Plus d'infos*, valeurs retirées car invalides (avec leur chemin, par exemple
@@ -1775,6 +1839,13 @@ thermostat, lignes *Activer*), liens *Plus d'infos*, valeurs retirées car inval
 changement l'applique directement. Limites : 2 Mo de texte, 200 000 valeurs, 40 niveaux d'imbrication, 5 000 éléments par
 liste ; le YAML est lu sans ses types étendus ; les clés `__proto__`, `constructor` et `prototype` sont écartées. Les
 brouillons et copies gardés dans le navigateur sont relus de la même façon.
+
+**Enregistrer un plan qui contient des éléments invalides.** L'éditeur ne voit que ce que la carte a accepté. Avant
+d'enregistrer, si la config de la carte dans le dashboard contient des éléments ou valeurs que la carte ignore (sans
+coordonnées valides, valeur hors de sa liste, clé inconnue…), l'éditeur les liste (quoi, où, pourquoi) et demande :
+**Les retirer** (le plan est enregistré tel que dessiné), **Les garder tels quels** (recopiés à l'identique depuis le
+dashboard, toujours ignorés à l'affichage) ou *Annuler*. Le choix vaut pour le reste de la session d'édition. Un
+élément modifié ou supprimé dans l'éditeur est enregistré tel que dessiné.
 
 **Ce qui n'est jamais dessiné comme du code.** Les textes, noms et états HA sont échappés ; nombres, valeurs énumérées,
 couleurs, icônes et liens sont contrôlés (voir [Conventions](#conventions)) ; tout le HTML construit par la carte ou
@@ -1838,6 +1909,7 @@ Chaque clé publique, par ordre alphabétique, avec les sections qui la document
 | `domain` | [Modèles](#modèles) |
 | `drawing_order` | [Calques](#calques) |
 | `duration` | [Widgets](#widgets), [Widget `climate`](#widget-climate), [Animations](#animations), [Traces](#traces) |
+| `effects` | [Racine de la carte](#racine-de-la-carte), [Niveau d'animation](#niveau-danimation) |
 | `editor` | [Réglages généraux](#réglages-généraux) |
 | `enabled` | [Alertes plein plan](#alertes-plein-plan) |
 | `energy` | [Flux d'énergie](#flux-dénergie), [Ambiance](#ambiance) |
@@ -1964,6 +2036,7 @@ Chaque clé publique, par ordre alphabétique, avec les sections qui la document
 | `temperature` | [Pièces et sous-zones](#pièces-et-sous-zones), [Réglages généraux](#réglages-généraux) |
 | `temperature_attribute` | [Pièces et sous-zones](#pièces-et-sous-zones) |
 | `temperature_tint` | [Réglages généraux](#réglages-généraux) |
+| `template` | [Widgets](#widgets) |
 | `templates` | [Racine de la carte](#racine-de-la-carte), [Modèles](#modèles) |
 | `text` | [Textes et zones d'informations](#textes-et-zones-dinformations) |
 | `texts` | [Racine de la carte](#racine-de-la-carte), [Textes et zones d'informations](#textes-et-zones-dinformations) |
@@ -2020,6 +2093,7 @@ Chaque valeur énumérée, par clé.
 | `badge_style.unavailable` | `dimmed` `dashed` `hidden` |
 | `badge_style.values` | `always` `hover` `never` |
 | `badges[].tap`<br>`furniture[].tap`<br>`openings[].tap` | `card` `more_info` `none` |
+| `effects` | `auto` `full` `light` |
 | `furniture[].shape[].kind`<br>`templates[].item.shape[].kind` | `rect` `rounded_rect` `ellipse` `line` `polygon` |
 | `furniture[].shape[].style`<br>`templates[].item.shape[].style` | `filled` `outline` `dashed` |
 | `interaction.room_tap` | `room_view` `more_info` `none` |

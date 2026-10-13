@@ -6,11 +6,22 @@ Ce qui change à chaque version de Maquette. La liste technique complète est da
 
 | Version | Date | Canal |
 |---|---|---|
+| [0.3.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.3.0) | DATE-0.3.0 | stable |
 | [0.2.2](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.2) | 13/10/2026 | stable |
 | [0.2.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.1) | 13/10/2026 | stable |
 | [0.2.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0) | 09/10/2026 | stable |
 | [0.2.0-beta.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0-beta.1) | 09/10/2026 | bêta, reprise dans la 0.2.0 |
 | [0.1.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.1.0) | 08/10/2026 | stable |
+
+## 0.3.0 — DATE-0.3.0
+
+- **Plus rapide** : l'éditeur est un fichier à part (`maquette-editeur.js`) chargé seulement quand vous l'ouvrez ; la carte fait environ un tiers de sa taille d'avant. L'installation manuelle demande les deux fichiers ([Installation](Installation-FR)).
+- **Plus légère au repos** : billes des flux à 10 pas par seconde, aube et crépuscule par paliers, pluie et neige sans SMIL, tout en pause quand la page est cachée. Nouveau réglage `effects` (`auto`, `full`, `light` ; `light` par défaut sur écran tactile).
+- **Bibliothèque de widgets** avec copies liées, et **partage** de modèles, widgets et objets en YAML ou en code compact, avec des espaces réservés pour vos entités ([Guide de l'éditeur](Editor-guide-FR#bibliothèque-de-widgets)).
+- **Entités introuvables** dans *Nettoyer le plan*, remplacées partout en un seul pas.
+- **Versions** rangées dans votre compte Home Assistant.
+- **Sécurité** : une entité `switch.*` demande s'il faut confirmer chaque appui, les éléments ignorés sont listés avant l'enregistrement, les coordonnées sont bornées à ± 1 km, toute commande importée d'un partage est confirmée.
+- Corrigé : un meuble sur un thermostat affiche sa consigne, les meubles fins gardent leur badge de valeur, boutons de zoom dans l'en-tête de l'éditeur sur téléphone, billes des flux de la vitrine de nouveau en mouvement.
 
 ## 0.2.2 — 13/10/2026
 

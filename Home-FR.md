@@ -34,6 +34,17 @@ dans le tableau de bord avec un éditeur intégré : pas d'image de plan à pré
 
 - [Historique des versions](Changelog-FR) : ce qui change à chaque version.
 
+## Nouveautés de la 0.3.0
+
+| | |
+|---|---|
+| **[Vitesse](Privacy-security-and-performance-FR#performances)** | L'éditeur est un fichier à part, chargé seulement quand vous l'ouvrez : la carte fait environ un tiers de sa taille d'avant. Un plan au repos n'occupe presque plus le processeur (billes des flux à 10 pas par seconde, pluie et neige sur le compositeur, page cachée = pause). Nouveau réglage `effects` : `light` par défaut sur téléphone et tablette. |
+| **[Bibliothèque de widgets](Editor-guide-FR#bibliothèque-de-widgets)** | Tous les modèles de widgets dans une fenêtre, avec un vrai aperçu ; copies liées (`template`) mises à jour en un clic. |
+| **[Partage](Editor-guide-FR#partager-et-importer-un-partage)** | Partager modèles, widgets et objets en YAML ou en code compact (`MAQ1:`), vos entités remplacées par des espaces réservés ; l'import montre tout et demande avant d'appliquer. |
+| **[Nettoyer le plan](Clean-up-the-plan-FR#entités-introuvables)** | *Entités introuvables* : où chacune sert, remplacée partout en un seul pas. |
+| **[Versions](Editor-guide-FR#annuler-brouillon-enregistrement-et-versions)** | Les versions enregistrées suivent votre compte Home Assistant, sur tous vos appareils. |
+| **[Sécurité](Security-FR)** | Un `switch.*` donné à un élément demande s'il faut confirmer chaque appui ; les éléments ignorés sont listés avant l'enregistrement ; coordonnées bornées à ± 1 km. |
+
 ## Nouveautés des 0.2.1 et 0.2.2
 
 | | |

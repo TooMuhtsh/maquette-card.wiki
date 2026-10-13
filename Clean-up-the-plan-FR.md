@@ -77,6 +77,12 @@ tracés et quelle que soit l'orientation du plan ; relancé aussitôt, il ne tro
 
 Le nettoyage n'enregistre jamais tout seul : après avoir appliqué, vérifiez le plan et **Enregistrer** comme d'habitude.
 
+## Entités introuvables
+
+*Nouveau en 0.3.0.* Quand des entités du plan n'existent plus dans Home Assistant (renommées, supprimées), le dialogue
+affiche **Entités introuvables (N)** : où chacune sert (pièces, boutons, pastilles, ouvertures, meubles, fiches,
+widgets, puces, ambiance, modèles) et **Choisir…** pour la remplacer partout, en un seul pas d'annulation.
+
 ## Au téléphone
 
 Le dialogue est en plein écran ; l'aperçu en haut et les corrections en dessous.

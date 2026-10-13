@@ -31,6 +31,17 @@ prepare, no external tool, no YAML to write (but everything is plain YAML if you
 |---|---|---|---|
 | ![Room view](images/room-view-pc-dark.png) | ![EV charger card](images/card-ev-pc-light.png) | ![Editor](images/editor-pc-dark.png) | ![Phone, light theme](images/plan-phone-light.png) |
 
+## What's new in 0.3.0
+
+| | |
+|---|---|
+| **[Speed](Privacy-security-and-performance#performance)** | The editor is a separate file, loaded only when you open it: the card is about a third of its former size. An idle plan barely uses the CPU any more (flow dots at 10 steps per second, rain and snow on the compositor, page hidden = paused). New `effects` setting: `light` on phones and tablets by default. |
+| **[Widget library](Editor-guide#widget-library)** | Every widget template in one window, with a real preview; linked copies (`template`) updated in one click. |
+| **[Sharing](Editor-guide#share-and-import-a-share)** | Share templates, widgets and objects as YAML or a compact code (`MAQ1:`), your entities replaced by placeholders; the import shows everything and asks before applying. |
+| **[Clean up the plan](Clean-up-the-plan#missing-entities)** | *Missing entities*: where each one is used, replaced everywhere in one step. |
+| **[Versions](Editor-guide#undo-drafts-saving-and-versions)** | Saved versions follow your Home Assistant account, on every device. |
+| **[Security](Security)** | A `switch.*` given to an element asks whether every tap must be confirmed; ignored items are listed before saving; coordinates bounded to ± 1 km. |
+
 ## What's new in 0.2.1 and 0.2.2
 
 | | |

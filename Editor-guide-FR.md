@@ -145,8 +145,15 @@ Les poignées des coins les redimensionnent (Maj garde les proportions).
   mode YAML ne peut pas être enregistré : exportez le plan et collez-le dans votre YAML.
 - Un tableau de bord **Maquette** créé par *Ajouter un tableau de bord* est converti en vues ordinaires au premier
   enregistrement.
-- **Versions précédentes** : les cinq dernières versions remplacées par un enregistrement sont gardées dans le navigateur
-  et listées dans le dialogue [Exporter / importer](#export-et-import), avec **Charger**.
+- **Versions précédentes** : les cinq dernières versions remplacées par un enregistrement (et les trois derniers plans
+  d'avant un nettoyage) sont listées dans le dialogue [Exporter / importer](#export-et-import), avec **Charger**.
+  *Nouveau en 0.3.0 :* elles sont rangées dans votre compte Home Assistant (données utilisateur, compressées, 1 Mo par
+  carte) : elles vous suivent sur tous vos appareils et chaque utilisateur a les siennes ; le navigateur garde une copie
+  de secours, fusionnée dans votre compte à la première ouverture de l'éditeur.
+- **Avant d'enregistrer**, les éléments que la carte ignore (sans coordonnées valides, valeurs ou clés invalides ou
+  inconnues) sont listés (quoi, où, pourquoi) : **Les retirer** ou **Les garder tels quels**. *Nouveau en 0.3.0.*
+- **Interrupteurs** : donner une entité `switch.*` à un élément demande *Confirmer chaque appui ?* (Oui est présélectionné
+  quand l'interrupteur ressemble à une porte, un portail, un garage ou une serrure) et écrit `confirm`. *Nouveau en 0.3.0.*
 - **Quitter** avec des modifications non enregistrées demande : **Continuer l'édition**, **Abandonner les
   modifications** ou **Quitter** (le brouillon reste dans le navigateur).
 
@@ -317,6 +324,33 @@ Presque tout s'enregistre pour être réutilisé, dans la configuration de la ca
 Les modèles apparaissent dans **Ajouter › Mes modèles** (un meuble personnalisé dans sa catégorie du catalogue, avec ✎
 pour le modifier) ; 🗑 en supprime un (annulable avec Ctrl+Z). Les champs d'entité à choisir (`ask`) sont vidés et
 surlignés pour les widgets, cherchés dans la pièce pour les ouvertures et les meubles.
+
+## Bibliothèque de widgets
+
+*Nouveau en 0.3.0.* **Ajouter › Widgets › Bibliothèque de widgets** (ou *Bibliothèque* dans *Ajouter un widget*, ou ✎ sur
+un modèle de widget) ouvre tous les modèles de widgets dans une fenêtre : recherche, vrai aperçu à la taille d'un panneau
+PC ou d'un téléphone, réglages du widget et, sous chaque champ d'entité, *Demander à chaque pose*. **Placer à gauche** /
+**Placer à droite** ajoutent une copie au panneau de la maison ou de la pièce ; **Nouveau modèle**, **Dupliquer**,
+**Supprimer** (les copies sont détachées, rien ne casse).
+
+Une copie posée depuis un modèle est **liée** (`template`) : sa fenêtre affiche *Copie du modèle « … »* avec **Mettre à
+jour** (applique le modèle, garde les entités propres à la copie), **Ouvrir** et **Détacher**. **Mettre à jour les N
+copies** dans la bibliothèque le fait pour tout le plan, après confirmation, en un seul pas d'annulation.
+
+## Partager et importer un partage
+
+*Nouveau en 0.3.0.* **Partager** sur un widget, une pastille, une ouverture ou un meuble sélectionné (barre flottante),
+dans la bibliothèque de widgets, ou **Partager…** dans *Exporter / importer le plan*. Cochez ce qu'il faut partager ; vous
+obtenez un YAML lisible (`maquette_share: 1`) ou un **code compact** (`MAQ1:`) pour les messageries. Par défaut vos
+entités deviennent des espaces réservés (`"<<battery>>"`, avec domaine, classe d'appareil et unité), et noms des lignes,
+données d'action et liens sont retirés ; *Garder mes entités* les partage telles quelles. Copier ou télécharger : rien
+n'est envoyé nulle part.
+
+Pour importer, collez le texte ou ouvrez le fichier dans *Exporter / importer le plan* (plan, partage et code compact
+sont reconnus). Avant tout changement, vous voyez ce qui est importé, les commandes qu'il porte (sensibles signalées), ce
+qui est ignoré, et une ligne par espace réservé à associer à vos entités (*Remplir d'après un appareil* propose un
+appareil entier). Ajout à vos modèles (par défaut) ou pose sur le plan ; le plan n'est jamais remplacé, et toute commande
+importée reçoit `confirm: true`. Format : [Référence › Format de partage](Reference-FR#format-de-partage).
 
 ## Export et import
 

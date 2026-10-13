@@ -26,9 +26,10 @@ HACS ajoute la ressource du tableau de bord. Les mises à jour apparaissent ensu
 
 ## Installation manuelle
 
-1. Télécharger `maquette-card.js` dans les fichiers de la
-   [dernière version](https://github.com/TooMuhtsh/maquette-card/releases/latest) du dépôt (GitHub › *Releases*).
-2. Le copier dans `/config/www/maquette-card.js` (le dossier `www` de la configuration ; le créer au besoin, puis
+1. Télécharger `maquette-card.js` **et** `maquette-editeur.js` dans les fichiers de la
+   [dernière version](https://github.com/TooMuhtsh/maquette-card/releases/latest) du dépôt (GitHub › *Releases*). Depuis
+   la 0.3.0, l'éditeur est un fichier à part que la carte charge d'elle-même à la première ouverture de l'éditeur.
+2. Les copier tous les deux dans `/config/www/`, côte à côte (le dossier `www` de la configuration ; le créer au besoin, puis
    redémarrer Home Assistant une fois pour que `/local/` soit servi).
 3. **Paramètres › Tableaux de bord › ⋮ › Ressources › Ajouter une ressource** :
    - URL : `/local/maquette-card.js`
@@ -37,7 +38,10 @@ HACS ajoute la ressource du tableau de bord. Les mises à jour apparaissent ensu
 
 > Le menu **Ressources** n'apparaît qu'avec le **mode avancé** activé dans votre profil utilisateur.
 
-Pour une mise à jour manuelle, remplacer le fichier et changer l'URL de la ressource pour forcer le navigateur à le
+Seul `maquette-card.js` est ajouté en ressource. Si `maquette-editeur.js` manque ou vient d'une autre version, la carte
+fonctionne toujours et le signale à l'ouverture de l'éditeur.
+
+Pour une mise à jour manuelle, remplacer les deux fichiers et changer l'URL de la ressource pour forcer le navigateur à le
 recharger, par exemple `/local/maquette-card.js?v=2`.
 
 ## Vérifier que c'est chargé

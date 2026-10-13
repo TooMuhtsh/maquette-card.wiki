@@ -15,9 +15,13 @@ Ce que Maquette stocke, ce qu'elle envoie, ce qu'elle peut faire chez vous, et c
 | Clé | Contenu | Quand |
 |---|---|---|
 | `maquette-brouillon:<id>` | Le brouillon non enregistré de l'éditeur (tout le plan) | Pendant l'édition, retiré quand il est identique au plan enregistré |
-| `maquette-versions:<id>` | Les 5 dernières versions enregistrées, et les 3 derniers plans d'avant nettoyage | Après un enregistrement ou un nettoyage |
+| `maquette-versions:<id>` | Copie de secours des 5 dernières versions enregistrées et des 3 derniers plans d'avant nettoyage (depuis la 0.3.0 elles vivent dans votre compte Home Assistant, voir plus bas) | Après un enregistrement ou un nettoyage |
 | `maquette-calques:<id>` | Les calques qu'un visiteur a masqués avec le bouton Calques | Quand il est utilisé |
 | `maquette-rouvrir:<id>` (sessionStorage) | Sélection et grille, pour rouvrir l'éditeur après un enregistrement | 30 secondes |
+
+- *Depuis la 0.3.0*, les versions enregistrées sont aussi rangées dans **vos données utilisateur Home Assistant**
+  (`frontend/set_user_data`, clé `maquette-versions:<id>`, compressées, 1 Mo par carte) : seul votre compte les lit, sur
+  tous vos appareils, et rien ne sort de votre Home Assistant.
 
 Ces copies restent dans le navigateur, en clair, sans date d'expiration. Effacez les données du site dans le navigateur
 pour les retirer (par exemple sur un appareil partagé ou une tablette murale). Ne mettez pas de secrets, comme des codes,
@@ -69,8 +73,14 @@ quoi que ce soit depuis un autre site. Voir [Sécurité › Vérification à l'i
 
 ## Performances
 
-- Un fichier d'environ 745 Kio (environ 230 Kio compressé ; le fichier minifié de la version), chargé une fois avec le
-  tableau de bord ; il contient la carte, l'éditeur, les deux langues et la démo.
+- *Depuis la 0.3.0*, deux fichiers : `maquette-card.js` (environ 300 Ko minifié : la carte, les deux langues, la démo),
+  chargé avec le tableau de bord, et `maquette-editeur.js` (l'éditeur, le moteur de nettoyage, le lecteur YAML), chargé
+  seulement la première fois que quelqu'un ouvre l'éditeur. Qui n'édite jamais ne le télécharge jamais.
+- Au repos, le plan n'occupe presque plus le processeur : billes des flux à 10 pas par seconde, aube et crépuscule par
+  petits paliers, pluie et neige en animation CSS menée par le compositeur dans les navigateurs Chromium et l'app
+  Android, et toutes les animations en pause quand la carte est hors de l'écran ou la page cachée.
+- `effects: light` (par défaut sur écran tactile avec `effects: auto`) dessine la lumière des fenêtres sans flou et fige
+  nuages et brouillard ; forcez `effects: full` sur une tablette murale puissante si vous préférez le rendu complet.
 - Le plan est dessiné une fois, puis chaque mise à jour de Home Assistant ne change que ce qui dépend des entités du plan.
 - Les animations sont en CSS et SVG, et se mettent en pause quand la carte est hors de l'écran ; météo et flux d'énergie
   ne sont redessinés que quand leur entité change.

@@ -117,6 +117,7 @@ The card itself: its type, identity, title, and the lists of every element of th
 | `interaction` | object | | — | [Interaction](#interaction) |
 | `tablet` | bool / object | | — | [Wall tablet](#wall-tablet) |
 | `animation_level` | enum | `full` `reduced` `none` | `full` | [Animation level](#animation-level) |
+| `effects` | enum | `auto` `full` `light` | `auto` | [Animation level](#animation-level) (effects) |
 | `demo` | bool | | — | [Demo](#demo) |
 | `language`, `full_page`, `margin`, `editor`, `show_furniture`, `presence`, `room_labels`, `temperature_tint`, `legend` | | | | [Global settings](#global-settings) |
 | `view_layout`, `layout_options`, `grid_options`, `visibility`, `card_mod` | | | | [Preserved Home Assistant keys](#preserved-home-assistant-keys) |
@@ -813,6 +814,7 @@ type adds its own (one key always means the same thing).
 | `icon` | icon | | per type | Header icon |
 | `color` | colour | | — | Accent colour (`gauge`: arc colour) |
 | `rows` | list | | — | Extra lines under `tile`, `gauge`, `tariff`, `ev`, `cover`, `lock` and `thermostat`, see below |
+| `template` | text | a template `id` | — | Copy of a [template](#templates) of the widget library, written by the editor: *Update from the template* and *Update the N copies* refresh it, *Detach* removes the key |
 | `confirm` | bool | | `false` (`cover`, `lock`: see their section) | `true`: every service of the widget asks for confirmation, even a safe one: switches and *Activate* buttons of its rows, thermostat set point, cover and lock buttons. `false` never skips the confirmation of a sensitive service |
 
 **Rows** (`rows[]`, also `entities[]` of the [entities](#widget-entities) widget): an entity id, or an object:
@@ -1284,6 +1286,50 @@ templates:
 Editor: select an element › *Template* (*Save as template*); a card › *Save card as template*; *Add a widget › Create a
 widget*, *Add › Create an opening* or *Create furniture* › *Save to My templates*; reuse from *Add › My templates*.
 
+### Share format
+
+*Share* (floating bar of a selected widget, badge, opening or furniture; *Share* in the widget library; *Share…* in
+*Export / import the plan*) writes templates in a separate, readable format. Nothing is sent anywhere: copy the text or
+download the file.
+
+| Key | Type | Values | Description |
+|---|---|---|---|
+| `maquette_share` | integer | `1` | Format version (a newer version is refused with a clear message) |
+| `elements` | list | [templates](#templates) | The shared elements: `kind` `widget`, `badge`, `opening` or `furniture`, `item`, `name`, `icon`… (no `id`) |
+| `placeholders` | map | role → `{label, domain, device_class?, unit?, state_class?}` | Entities to match on import; in `item`, an entity is written `"<<role>>"` |
+
+By default (*Keep my entities* unticked) every entity becomes a placeholder named after its field (`battery`, `range`,
+`power`…) or its device class / domain (`light`, `lock`…); row and badge names, action data and links are removed, as are
+`template`, `group`, positions, segments, `room`, `area` and `locked`. Titles, icons, colours and settings are kept.
+
+```yaml
+maquette_share: 1
+elements:
+  - name: Car
+    kind: widget
+    item: {type: ev, title: Car, battery: "<<battery>>", range: "<<range>>"}
+placeholders:
+  battery: {label: Battery, domain: sensor, device_class: battery, unit: "%"}
+  range: {label: Range, domain: sensor, device_class: distance, unit: km}
+```
+
+**Compact code**: `MAQ1:` followed by the same content as JSON, compressed (deflate-raw) and base64url-encoded, for
+messaging apps.
+
+**Import** (*Import a share…*, or paste a share in *Export / import the plan*: plan, share and compact code are detected):
+before anything changes, the dialog lists the elements, the commands they hold (*Sensitive* ones marked), what was ignored
+(unknown kind or widget type, unknown or invalid settings) and one row per placeholder: *Choose…* lists the entities of
+the same domain (device class and unit first), *Fill from a device* proposes a whole device (e.g. a car: battery, range,
+power), a single match is proposed; nothing is applied silently. A placeholder left empty becomes a field *to complete*
+(*ask* in a template). Destination: *Add to my templates* (default) or *Place on the plan* (widgets in the chosen panel; a
+single object is placed with a click). The plan itself is never replaced. Every imported command gets `confirm: true`.
+Same safety as a plan import: 2 MB of text (1 MB once decompressed), 200 elements, `__proto__` removed, the card's own
+validation (colours, icons, numbers), unknown keys dropped, new template ids.
+
+**Missing entities**: *Clean up the plan* shows *Missing entities (N)* when entities of the plan no longer exist in
+Home Assistant: where each one is used (rooms, buttons, badges, openings, furniture, cards, widgets, chips, ambience,
+templates) and *Choose…* to replace it everywhere, in one undo step.
+
 ## Ambience
 
 Optional, discreet layers drawn under the badges: night tint and sunlight, weather on outdoor rooms, traces of recent
@@ -1636,12 +1682,16 @@ A global limit on motion. The system “reduce motion” setting is always respe
 | Key | Type | Values | Default | Description |
 |---|---|---|---|---|
 | `animation_level` | enum | `full` `reduced` `none` | `full` | `full`: every animation; `reduced`: nothing loops (pulses, waves, weather, flows), short transitions; `none`: no animation nor transition. Replay and showcase follow it |
+| `effects` | enum | `auto` `full` `light` | `auto` | `light`: window light without blur, still clouds and fog; `auto`: `light` on a touch screen (`pointer: coarse`), `full` otherwise |
+
+How they combine: `animation_level` (and the system setting) decides **whether** things move; `effects` decides **how costly** what is shown may be. `reduced` + `full` = frozen loops, blurred light; `full` + `light` = moving flows and rain, still clouds, light without blur.
 
 ```yaml
 animation_level: reduced
+effects: light
 ```
 
-Editor: ⚙ Settings › Interaction › *Animations* › *Animation level*.
+Editor: ⚙ Settings › Interaction › *Animations* › *Animation level*, *Effects*.
 
 ## Demo
 
@@ -1709,6 +1759,17 @@ view) and widgets (switches and *Activate* of their rows, thermostat −/+, cove
 door, a gate or a heater driven by a `switch`. `confirm: false` never removes the confirmation of a sensitive service.
 `protected: true` (badges, openings, furniture) keeps the device from being turned off from the plan.
 
+**Switches: the editor asks.** A `switch` can drive a gate, a garage door or a door strike, but it stays a safe service
+on the plan. When you give a badge, a piece of furniture, an opening, a room button or a widget a `switch.*` entity, the
+editor writes `confirm` at once and asks in a notification: *Confirm every tap on “…”?* **Yes** / **No**. *Yes* is
+preselected when the switch looks like an access: an access word (`porte`, `portail`, `portillon`, `garage`,
+`barriere`, `serrure`, `verrou`, `gache`, `interphone`, `door`, `gate`, `barrier`, `lock`, `latch`, `opener`,
+`intercom`; whole words, accents and a final *s* ignored) in its entity id, name, icon or device name / model, unless
+its own id or name says light, plug or appliance (`lumiere`, `lampe`, `eclairage`, `light`, `prise`, `plug`, `outlet`,
+`chauffage`, `congelateur`, `child`…) or its `device_class` is `outlet`; or when its device also has a `lock`, a garage /
+gate / door `cover` or a `garage_door` sensor. Examples: `switch.porte_garage`, *Portail d'entrée*, `mdi:gate` → *Yes*;
+*Lumière garage*, *Prise portail*, `switch.outdoor_lights` → *No*. Switches already in a plan are left as they are.
+
 **Import check.** *Export / import › Import* first shows a summary and applies nothing until you confirm: the services of
 the room buttons (sensitive ones marked), the entities controlled by widgets (cover, lock, thermostat, *Activate* rows),
 the *More info* links, the values removed as invalid (with their path, e.g. `rooms[0].poly`), elements without valid
@@ -1716,6 +1777,12 @@ coordinates, and the dashboard keys of the file that are ignored. Re-importing t
 Limits: 2 MB of text, 200,000 values, 40 levels of nesting, 5,000 items per list; YAML is read without its extended
 types; `__proto__`, `constructor` and `prototype` keys are dropped. Drafts and copies kept in the browser are read back the
 same way.
+
+**Saving a plan with invalid items.** The editor only sees what the card accepted. Before saving, if the card's
+configuration in the dashboard holds items or values the card ignores (no valid coordinates, a value out of its list,
+an unknown key…), the editor lists them (what, where, why) and asks: **Remove them** (the plan is saved as drawn),
+**Keep them as they are** (copied unchanged from the dashboard, still ignored on display) or *Cancel*. The choice holds
+for the rest of the editing session. An item you changed or deleted in the editor is saved as drawn.
 
 **What is never drawn as code.** Texts, names and HA states are escaped; numbers, enumerated values, colours, icons and links
 are checked (see [Conventions](#conventions)); every piece of HTML the card or the editor builds goes through a filter
@@ -1779,6 +1846,7 @@ Every public key, alphabetically, with the sections that document it.
 | `domain` | [Templates](#templates) |
 | `drawing_order` | [Layers](#layers) |
 | `duration` | [Widgets](#widgets), [Widget: climate](#widget-climate), [Animations](#animations), [Traces](#traces) |
+| `effects` | [Card root](#card-root), [Animation level](#animation-level) |
 | `editor` | [Global settings](#global-settings) |
 | `enabled` | [Full-plan alerts](#full-plan-alerts) |
 | `energy` | [Energy flows](#energy-flows), [Ambience](#ambience) |
@@ -1905,6 +1973,7 @@ Every public key, alphabetically, with the sections that document it.
 | `temperature` | [Rooms and sub-areas](#rooms-and-sub-areas), [Global settings](#global-settings) |
 | `temperature_attribute` | [Rooms and sub-areas](#rooms-and-sub-areas) |
 | `temperature_tint` | [Global settings](#global-settings) |
+| `template` | [Widgets](#widgets) |
 | `templates` | [Card root](#card-root), [Templates](#templates) |
 | `text` | [Texts and info boxes](#texts-and-info-boxes) |
 | `texts` | [Card root](#card-root), [Texts and info boxes](#texts-and-info-boxes) |
@@ -1960,6 +2029,7 @@ Every enumerated value, by key.
 | `badge_style.unavailable` | `dimmed` `dashed` `hidden` |
 | `badge_style.values` | `always` `hover` `never` |
 | `badges[].tap`<br>`furniture[].tap`<br>`openings[].tap` | `card` `more_info` `none` |
+| `effects` | `auto` `full` `light` |
 | `furniture[].shape[].kind`<br>`templates[].item.shape[].kind` | `rect` `rounded_rect` `ellipse` `line` `polygon` |
 | `furniture[].shape[].style`<br>`templates[].item.shape[].style` | `filled` `outline` `dashed` |
 | `interaction.room_tap` | `room_view` `more_info` `none` |
