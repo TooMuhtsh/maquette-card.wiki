@@ -31,7 +31,7 @@ that have `floor` goes to the other floor, zoomed on the stairs that lead back.
 ## In the editor
 
 The *Manage floors* button of the toolbar (*More* menu on phones) opens the Floors window: add a floor (empty, with the outer walls, or a copy), rename,
-reorder, delete, choose the floor shown on load. Switching floors never changes the plan by itself.
+reorder, delete, choose the floor shown on load. *New in 0.2.1*: **Outdoor** adds in one click a floor named *Outdoor* (garden, patio, outbuildings) with the outer walls of the displayed floor, to show where the house stands; it is where the pergola and the garden shed go. Switching floors never changes the plan by itself.
 
 ![The Floors window](images/etages-editeur.png)
 

@@ -80,7 +80,7 @@ element goes to what lies underneath: select it from *Layers › Plan elements*.
 Use a **Panel** view; check `margin`; very large `furniture` or `texts` far from the rooms extend the frame.
 
 ### The zoom buttons have disappeared
-With a mouse, they appear when the pointer is over the plan. `interaction.lock_view: true` hides them.
+With a mouse, they appear when the pointer is over the plan. `interaction.lock_view: true` hides them, and so does `interaction.zoom_buttons: hidden`. On a phone they sit in the header by default (0.2.1).
 
 ### A room is not coloured
 It has no `temperature`, it is `outside: true` or a sub-area, or `temperature_tint: false` is set. Check that the sensor

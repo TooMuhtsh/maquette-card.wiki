@@ -41,7 +41,7 @@ On a desktop, from left to right:
 | Group | Button | Shortcut |
 |---|---|---|
 | History | **Undo** · **Redo** | Ctrl+Z · Ctrl+Y (or Ctrl+Shift+Z) |
-| Tools | **Select** | V |
+| Tools | **Select** / **Hand** (one button) | V · H |
 | | **Wall** | M |
 | | **Boundary / fence** | L |
 | | **Opening** | O |
@@ -54,6 +54,8 @@ On a desktop, from left to right:
 | Files | **Clean up the plan** (magic wand, see [Clean up the plan](Clean-up-the-plan)) · **Export / import the plan (YAML, JSON)** · **Settings** ⚙ · **Keyboard shortcuts** ⌨ | ? |
 | End | **Add** | A |
 | | **Exit** · **Apply** (save and keep editing) · **Save** (save and leave; a dot = unsaved changes) | Ctrl+S = Apply |
+
+*New in 0.2.2.* **Select** and **Hand** share one button, on every screen: tap the active button again to switch between selecting (V) and moving the view (H). The Hand tool is handy on a phone once zoomed in: dragging moves the view without selecting or moving anything.
 
 On a phone the bar has two rows: *Grid*, ⋮ **More tools** (Reframe, Layers, Ambience and animations, Clean up the plan,
 Restore a plan from before clean-up when there is one, Import / export, Settings), **Add**, **Exit** and **Save** on top; Undo, Redo and the seven tools below.
@@ -75,9 +77,11 @@ Press **?** (or the ⌨ button) to show this list in the editor.
 | Ctrl+A | Select all (except hidden and locked layers) |
 | Arrows · Shift+arrows | Move by one grid step · by ten steps |
 | Delete (or Backspace) | Remove |
+| Ctrl+C · Ctrl+V | Copy · paste (across floors) |
 | Ctrl+D | Duplicate |
 | Ctrl+G · Ctrl+Shift+G | Group · ungroup |
-| Space+drag · middle button | Pan the view |
+| H | Hand: dragging moves the view without selecting anything (press V to go back) |
+| Space+drag · middle button | Pan the view (also right after a click on a zoom button) |
 | Ctrl+wheel · pinch | Zoom |
 | Alt (held) | No snapping |
 | Shift (while drawing) | Free angle |
@@ -116,8 +120,8 @@ resize it (Shift keeps the proportions).
 - **Multiple selection** ([details](#multiple-selection)): counts, **Align** (left, centre, right, top, middle, bottom) with two or more badges, texts
   or furniture, **Distribute** horizontally or vertically with three or more, **Group**, **Duplicate**, **Delete**.
 - **Groups** (`groups`): the first click on a member selects the whole group, a second click the element alone.
-- **Duplicate** offsets the copy by 40 cm; there is no copy / paste between plans (use [templates](#my-templates) or
-  [export](#export-and-import)).
+- **Duplicate** offsets the copy by 40 cm. **Copy** / **Paste** (Ctrl+C / Ctrl+V) work across floors of the same plan; there is no copy / paste between plans (use [templates](#my-templates) or
+  [export](#export-and-import)). *New in 0.2.1*: on phones and tablets, **Copy** is in the floating toolbar of the selection and **Paste** appears in the editor bar (or the ⋮ menu) once something is copied.
 - **Delete** shows a message with **Undo**. Deleting a room keeps its furniture and sub-areas and offers to delete them
   too.
 - **Rotate** (furniture): ±15° and ±90° buttons, or the angle field.
@@ -150,7 +154,7 @@ it searches all tabs, ready-made widgets included, and lists name matches first.
 | **Rooms and drawing** | **Home Assistant area** (draw a room linked to an area, with its devices) · **All my HA areas** (one room per area, see [Getting started](Getting-started#2-open-the-editor)) · Rectangular room · Freeform room · Wall · Boundary / fence · Text · **Info box** |
 | **Devices** | Light (halo) · Plug / switch · Metered device (value and "active" from a power sensor) · Camera (blinks) · Motion sensor · Thermostat · Sensor (value) · TV / media · Any device |
 | **Openings** | **Create an opening** · Window + shutter + contact · Window + contact · Tilt and turn window · Door + shutter + contact · Door + contact · French window + shutter + contact · Sliding bay window · Interior door · Garage door · Gate |
-| **Furniture** | **Create furniture** · Sub-areas (Kitchen, Shower, Dining area, Lounge area, Office corner, Walk-in closet, Laundry room, Entrance, Sub-area) · 45 symbols in 8 categories, see [Furniture](Furniture) |
+| **Furniture** | **Create furniture** · Sub-areas (Kitchen, Shower, Dining area, Lounge area, Office corner, Walk-in closet, Laundry room, Entrance, Sub-area) · 47 symbols in 8 categories, see [Furniture](Furniture) |
 | **Widgets** | The 10 basic types and **All widgets** (65 ready-made, see [Widgets](Widgets)); ← / → on a tile chooses the left or right panel |
 | **My templates** | Your saved badges, openings and widgets (custom furniture shows in its own category) |
 

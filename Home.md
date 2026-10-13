@@ -23,13 +23,22 @@ prepare, no external tool, no YAML to write (but everything is plain YAML if you
 | **Side panels** | 11 widget types and 65 ready-made widgets: live tariff, EV, gauge, chart tile, thermostat, lock, room climate, day / week / month / year tables from HA statistics… |
 | **Ambience** | Optional: day and night from `sun.sun`, real weather on outdoor areas, fading traces of what just changed, energy flows, people at home or away in their real direction, and [light](Light): sun and sky through the windows, moon, colored lamp halos. |
 | **Alerts and replay** | Full-plan alerts (smoke, leak, opening while nobody is home…) and a replay of the last hours of the whole plan. |
-| **Editor** | Walls, rooms, openings, 45 furniture symbols and your own, floating toolbar and edit dialogs with a live preview, layers, groups, snapping, undo, templates, Home Assistant area import, *Clean up the plan*, YAML / JSON export and import. Admins only. |
+| **Editor** | Walls, rooms, openings, 47 furniture symbols and your own, floating toolbar and edit dialogs with a live preview, layers, groups, snapping, undo, templates, Home Assistant area import, *Clean up the plan*, YAML / JSON export and import. Admins only. |
 | **Security** | Sensitive actions (unlock, open a garage, disarm, run a script…) always confirmed in a dialog naming the real service; imports checked before they apply. See [Security](Security). |
 | **Everywhere** | Material Design 3 on top of your HA theme, light and dark, desktop and phone, English and French. |
 
 | Room view | Card on tap | Editor | Phone |
 |---|---|---|---|
 | ![Room view](images/room-view-pc-dark.png) | ![EV charger card](images/card-ev-pc-light.png) | ![Editor](images/editor-pc-dark.png) | ![Phone, light theme](images/plan-phone-light.png) |
+
+## What's new in 0.2.1 and 0.2.2
+
+| | |
+|---|---|
+| **[Light](Light)** | Lamp halos and window light spread over rooms that are open onto each other (shared edge with no wall or opening), and still stop at walls. `room: false` gives a free halo. |
+| **[Zoom buttons](Using-the-card#zoom-and-pan)** | `interaction.zoom_buttons`: on the map, in the header or hidden; in the header by default on a phone. |
+| **[Editor](Editor-guide)** | Copy / Paste buttons on phones and tablets; Select and Hand share one button (V / H); Space + drag works after a click on a zoom button. |
+| **[Furniture](Furniture) and [Floors](Floors)** | Pergola with louvres driven by a cover, garden shed, and an *Outdoor* floor in one click. |
 
 ## What's new in 0.2.0
 

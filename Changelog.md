@@ -6,9 +6,33 @@ What changed in each version of Maquette. The full technical list is in [CHANGEL
 
 | Version | Date | Channel |
 |---|---|---|
+| [0.2.2](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.2) | 2026-10-13 | stable |
+| [0.2.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.1) | 2026-10-13 | stable |
 | [0.2.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0) | 2026-10-09 | stable |
 | [0.2.0-beta.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0-beta.1) | 2026-10-09 | beta, included in 0.2.0 |
 | [0.1.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.1.0) | 2026-10-08 | stable |
+
+## 0.2.2 — 2026-10-13
+
+- **Select** and **Hand** share one button in the editor, on every screen: tap the active button again to switch between selecting and moving the view (V / H).
+- Fixed: Space + drag did not move the view after a click on a zoom button (Space pressed the button again). A button reached with Tab still activates with Space.
+
+## 0.2.1 — 2026-10-13
+
+**Light** ([Light](Light))
+- Lamp halos and the light through windows now spread over rooms that are open onto each other (a shared edge with no wall or opening, like a living room and an open kitchen drawn as two rooms), and still stop at walls.
+- *Halo limited to a room* offers *Automatic (room it sits in)* and *None: free halo* (`room: false`).
+
+**Interaction**
+- `interaction.zoom_buttons` (`auto`, `map`, `header`, `hidden`), separate from *Locked view*. By default the buttons sit in the header on a phone so they no longer cover the plan ([Using the card](Using-the-card#zoom-and-pan)).
+
+**Editor**
+- **Copy** and **Paste** buttons on phones and tablets ([Editor guide](Editor-guide)).
+- Hand tool on touch screens (H) to move the view without selecting anything.
+
+**Furniture and floors**
+- Pergola (louvres narrow as a linked cover opens) and garden shed in the *Outdoor* category ([Furniture](Furniture)).
+- *Outdoor* floor in one click in the floor manager ([Floors](Floors)).
 
 ## 0.2.0 — 2026-10-09
 

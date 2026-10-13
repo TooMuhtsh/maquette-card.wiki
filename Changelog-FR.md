@@ -6,9 +6,33 @@ Ce qui change à chaque version de Maquette. La liste technique complète est da
 
 | Version | Date | Canal |
 |---|---|---|
+| [0.2.2](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.2) | 13/10/2026 | stable |
+| [0.2.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.1) | 13/10/2026 | stable |
 | [0.2.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0) | 09/10/2026 | stable |
 | [0.2.0-beta.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0-beta.1) | 09/10/2026 | bêta, reprise dans la 0.2.0 |
 | [0.1.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.1.0) | 08/10/2026 | stable |
+
+## 0.2.2 — 13/10/2026
+
+- **Sélection** et **Main** partagent un seul bouton dans l'éditeur, sur tous les écrans : touchez à nouveau le bouton actif pour passer de la sélection au déplacement de la vue (V / H).
+- Corrigé : Espace + glisser ne déplaçait pas la vue après un clic sur un bouton de zoom (Espace appuyait à nouveau sur le bouton). Un bouton atteint avec Tab s'active toujours avec Espace.
+
+## 0.2.1 — 13/10/2026
+
+**Lumière** ([Lumière](Light-FR))
+- Les halos des lampes et la lumière des fenêtres s'étendent maintenant aux pièces ouvertes l'une sur l'autre (bord commun sans mur ni ouverture, comme un salon et une cuisine ouverte dessinés en deux pièces), et s'arrêtent toujours aux murs.
+- *Halo limité à une pièce* propose *Automatique (pièce où elle est posée)* et *Aucune : halo libre* (`room: false`).
+
+**Interaction**
+- `interaction.zoom_buttons` (`auto`, `map`, `header`, `hidden`), séparé de *Vue figée*. Par défaut, les boutons sont dans l'en-tête sur téléphone pour ne plus cacher le plan ([Utiliser la carte](Using-the-card-FR#zoom-et-déplacement)).
+
+**Éditeur**
+- Boutons **Copier** et **Coller** sur téléphone et tablette ([Guide de l'éditeur](Editor-guide-FR)).
+- Outil Main sur écran tactile (H) pour déplacer la vue sans rien sélectionner.
+
+**Meubles et étages**
+- Pergola (les lames s'affinent quand le cover lié s'ouvre) et abri de jardin, catégorie *Extérieur* ([Meubles](Furniture-FR)).
+- Étage *Extérieur* en un clic dans la gestion des étages ([Étages](Floors-FR)).
 
 ## 0.2.0 — 09/10/2026
 

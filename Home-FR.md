@@ -22,7 +22,7 @@ dans le tableau de bord avec un éditeur intégré : pas d'image de plan à pré
 | **Panneaux latéraux** | 11 types de widgets et 65 widgets prêts à l'emploi : tarif en direct, VE, jauge, tuile avec courbe, thermostat, serrure, climat des pièces, tableaux jour / semaine / mois / année tirés des statistiques de HA… |
 | **Ambiance** | Facultative : jour et nuit d'après `sun.sun`, vraie météo sur les espaces extérieurs, traces de ce qui vient de changer, flux d'énergie, personnes à la maison ou absentes dans leur vraie direction, et [lumière](Light-FR) : soleil et ciel par les fenêtres, lune, halos colorés des lampes. |
 | **Alertes et replay** | Alertes plein plan (fumée, fuite, ouverture alors que la maison est vide…) et rejeu des dernières heures de tout le plan. |
-| **Éditeur** | Murs, pièces, ouvertures, 45 meubles vus du dessus et les vôtres, barre flottante et fenêtres d'édition avec aperçu en direct, calques, groupes, magnétisme, annulation, modèles, import des pièces Home Assistant, *Nettoyer le plan*, export et import YAML / JSON. Réservé aux administrateurs. |
+| **Éditeur** | Murs, pièces, ouvertures, 47 meubles vus du dessus et les vôtres, barre flottante et fenêtres d'édition avec aperçu en direct, calques, groupes, magnétisme, annulation, modèles, import des pièces Home Assistant, *Nettoyer le plan*, export et import YAML / JSON. Réservé aux administrateurs. |
 | **Sécurité** | Actions sensibles (déverrouiller, ouvrir un garage, désarmer, lancer un script…) toujours confirmées dans un dialogue qui nomme le vrai service ; imports vérifiés avant d'être appliqués. Voir [Sécurité](Security-FR). |
 | **Partout** | Material Design 3 sur votre thème HA, clair et sombre, ordinateur et téléphone, français et anglais. |
 
@@ -33,6 +33,15 @@ dans le tableau de bord avec un éditeur intégré : pas d'image de plan à pré
 > Les captures viennent de la démo ; celles de la 0.2.0 montrent l'interface en français, les plus anciennes l'interface en anglais.
 
 - [Historique des versions](Changelog-FR) : ce qui change à chaque version.
+
+## Nouveautés des 0.2.1 et 0.2.2
+
+| | |
+|---|---|
+| **[Lumière](Light-FR)** | Les halos des lampes et la lumière des fenêtres s'étendent aux pièces ouvertes l'une sur l'autre (bord commun sans mur ni ouverture) et s'arrêtent toujours aux murs. `room: false` donne un halo libre. |
+| **[Boutons de zoom](Using-the-card-FR#zoom-et-déplacement)** | `interaction.zoom_buttons` : sur le plan, dans l'en-tête ou cachés ; dans l'en-tête par défaut sur téléphone. |
+| **[Éditeur](Editor-guide-FR)** | Boutons Copier / Coller sur téléphone et tablette ; Sélection et Main partagent un bouton (V / H) ; Espace + glisser marche après un clic sur un bouton de zoom. |
+| **[Meubles](Furniture-FR) et [Étages](Floors-FR)** | Pergola dont les lames suivent un cover, abri de jardin, et un étage *Extérieur* en un clic. |
 
 ## Nouveautés de la 0.2.0
 

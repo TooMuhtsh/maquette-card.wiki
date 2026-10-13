@@ -199,7 +199,7 @@ Editor: ⚙ Settings. Every field, its key and its range:
 | Rooms and legend | Legend below the plan | `legend` | switch | `true` |
 | People on the plan (only with `ambience.people`) | People away / People at home / Avatar | `ambience.people.away` / `.at_home` / `.avatar` | see [People](#people) | `direction` / `grouped` / `picture` |
 | Device badges | Unavailable device / Inactive device / Badge size / Values in badges | `badge_style.*` | see [Badge style](#badge-style) | |
-| Interaction | Tapping a room / Locked view / Back to the whole plan after | `interaction.*` | see [Interaction](#interaction); `reset_after` 0–3600 s, step 10 | |
+| Interaction | Tapping a room / Locked view / Zoom buttons / Back to the whole plan after | `interaction.*` | see [Interaction](#interaction); `reset_after` 0–3600 s, step 10 | |
 | Interaction › Wall tablet | Tablet mode, then Summary chips / Side panels / Screen burn-in protection | `tablet`, `tablet.*` | see [Wall tablet](#wall-tablet) | |
 | Interaction › Animations | Animation level | `animation_level` | Full / Reduced / None | `full` |
 
@@ -433,7 +433,7 @@ halo, animation and card.
 | `color` | colour | | HA active state colour (`--state-active-color`, else yellow) | Colour when active |
 | `light_color` | bool | | guessed from `color` | The colour is light: the icon is drawn dark when active |
 | `halo` | number (cm) / bool | | — | Light halo radius while active; `true` = 130 |
-| `room` | string | a room `name` | — | Clip the halo to this room |
+| `room` | string / `false` | a room `name` | the room it sits in (with the ambience light) | Clip the halo to this room and the rooms open onto it (shared edge with no wall or opening); `false` = free halo. New in 0.2.1 |
 | `alert` | bool | | `false` | Alert badge: uses `animations.alert` (pulse) when active |
 | `active` | entity | | `entity` | Entity that defines “active” |
 | `active_attribute` | attribute | | — | Use this attribute of the active entity instead of its state |
@@ -628,6 +628,8 @@ furniture:
 | Outdoor | `bike` | Bike | 60 × 180 |  |
 | Outdoor | `tree` | Tree / shrub | 200 × 200 | round |
 | Outdoor | `pool` | Pool | 800 × 400 |  |
+| Outdoor | `pergola` | Pergola | 400 × 300 | louvres follow a linked `cover` (0.2.1) |
+| Outdoor | `shed` | Garden shed | 250 × 200 | two-sided roof (0.2.1) |
 
 Rugs and named areas are drawn under the other furniture (`level: -1` by default). *Round* types have no mirror button.
 The *colour* is the default accent of connected furniture of that type.
@@ -1593,6 +1595,7 @@ How the card reacts to touch. Without these keys it behaves as before. Never app
 |---|---|---|---|---|
 | `interaction.room_tap` | enum | `room_view` `more_info` `none` | `room_view` | Tapping a room: room view; more-info of its `tap` entity (else `temperature`); nothing. A room with `zoom: false` keeps its own behaviour |
 | `interaction.lock_view` | bool | | `false` | No panning nor wheel / pinch zoom, zoom buttons hidden; taps still work |
+| `interaction.zoom_buttons` | `auto` / `map` / `header` / `hidden` | | `auto` | Zoom buttons on the map, in the header (off the map) or hidden (pinch and room taps still work, unlike `lock_view`); `auto` = header on a phone, map otherwise. Always on the map in the editor. New in 0.2.1 |
 | `interaction.reset_after` | number (s) | 0–86400 (editor: step 10) | `0` | Back to the whole plan after this many seconds without interaction (room view, zoom, cards closed, paused replay back to live); `0` = never |
 
 ```yaml

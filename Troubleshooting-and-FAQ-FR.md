@@ -87,7 +87,7 @@ Utilisez une vue **Panneau** ; vérifiez `margin` ; de très grands `furniture` 
 le cadre.
 
 ### Les boutons de zoom ont disparu
-À la souris, ils apparaissent quand le pointeur survole le plan. `interaction.lock_view: true` les masque.
+À la souris, ils apparaissent quand le pointeur survole le plan. `interaction.lock_view: true` les masque, `interaction.zoom_buttons: hidden` aussi. Sur téléphone ils sont par défaut dans l'en-tête (0.2.1).
 
 ### Une pièce n'est pas colorée
 Elle n'a pas de `temperature`, elle est `outside: true` ou c'est une sous-zone, ou `temperature_tint: false` est réglé.

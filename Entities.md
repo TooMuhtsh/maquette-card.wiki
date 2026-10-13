@@ -59,7 +59,7 @@ badges:
   on a light colour (guessed from `color` if omitted). Inactive badges stay neutral.
 - **Icon**: `icon`, else `mdi:circle`. The editor writes an icon from the entity (its own icon, its device class, its
   domain).
-- **Halo**: an amber glow of radius `halo` (cm) while the badge is active, clipped to the room named in `room`. The
+- **Halo**: an amber glow of radius `halo` (cm) while the badge is active, clipped to the room named in `room` and the rooms open onto it (shared edge with no wall or opening). *New in 0.2.1*: `room: false` gives a free halo, never clipped; the editor offers *Automatic (room it sits in)* and *None: free halo* under *Halo limited to a room*. The
   light's colour and brightness are not used; any domain can have a halo.
 - **`alert: true`**: the badge uses the *alert* animation while active (pulse by default).
 - **Unavailable**: faded (see `badge_style` below).

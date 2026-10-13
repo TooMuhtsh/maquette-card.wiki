@@ -212,7 +212,7 @@ legend: false
 | Pièces et légende | Légende sous le plan | `legend` | interrupteur | `true` |
 | Personnes sur le plan (seulement avec `ambience.people`) | Personnes absentes / à la maison / Avatar | `ambience.people.away` / `.at_home` / `.avatar` | voir [Personnes](#personnes) | `direction` / `grouped` / `picture` |
 | Pastilles d'appareils | Appareil indisponible / inactif / Taille / Valeurs | `badge_style.*` | voir [Style des pastilles](#style-des-pastilles) | |
-| Interaction | Toucher une pièce / Vue figée / Retour au plan entier après | `interaction.*` | voir [Interaction](#interaction) ; `reset_after` 0–3600 s, pas de 10 | |
+| Interaction | Toucher une pièce / Vue figée / Boutons de zoom / Retour au plan entier après | `interaction.*` | voir [Interaction](#interaction) ; `reset_after` 0–3600 s, pas de 10 | |
 | Interaction › Tablette murale | Mode tablette, puis Puces / Panneaux / Protection contre le marquage | `tablet`, `tablet.*` | voir [Tablette murale](#tablette-murale) | |
 | Interaction › Animations | Niveau d'animation | `animation_level` | Complet / Réduit / Aucun | `full` |
 
@@ -472,7 +472,7 @@ valeur, un halo lumineux, une animation et une fiche.
 | `color` | couleur | | couleur d'état actif de HA (`--state-active-color`, sinon jaune) | Couleur quand elle est active |
 | `light_color` | booléen | | déduit de `color` | La couleur est claire : l'icône est dessinée en sombre quand la pastille est active |
 | `halo` | nombre (cm) / booléen | | — | Rayon du halo lumineux quand elle est active ; `true` = 130 |
-| `room` | texte | un `name` de pièce | — | Limiter le halo à cette pièce |
+| `room` | texte / `false` | un `name` de pièce | pièce où il est posé (avec la lumière de l'ambiance) | Limiter le halo à cette pièce et aux pièces ouvertes sur elle (bord commun sans mur ni ouverture) ; `false` = halo libre. Nouveau en 0.2.1 |
 | `alert` | booléen | | `false` | Pastille d'alerte : utilise `animations.alert` (pulsation) quand elle est active |
 | `active` | entité | | `entity` | Entité qui définit l'état « actif » |
 | `active_attribute` | attribut | | — | Utiliser cet attribut de l'entité active au lieu de son état |
@@ -668,6 +668,8 @@ furniture:
 | Extérieur | `bike` | Vélo | 60 × 180 |  |
 | Extérieur | `tree` | Arbre / arbuste | 200 × 200 | rond |
 | Extérieur | `pool` | Piscine | 800 × 400 |  |
+| Extérieur | `pergola` | Pergola | 400 × 300 | lames suivant un `cover` lié (0.2.1) |
+| Extérieur | `shed` | Abri de jardin / cabanon | 250 × 200 | toit à deux pans (0.2.1) |
 
 Les tapis et les espaces nommés sont dessinés sous les autres meubles (`level: -1` par défaut). Les types *ronds* n'ont
 pas de bouton miroir. La *couleur* est l'accent par défaut des meubles connectés de ce type.
@@ -1648,6 +1650,7 @@ La réaction de la carte au toucher. Sans ces clés, elle se comporte comme avan
 |---|---|---|---|---|
 | `interaction.room_tap` | énum | `room_view` `more_info` `none` | `room_view` | Toucher une pièce : vue de la pièce ; plus d'infos de son entité `tap` (sinon `temperature`) ; rien. Une pièce avec `zoom: false` garde son propre comportement |
 | `interaction.lock_view` | booléen | | `false` | Ni déplacement ni zoom à la molette / au pincement, boutons de zoom masqués ; les touchers fonctionnent toujours |
+| `interaction.zoom_buttons` | `auto` / `map` / `header` / `hidden` | | `auto` | Boutons de zoom sur le plan, dans l'en-tête (hors du plan) ou cachés (pincement et toucher des pièces toujours actifs, contrairement à `lock_view`) ; `auto` = en-tête sur téléphone, plan sinon. Toujours sur le plan dans l'éditeur. Nouveau en 0.2.1 |
 | `interaction.reset_after` | nombre (s) | 0–86400 (éditeur : pas de 10) | `0` | Retour au plan entier après ce nombre de secondes sans interaction (vue de la pièce, zoom, fiches fermées, relecture en pause ramenée au direct) ; `0` = jamais |
 
 ```yaml

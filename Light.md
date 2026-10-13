@@ -35,7 +35,7 @@ Only `window` openings and glazed doors (`glazed`) with an `outside` side let da
 | **Bounced light** | around sun and moon patches | A warm glow around the patch |
 | **Between rooms** | by day | A lit room lights the next one through an open inside door or an interior glass wall, fainter, one step only (`doors`) |
 | **Moon** | at night | Direction and phase computed from the HA coordinates and the time: a cool patch behind the windows that see it, a night-sky glow through the others. Stronger near full moon |
-| **Lamps** | light on | Halos (badges with `halo`) in the lamp's color and brightness, blending where they overlap, kept inside their room |
+| **Lamps** | light on | Halos (badges with `halo`) in the lamp's color and brightness, blending where they overlap, kept inside their room and the rooms open onto it (*New in 0.2.1*: rooms that share an edge with no wall or opening, such as a living room and an open kitchen; walls still stop the light). The same goes for the light through the windows |
 
 Adjoining leaves (same `bay`, same group, or in line and touching) form one bay with one patch.
 

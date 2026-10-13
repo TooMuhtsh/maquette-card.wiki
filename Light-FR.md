@@ -36,7 +36,7 @@ pièce.
 | **Lumière rediffusée** | autour des taches de soleil et de lune | Une lueur chaude autour de la tache |
 | **Entre pièces** | le jour | Une pièce éclairée éclaire la voisine par une porte intérieure ouverte ou une verrière, plus faiblement, un seul pas (`doors`) |
 | **Lune** | la nuit | Direction et phase calculées d'après les coordonnées de HA et l'heure : une tache froide derrière les fenêtres qui la voient, une lueur du ciel nocturne par les autres. Plus forte vers la pleine lune |
-| **Lampes** | lampe allumée | Halos (pastilles avec `halo`) dans la couleur et la luminosité de la lampe, qui se mélangent où ils se croisent, gardés dans leur pièce |
+| **Lampes** | lampe allumée | Halos (pastilles avec `halo`) dans la couleur et la luminosité de la lampe, qui se mélangent où ils se croisent, gardés dans leur pièce et les pièces ouvertes sur elle (*Nouveau en 0.2.1* : pièces qui partagent un bord sans mur ni ouverture, comme un salon et une cuisine ouverte ; les murs arrêtent toujours la lumière). Il en va de même pour la lumière des fenêtres |
 
 Les vantaux accolés (même `bay`, même groupe, ou alignés et jointifs) forment une seule baie, avec une seule tache.
 

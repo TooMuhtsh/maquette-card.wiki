@@ -61,7 +61,7 @@ badges:
   neutres.
 - **Icône** : `icon`, sinon `mdi:circle`. L'éditeur écrit une icône d'après l'entité (sa propre icône, sa classe
   d'appareil, son domaine).
-- **Halo** : une lueur ambrée de rayon `halo` (cm) tant que la pastille est active, limitée à la pièce nommée dans `room`.
+- **Halo** : une lueur ambrée de rayon `halo` (cm) tant que la pastille est active, limitée à la pièce nommée dans `room` et aux pièces ouvertes sur elle (bord commun sans mur ni ouverture). *Nouveau en 0.2.1* : `room: false` donne un halo libre, jamais coupé ; l'éditeur propose *Automatique (pièce où elle est posée)* et *Aucune : halo libre* sous *Halo limité à une pièce*.
   La couleur et la luminosité de la lampe ne sont pas utilisées ; n'importe quel domaine peut avoir un halo.
 - **`alert: true`** : la pastille utilise l'animation *alerte* tant qu'elle est active (pulsation par défaut).
 - **Indisponible** : estompée (voir `badge_style` plus bas).

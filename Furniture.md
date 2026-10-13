@@ -2,7 +2,7 @@
 
 # Furniture
 
-Top-view symbols drawn under the walls, openings and badges: 45 in the catalogue, plus your own shapes. A piece of
+Top-view symbols drawn under the walls, openings and badges: 47 in the catalogue, plus your own shapes. A piece of
 furniture can stay a drawing, or become **connected** to a device: it lights up when the device is active, shows its
 power and opens its own card.
 
@@ -93,6 +93,10 @@ Default size in cm (width × depth). The colour is the default accent of a conne
 | | `bike` | Bike | 60 × 180 | |
 | | `tree` | Tree / shrub | 200 × 200 | round |
 | | `pool` | Pool | 800 × 400 | |
+| | `pergola` | Pergola | 400 × 300 | louvres follow a linked `cover` |
+| | `shed` | Garden shed | 250 × 200 | two-sided roof, seen from above |
+
+*New in 0.2.1.* The **pergola** (posts and louvres) is bioclimatic when linked to a `cover`: the louvres narrow as it opens (`current_tilt_position`, otherwise `current_position`). The **garden shed** is drawn with its roof seen from above. Both are in the *Outdoor* category.
 
 Round pieces have no mirror. An unknown `type` is drawn as a rectangle.
 

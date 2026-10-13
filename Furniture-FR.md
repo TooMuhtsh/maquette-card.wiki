@@ -2,7 +2,7 @@
 
 # Meubles
 
-Des symboles vus de dessus, dessinés sous les murs, les ouvertures et les pastilles : 45 dans le catalogue, plus vos
+Des symboles vus de dessus, dessinés sous les murs, les ouvertures et les pastilles : 47 dans le catalogue, plus vos
 propres formes. Un meuble peut rester un simple dessin, ou devenir **connecté** à un appareil : il s'éclaire quand
 l'appareil est actif, affiche sa puissance et ouvre sa propre fiche.
 
@@ -93,6 +93,10 @@ Taille par défaut en cm (largeur × profondeur). La couleur est l'accent par d�
 | | `bike` | Vélo | 60 × 180 | |
 | | `tree` | Arbre / arbuste | 200 × 200 | rond |
 | | `pool` | Piscine | 800 × 400 | |
+| | `pergola` | Pergola | 400 × 300 | lames suivant un `cover` lié |
+| | `shed` | Abri de jardin / cabanon | 250 × 200 | toit à deux pans, vu de dessus |
+
+*Nouveau en 0.2.1.* La **pergola** (poteaux et lames) devient bioclimatique quand elle est liée à un `cover` : les lames s'affinent en s'ouvrant (`current_tilt_position`, sinon `current_position`). L'**abri de jardin** est dessiné avec son toit vu de dessus. Les deux sont dans la catégorie *Extérieur*.
 
 Les meubles ronds n'ont pas de miroir. Un `type` inconnu est dessiné comme un rectangle.
 

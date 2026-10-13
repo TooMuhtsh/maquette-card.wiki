@@ -31,6 +31,7 @@ the plan between its left and right [panels](#side-panels), and the legend (temp
   plan.
 - Ctrl+wheel or a touchpad pinch on a computer, a two-finger pinch on a phone; drag to pan once zoomed.
 - `interaction.lock_view: true` disables panning and zooming and hides the buttons (taps still work).
+- *New in 0.2.1.* `interaction.zoom_buttons` decides where the buttons sit: `map` (on the plan), `header` (in the header, off the plan), `hidden`, or `auto` (default: in the header on a phone so they no longer cover the plan, on the plan otherwise). Unlike `lock_view`, hiding them keeps pinching, dragging and room taps. Editor: ⚙ *Settings › Interaction*.
 
 ## Room view
 
@@ -131,6 +132,7 @@ configuration.
 interaction:
   room_tap: room_view   # room_view (default) | more_info | none
   lock_view: false      # true: no pan, no zoom, zoom buttons hidden
+  zoom_buttons: auto    # auto (header on a phone, map otherwise) | map | header | hidden
   reset_after: 0        # seconds without interaction before going back to the whole plan; 0 = never
 tablet: true            # or {summary: false, panels: false, burn_in: true}
 animation_level: full   # full | reduced | none

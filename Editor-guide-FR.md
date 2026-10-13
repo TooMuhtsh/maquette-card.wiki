@@ -42,7 +42,7 @@ Sur ordinateur, de gauche à droite :
 | Groupe | Bouton | Raccourci |
 |---|---|---|
 | Historique | **Annuler** · **Rétablir** | Ctrl+Z · Ctrl+Y (ou Ctrl+Maj+Z) |
-| Outils | **Sélection** | V |
+| Outils | **Sélection** / **Main** (un seul bouton) | V · H |
 | | **Mur** | M |
 | | **Limite / clôture** | L |
 | | **Ouverture** | O |
@@ -55,6 +55,8 @@ Sur ordinateur, de gauche à droite :
 | Fichiers | **Nettoyer le plan** (baguette magique, voir [Nettoyer le plan](Clean-up-the-plan-FR)) · **Exporter / importer le plan (YAML, JSON)** · **Paramètres** ⚙ · **Raccourcis clavier** ⌨ | ? |
 | Fin | **Ajouter** | A |
 | | **Quitter** · **Appliquer** (enregistrer sans quitter) · **Enregistrer** (enregistrer et quitter ; un point = modifications non enregistrées) | Ctrl+S = Appliquer |
+
+*Nouveau en 0.2.2.* **Sélection** et **Main** partagent un seul bouton, sur tous les écrans : touchez à nouveau le bouton actif pour passer de la sélection (V) au déplacement de la vue (H). La Main est pratique sur téléphone une fois zoomé : glisser déplace la vue sans rien sélectionner ni déplacer.
 
 Au téléphone, la barre a deux rangées : *Grille*, ⋮ **Plus d'outils** (Recadrer, Calques, Ambiance et animations,
 Nettoyer le plan, Restaurer un plan d'avant nettoyage s'il y en a un, Importer / exporter, Paramètres), **Ajouter**,
@@ -77,9 +79,11 @@ Appuyez sur **?** (ou sur le bouton ⌨) pour afficher cette liste dans l'édite
 | Ctrl+A | Tout sélectionner (sauf calques masqués et verrouillés) |
 | Flèches · Maj+flèches | Déplacer d'un pas de grille · de dix pas |
 | Suppr (ou Retour arrière) | Supprimer |
+| Ctrl+C · Ctrl+V | Copier · coller (d'un étage à l'autre) |
 | Ctrl+D | Dupliquer |
 | Ctrl+G · Ctrl+Maj+G | Grouper · dégrouper |
-| Espace+glisser · bouton du milieu | Déplacer la vue |
+| H | Main : glisser déplace la vue sans rien sélectionner (V pour revenir) |
+| Espace+glisser · bouton du milieu | Déplacer la vue (aussi juste après un clic sur un bouton de zoom) |
 | Ctrl+molette · pincement | Zoomer |
 | Alt (maintenu) | Sans magnétisme |
 | Maj (pendant un tracé) | Angle libre |
@@ -121,8 +125,8 @@ Les poignées des coins les redimensionnent (Maj garde les proportions).
   pastilles, textes ou meubles, **Répartir** horizontalement ou verticalement avec au moins trois, **Grouper**,
   **Dupliquer**, **Supprimer**.
 - **Groupes** (`groups`) : le premier clic sur un membre sélectionne tout le groupe, un second clic l'élément seul.
-- **Dupliquer** décale la copie de 40 cm ; pas de copier / coller entre plans (utilisez les [modèles](#mes-modèles) ou
-  l'[export](#export-et-import)).
+- **Dupliquer** décale la copie de 40 cm. **Copier** / **Coller** (Ctrl+C / Ctrl+V) marchent d'un étage à l'autre d'un même plan ; pas de copier / coller entre plans (utilisez les [modèles](#mes-modèles) ou
+  l'[export](#export-et-import)). *Nouveau en 0.2.1* : sur téléphone et tablette, **Copier** est dans la barre flottante de la sélection et **Coller** apparaît dans la barre de l'éditeur (ou le menu ⋮) dès que quelque chose est copié.
 - **Supprimer** affiche un message avec **Annuler**. Supprimer une pièce garde ses meubles et sous-zones et propose de les
   supprimer aussi.
 - **Rotation** (meubles) : boutons ±15° et ±90°, ou champ d'angle.
@@ -160,7 +164,7 @@ correspondent.
 | **Pièces et tracé** | **Pièce Home Assistant** (tracer une pièce liée à une pièce HA, avec ses appareils) · **Toutes mes pièces HA** (une pièce par pièce HA, voir [Premiers pas](Getting-started-FR#2-ouvrir-léditeur)) · Pièce rectangulaire · Pièce de forme libre · Mur · Limite / clôture · Texte · **Zone d'informations** |
 | **Appareils** | Lumière (halo) · Prise / interrupteur · Appareil mesuré (valeur et « actif » d'après un capteur de puissance) · Caméra (clignote) · Détecteur de mouvement · Thermostat · Capteur (valeur) · TV / média · Appareil libre |
 | **Ouvertures** | **Créer une ouverture** · Fenêtre + volet + contact · Fenêtre + contact · Fenêtre oscillo-battante · Porte + volet + contact · Porte + contact · Porte-fenêtre + volet + contact · Baie coulissante · Porte intérieure · Porte de garage · Portail |
-| **Meubles** | **Créer un meuble** · Sous-zones (Cuisine, Douche, Coin repas, Coin salon, Coin bureau, Dressing, Buanderie, Entrée, Sous-zone) · 45 meubles en 8 catégories, voir [Meubles](Furniture-FR) |
+| **Meubles** | **Créer un meuble** · Sous-zones (Cuisine, Douche, Coin repas, Coin salon, Coin bureau, Dressing, Buanderie, Entrée, Sous-zone) · 47 meubles en 8 catégories, voir [Meubles](Furniture-FR) |
 | **Widgets** | Les 10 types de base et **Tous les widgets** (65 prêts à l'emploi, voir [Widgets](Widgets-FR)) ; ← / → sur une tuile choisit le panneau gauche ou droit |
 | **Mes modèles** | Vos pastilles, ouvertures et widgets enregistrés (un meuble personnalisé apparaît dans sa catégorie) |
 

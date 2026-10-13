@@ -34,6 +34,7 @@ volet baissé).
 - Ctrl+molette ou pincement sur le pavé tactile d'un ordinateur, pincement à deux doigts au téléphone ; glissez pour vous
   déplacer une fois zoomé.
 - `interaction.lock_view: true` désactive déplacement et zoom et masque les boutons (les touchers fonctionnent toujours).
+- *Nouveau en 0.2.1.* `interaction.zoom_buttons` choisit l'emplacement des boutons : `map` (sur le plan), `header` (dans l'en-tête, hors du plan), `hidden`, ou `auto` (défaut : dans l'en-tête sur un téléphone pour qu'ils ne cachent plus le plan, sur le plan sinon). Contrairement à `lock_view`, les masquer garde le pincement, le glissement et le toucher des pièces. Éditeur : ⚙ *Paramètres › Interaction*.
 
 ## Vue de pièce
 
@@ -140,6 +141,7 @@ navigateur, jamais dans la configuration.
 interaction:
   room_tap: room_view   # room_view (vue de pièce, défaut) | more_info | none
   lock_view: false      # true : pas de déplacement, pas de zoom, boutons de zoom masqués
+  zoom_buttons: auto    # auto (en-tête sur téléphone, plan sinon) | map | header | hidden
   reset_after: 0        # secondes sans interaction avant de revenir au plan entier ; 0 = jamais
 tablet: true            # ou {summary: false, panels: false, burn_in: true}
 animation_level: full   # full | reduced | none

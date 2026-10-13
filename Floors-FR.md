@@ -31,7 +31,7 @@ qui a `floor` mène à l'autre étage, zoomé sur l'escalier de retour.
 ## Dans l'éditeur
 
 Le bouton *Gérer les étages* de la barre (menu *Plus* sur téléphone) ouvre la fenêtre des étages : ajouter un étage (vide, avec les murs extérieurs, ou en copie),
-renommer, réordonner, supprimer, choisir l'étage affiché au chargement. Changer d'étage ne modifie jamais le plan à lui seul.
+renommer, réordonner, supprimer, choisir l'étage affiché au chargement. *Nouveau en 0.2.1* : **Extérieur** ajoute en un clic un étage nommé *Extérieur* (jardin, terrasse, dépendances) avec les murs extérieurs de l'étage affiché, pour situer la maison ; c'est là que se posent la pergola et l'abri de jardin. Changer d'étage ne modifie jamais le plan à lui seul.
 
 ![La fenêtre des étages](images/etages-editeur.png)
 
