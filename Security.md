@@ -69,6 +69,11 @@ rooms:
 - `protected: true` (badges, openings, furniture) keeps the device from being turned off from the plan: no "off"
   switch in its card, switch greyed out while on in the room view.
 
+*New in 0.3.0.* In the editor, giving a badge, piece of furniture, opening, room button or widget a `switch.*` entity asks
+*Confirm every tap?* (Yes / No in a notification, nothing blocking) and writes `confirm`. *Yes* is preselected when the
+switch looks like an access (door, gate, garage, lock… in its id, name, icon or device, or a lock / garage door on the
+same device), since a switch can drive a gate. Switches already in a plan are unchanged.
+
 In the editor: **Always ask for confirmation** on a room button, in the card section of a badge, opening or piece of
 furniture, and on list and thermostat widgets; **Confirm before acting** on cover and lock widgets.
 
@@ -86,6 +91,13 @@ furniture, and on list and thermostat widgets; **Confirm before acting** on cove
 
 ![Check before importing: services called, values removed, keys ignored](images/import-check-pc-light.png)
 
+*New in 0.3.0.* A **share** (templates, widgets and objects from another plan, see
+[Editor guide › Share](Editor-guide#share-and-import-a-share)) goes through the same checks, then shows what is
+imported, the commands it holds (sensitive ones marked), what was ignored (unknown kind or widget type, unknown or
+invalid settings) and one row per placeholder to match with your entities. Every imported command gets `confirm: true`;
+template ids are regenerated and links to templates removed. Limits: 1 MB, 200 elements, and a cap on the decompressed
+size of a compact code (`MAQ1:`). A share never replaces the plan.
+
 Re-importing the plan unchanged applies it directly. Limits: 2 MB of text, 40 levels of nesting, 5,000 items per list;
 YAML is read without its extended types. Drafts and copies kept in the browser are read back the same way.
 
@@ -94,6 +106,8 @@ YAML is read without its extended types. Drafts and copies kept in the browser a
 - **Run code.** Every value is checked before it is drawn: coordinates and numbers must be finite numbers, enumerated
   values must be known, texts are always shown as text. An invalid value is removed, with one warning in the browser
   console (`maquette-card : invalid value(s) removed: …`).
+- **Place things out of reach.** *New in 0.3.0.* Coordinates are bounded to ± 100,000 cm (1 km): an element placed
+  further away (e.g. `1e12`) is ignored, with a console warning, instead of breaking the framing and the editor.
 - **Use a strange colour.** Colours accept `#rgb` to `#rrggbbaa`, `rgb()` / `hsl()` with numbers, a CSS colour name
   (`red`, `teal`…) or a theme variable (`var(--primary-color)`). Anything else is removed, so a colour can never load an
   image or restyle the page.
@@ -101,7 +115,8 @@ YAML is read without its extended types. Drafts and copies kept in the browser a
   only when their picture is served by Home Assistant itself (a path starting with `/`); otherwise their initials.
 - **Act on its own.** Nothing is called without a tap; history, statistics and related items are only read.
 
-Where the plan and its copies are stored: [Privacy, security and performance](Privacy-security-and-performance).
+Before saving, the editor lists what the card ignores (no valid coordinates, invalid or unknown values or keys) and lets
+you remove it or keep it as is (*new in 0.3.0*). Where the plan and its copies are stored: [Privacy, security and performance](Privacy-security-and-performance).
 
 ## Report a vulnerability
 

@@ -22,9 +22,10 @@ lumières, ambiance, personnes, alertes plein plan et panneaux latéraux.
 
 - **Frise** : lecture / pause, un curseur à la minute, l'heure (avec « hier » ou la date si besoin) et la vitesse (×60,
   ×300, ×900, ×3600). La lecture commence deux heures avant maintenant.
+- Avec plusieurs étages, le replay couvre toute la maison : les repères de l'étage affiché sont pleins, ceux des autres étages estompés.
 - **Repères** sur le curseur : une ouverture s'ouvre (rouge), une pastille de lumière s'allume (jaune), une personne
   rentre (accent).
-- Les mises à jour en direct sont ignorées jusqu'à ce que vous fermiez le replay avec ×. Ouvrir l'éditeur, changer de
+- Les mises à jour en direct sont ignorées jusqu'à ce que vous fermiez le replay avec × (*Revenir au direct*). Ouvrir l'éditeur, changer de
   langue ou `interaction.reset_after` le ferment aussi.
 - Le plan a un cadre de couleur d'accent pendant le replay. Au téléphone, la barre est en bas du plan, le curseur sur sa
   propre ligne.

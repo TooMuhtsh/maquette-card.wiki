@@ -10,7 +10,7 @@ service extérieur.
 
 - [L'activer](#lactiver) · [Intensité et nord](#intensité-et-nord)
 - [Jour et nuit](#jour-et-nuit) · [Lumière](Light-FR) · [Météo](#météo) · [Traces](#traces) · [Flux d'énergie](#flux-dénergie) · [Personnes](#personnes)
-- [Animations](#animations) · [Niveau d'animation](#niveau-danimation)
+- [Animations](#animations) · [Niveau d'animation](#niveau-danimation) · [Effets](#effets)
 
 ![Du jour à la nuit, les lumières s'allument](images/day-night.gif)
 
@@ -65,7 +65,7 @@ ambience:
   plus forte sur les [espaces extérieurs](Drawing-the-plan-FR#espaces-extérieurs).
 - **Lumière du soleil** : tant que le soleil est levé, les espaces extérieurs reçoivent un dégradé de lumière venant du
   côté du soleil (azimut + `north`), orange chaud quand le soleil est bas, jaune pâle plus haut.
-- Rafraîchi toutes les 30 secondes, avec des transitions lentes.
+- Rafraîchi toutes les 30 secondes. Les fondus de l'aube et du crépuscule durent 40 secondes, par petits pas réguliers (deux par seconde au plus). *Nouveau en 0.3.0* : avant, une transition continue était redessinée à chaque image.
 - À l'intérieur, le soleil, le ciel et la lune sont dessinés par la [lumière](Light-FR).
 
 ![La nuit sur l'appartement de démo : la lune, à sa position calculée, éclaire par la fenêtre de la salle de bain](images/night-pc-dark.png)
@@ -96,6 +96,7 @@ ambience:
   vent et s'estompent la nuit.
 - *Nouveau en 0.2.0* : `cloud_coverage` gradue aussi le soleil direct de la [lumière](Light-FR) ; nuages, brouillard et
   pluie ne sont peints que sur les extérieurs, jamais sur les pièces intérieures.
+- *Nouveau en 0.3.0* : pluie, averse, neige, grêle et vent glissent avec une animation CSS au lieu de SMIL (même direction, même distance, même vitesse). Elle tourne sans redessiner le plan : pluie ou neige coûtent à peu près autant que l'absence de météo.
 - **Direction** : `direction` en degrés (135 par défaut : du haut gauche vers le bas droite), ou `wind` pour suivre le vrai
   vent (`wind_bearing` + `north`, au-dessus de 3 km/h ; `wind_speed` en km/h, m/s, mph ou nœuds).
 - `intensity` : facteur de 0 à 2 appliqué à `ambience.intensity`.
@@ -141,7 +142,7 @@ ambience:
 | `badges` | `true` | `false` : flux vers les meubles connectés seulement, pas vers les pastilles |
 
 Les cibles sont les meubles et pastilles dont `value`, `active` ou `entity` est en **W, kW ou MW**. Une à quatre perles,
-d'environ neuf secondes par tour à 5 W à moins de trois secondes à 1 kW. Avec les animations réduites, seul le trajet est
+d'environ neuf secondes par tour à 5 W à moins de trois secondes à 1 kW. Les perles avancent à 10 pas par seconde (*nouveau en 0.3.0* : avant, elles étaient redessinées à chaque image, même trajet et même vitesse). Avec les animations réduites, seul le trajet est
 dessiné.
 
 ![Flux d'énergie depuis le tableau électrique](images/energy.gif)
@@ -200,7 +201,7 @@ badges:
 | `scroll` | Tirets qui défilent (ouvertures et volets ; une pulsation ailleurs) |
 
 Réglages : `color`, `duration` (secondes par cycle, 0,2 à 20), `intensity` (0,2 à 2). Les animations se mettent en pause
-quand la carte est hors de l'écran. La [vitrine](Replay-and-showcase-FR#vitrine) montre tous les types côte à côte.
+quand la carte est hors de l'écran ou la page cachée (autre onglet, écran éteint), *nouveau en 0.3.0*. La [vitrine](Replay-and-showcase-FR#vitrine) montre tous les types côte à côte.
 
 ## Niveau d'animation
 
@@ -214,3 +215,17 @@ animation_level: reduced   # full (complet, défaut) | reduced (réduit) | none 
 - `none` : aucune animation et aucune transition.
 
 ⚙ *Paramètres › Interaction › Animations*. Le replay et la vitrine le suivent.
+
+## Effets
+
+*Nouveau en 0.3.0.* Ce que coûtent les parties animées et floues, avec `effects` :
+
+```yaml
+effects: auto   # auto (défaut) | full (complets) | light (légers)
+```
+
+- `full` : tout.
+- `light` : lumière des fenêtres sans flou (taches de soleil au bord net, lueur douce du ciel dessinée avec des dégradés seulement) ; nuages et brouillard immobiles. La pluie et la neige gardent leur animation.
+- `auto` : `light` quand le pointeur principal est un écran tactile (téléphone, tablette), `full` sinon. Une tablette murale qui doit garder le rendu complet : `effects: full`.
+
+Indépendant de `animation_level` : `reduced` / `none` et le réglage système « réduire les animations » figent toujours toutes les boucles, quels que soient les effets. ⚙ *Paramètres › Interaction › Animations › Effets*.

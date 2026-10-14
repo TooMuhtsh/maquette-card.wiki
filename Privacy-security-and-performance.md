@@ -28,7 +28,7 @@ example on a shared or wall-mounted device). Do not put secrets such as codes in
 
 ## Network
 
-- The card makes **no request outside Home Assistant**: no CDN, no font, no analytics, no external API.
+- The card makes **no request outside Home Assistant**: no CDN, no font, no analytics, no external API. The editor file `maquette-editeur.js` is read from the same folder as the card, on first use.
 - It talks to Home Assistant through the frontend connection only:
 
 | Call | Used for |
@@ -37,6 +37,7 @@ example on a shared or wall-mounted device). Do not put secrets such as codes in
 | `recorder/statistic_during_period` | Periods tables |
 | `search/related` | Automations, scenes and scripts of a room |
 | `lovelace/config`, `lovelace/config/save` | Editor save |
+| `frontend/get_user_data`, `frontend/set_user_data` | Saved versions of your account (*new in 0.3.0*) |
 | `/static/mdi/iconList.json` (from Home Assistant) | Icon search in the editor |
 
 - A person's avatar is loaded from its `entity_picture` only when Home Assistant serves it (a path starting with `/`);
@@ -78,7 +79,7 @@ removed as invalid; a plan can never run code nor load anything from another sit
 - `effects: light` (default on touch screens with `effects: auto`) draws the window light without blur and keeps clouds
   and fog still; force `effects: full` on a powerful wall tablet if you prefer the full rendering.
 - The plan is drawn once, then each Home Assistant update only changes what depends on the entities of the plan.
-- Animations are CSS and SVG, and pause while the card is off screen; weather and energy flows are redrawn only when
+- Animations are CSS and SVG, and pause while the card is off screen or the page is hidden; weather and energy flows are redrawn only when
   their entity changes.
 - History is read on demand: charts and trends per entity (cached 5 minutes), statistics (cached 5 minutes), and the
   replay (every entity of the plan over 1–72 hours, loaded when you open it). On a slow server, keep `replay.hours` low.

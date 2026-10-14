@@ -16,13 +16,13 @@ What changed in each version of Maquette. The full technical list is in [CHANGEL
 ## 0.3.0 — DATE-0.3.0
 
 - **Faster**: the editor is a separate file (`maquette-editeur.js`) loaded only when you open it; the card is about a third of its former size. A manual install needs both files ([Installation](Installation)).
-- **Lighter at rest**: flow dots at 10 steps per second, dawn and dusk in small steps, rain and snow without SMIL, everything paused while the page is hidden. New `effects` setting (`auto`, `full`, `light`; `light` on touch screens by default).
+- **Lighter at rest**: flow dots at 10 steps per second, dawn and dusk in small steps, rain and snow without SMIL, everything paused while the page is hidden, about twenty times fewer DOM writes per update at rest. New `effects` setting (`auto`, `full`, `light`; `light` on touch screens by default).
 - **Widget library** with linked copies, and **sharing** of templates, widgets and objects as YAML or a compact code, with placeholders for your entities ([Editor guide](Editor-guide#widget-library)).
 - **Background image**: room floors are see-through over it (`room_opacity`, 0.6 by default), the temperature tint stays ([Floors](Floors#background-image)).
 - **Missing entities** in *Clean up the plan*, replaced everywhere in one step.
 - **Versions** follow your Home Assistant account.
 - **Security**: `switch.*` entities ask whether every tap must be confirmed, ignored items are listed before saving, coordinates are bounded to ± 1 km, every command imported from a share is confirmed.
-- Fixed: thermostat furniture shows its target temperature, thin furniture keeps its value badge, zoom buttons in the header in the editor on a phone, showcase flow dots move again.
+- Fixed: thermostat furniture shows its target temperature, thin furniture keeps its value badge, zoom buttons in the header in the editor on a phone, showcase flow dots move again, an invalid `level` is reported like the other removed values, no zoom buttons on hover over an empty plan.
 
 ## 0.2.2 — 2026-10-13
 

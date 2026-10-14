@@ -2,7 +2,7 @@
 
 # Meubles
 
-Des symboles vus de dessus, dessinés sous les murs, les ouvertures et les pastilles : 47 dans le catalogue, plus vos
+Des symboles vus de dessus, dessinés sous les murs, les ouvertures et les pastilles : 48 dans le catalogue, plus vos
 propres formes. Un meuble peut rester un simple dessin, ou devenir **connecté** à un appareil : il s'éclaire quand
 l'appareil est actif, affiche sa puissance et ouvre sa propre fiche.
 
@@ -88,7 +88,8 @@ Taille par défaut en cm (largeur × profondeur). La couleur est l'accent par d�
 | Formes et espaces | `area` | Espace nommé | 300 × 200 | pointillé, son `name` écrit sur le plan ; niveau −1 |
 | | `rect` | Rectangle libre | 100 × 60 | |
 | | `circle` | Cercle libre | 60 × 60 | rond |
-| | `stairs` | Escalier | 90 × 280 | |
+| | `stairs` | Escalier | 90 × 280 | `floor` le fait mener à un autre étage, voir [Étages](Floors-FR) |
+| | `skylight` | Fenêtre de toit | 78 × 118 | tache de soleil au sol, voir [Étages › Fenêtres de toit](Floors-FR#fenêtres-de-toit) |
 | Extérieur | `car` | Voiture | 178 × 406 | vert `#43a047` |
 | | `bike` | Vélo | 60 × 180 | |
 | | `tree` | Arbre / arbuste | 200 × 200 | rond |
@@ -127,7 +128,7 @@ furniture:
 | Au repos | Teinté de sa couleur (`color`, sinon la couleur du type, sinon l'accent du thème) ; `tint: false` = coloré seulement quand il est actif |
 | Actif | Teinte plus vive et contour d'accent ; animation facultative (`animation`, par exemple `{type: wave, shape: outline}`) |
 | Indisponible | Contour pointillé |
-| `value` | Une pastille avec la valeur (unité de HA, ou `unit`, `decimals`) ; masquée tant que le meuble fait moins de 24 px à l'écran |
+| `value` | Une pastille avec la valeur (unité de HA, ou `unit`, `decimals`) ; masquée seulement quand le meuble fait moins de 24 px dans les deux sens à l'écran (un meuble fin comme un radiateur ou un tableau électrique la garde tant qu'il dépasse 24 px de long). Sur un thermostat (`climate`) sans `attribute` ni `value`, elle montre la température de consigne (*nouveau en 0.3.0*) |
 | Toucher | `tap: card` (défaut avec une `card`), `more_info` (défaut avec une entité ou une valeur), `none` |
 
 Seuls les meubles connectés sont cliquables en vue, par une cible centrée d'au moins 44 × 44 px ; le clavier et les

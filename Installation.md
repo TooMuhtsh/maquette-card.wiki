@@ -2,8 +2,9 @@
 
 # Installation
 
-Maquette is a single JavaScript file, `maquette-card.js`: the card, its editor, the English and French texts and the
-demo are all inside. Nothing else to install, no integration, no add-on.
+Maquette is two JavaScript files: `maquette-card.js` (the card, the English and French texts and the demo) and, *new in
+0.3.0*, `maquette-editeur.js` (the editor), which the card loads by itself the first time you open the editor. Nothing
+else to install, no integration, no add-on.
 
 ## Requirements
 
@@ -20,7 +21,7 @@ demo are all inside. Nothing else to install, no integration, no add-on.
 4. Search for **Maquette** in HACS, open it and click **Download**.
 5. Reload the browser (or close and reopen the app) when HACS asks for it.
 
-HACS adds the dashboard resource for you. Updates then show up in HACS like any other card; 0.2.0 is a stable version, the *Pre-release* switch is not needed.
+HACS adds the dashboard resource for you and downloads both files. Updates then show up in HACS like any other card; releases are stable versions, the *Pre-release* switch is not needed.
 
 ## Manual installation
 
@@ -37,16 +38,16 @@ HACS adds the dashboard resource for you. Updates then show up in HACS like any 
 > The **Resources** menu only appears with **Advanced mode** turned on in your user profile.
 
 Only `maquette-card.js` is added as a resource. If `maquette-editeur.js` is missing or from another version, the card
-still works and says so when you open the editor.
+still works and says so when you try to open the editor.
 
 To update manually, replace both files and change the resource URL to force the browser to fetch it again, for example
 `/local/maquette-card.js?v=2`.
 
 ## Check that it is loaded
 
-- In the editor, **⚙ Settings** shows the installed version under its title (*Maquette 0.2.0*), with links to the
+- In the editor, **⚙ Settings** shows the installed version under its title (*Maquette 0.3.0*), with links to the
   *Documentation* and to *Report an issue*.
-- The browser console (F12) also prints a blue **MAQUETTE 0.2.0** banner when the file is loaded.
+- The browser console (F12) also prints a blue **MAQUETTE 0.3.0** banner when the file is loaded.
 - In a dashboard, **Add card** lists **Maquette** and **Maquette — demo**.
 - **Settings › Dashboards › Add dashboard** offers **Maquette** (a blank plan) and **Maquette — demo** (in Home
   Assistant versions that list custom dashboard strategies; otherwise add the card to any dashboard).

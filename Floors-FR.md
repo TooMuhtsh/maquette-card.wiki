@@ -35,6 +35,14 @@ renommer, réordonner, supprimer, choisir l'étage affiché au chargement. *Nouv
 
 ![La fenêtre des étages](images/etages-editeur.png)
 
+Bon à savoir :
+
+- La fenêtre d'un escalier a une liste **Mène à** (les autres étages, ou aucun) ; elle n'apparaît que si le plan a plusieurs étages.
+- Copier / coller (Ctrl+C / Ctrl+V) garde la position, aussi d'un étage à l'autre.
+- Les widgets latéraux sont communs à toute la maison ; un étage peut avoir les siens dans ⚙ *Paramètres › Affichage › Widgets latéraux*.
+- *Nettoyer le plan* travaille étage par étage et signale aussi les escaliers qui mènent à un étage absent ([Nettoyer le plan](Clean-up-the-plan-FR)).
+- *Revoir la journée* charge toute la maison une fois : vous pouvez changer d'étage pendant la lecture ou en pause.
+
 ## Image de fond
 
 Un plan scanné ou une photo sous le dessin, par étage : *Calques › Image de fond*. Envoyez-la depuis l'éditeur, puis

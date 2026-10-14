@@ -13,7 +13,7 @@ tableau de bord quand vous cliquez sur **Enregistrer**.
 - [Le catalogue Ajouter](#le-catalogue-ajouter)
 - [Barre flottante et fenêtres d'édition](#barre-flottante-et-fenêtres-dédition) *(nouveau en 0.2.0)*
 - [Ateliers](#ateliers) : [Créer un widget](#créer-un-widget) · [Créer une ouverture](#créer-une-ouverture) · [Créer un meuble](#créer-un-meuble)
-- [Mes modèles](#mes-modèles)
+- [Mes modèles](#mes-modèles) · [Bibliothèque de widgets](#bibliothèque-de-widgets) · [Partager et importer un partage](#partager-et-importer-un-partage)
 - [Export et import](#export-et-import)
 - [Calques](#calques) · [Ambiance et animations](#ambiance-et-animations) · [Paramètres](#paramètres)
 - [Sur téléphone ou tablette](#sur-téléphone-ou-tablette)
@@ -29,6 +29,10 @@ Le bouton **Modifier le plan** (règle et crayon) est en haut à droite de la ca
 - quand `editor: false` n'est pas réglé (⚙ *Paramètres › Général › Bouton d'édition (crayon)* ; pour retrouver un bouton
   masqué, retirez `editor: false` dans l'éditeur de code de la carte) ;
 - hors du sélecteur de cartes et hors du mode édition du tableau de bord.
+
+*Nouveau en 0.3.0.* L'éditeur est un fichier à part, `maquette-editeur.js`, chargé à la première ouverture (voir
+[Installation](Installation-FR)). S'il manque ou s'il vient d'une autre version, la carte continue de fonctionner et le
+signale.
 
 À l'ouverture, la zone de dessin est le plan plus une **marge de 5 m** de chaque côté (elle s'agrandit quand on dessine
 près du bord). Au téléphone, la vue est cadrée sur le plan. Si le plan contient des éléments sans coordonnées valides
@@ -51,14 +55,14 @@ Sur ordinateur, de gauche à droite :
 | | **Texte** | T |
 | Grille | **Grille : 5 cm ▾** : pas de 1, 5, 10 ou 25 cm (aussi le pas du magnétisme et des flèches) | |
 | | **Recadrer** : tout le plan avec la marge de 5 m | |
-| Fenêtres | **Calques** · **Ambiance et animations** | |
+| Fenêtres | **Gérer les étages** (voir [Étages](Floors-FR)) · **Calques** · **Ambiance et animations** | |
 | Fichiers | **Nettoyer le plan** (baguette magique, voir [Nettoyer le plan](Clean-up-the-plan-FR)) · **Exporter / importer le plan (YAML, JSON)** · **Paramètres** ⚙ · **Raccourcis clavier** ⌨ | ? |
 | Fin | **Ajouter** | A |
 | | **Quitter** · **Appliquer** (enregistrer sans quitter) · **Enregistrer** (enregistrer et quitter ; un point = modifications non enregistrées) | Ctrl+S = Appliquer |
 
 *Nouveau en 0.2.2.* **Sélection** et **Main** partagent un seul bouton, sur tous les écrans : touchez à nouveau le bouton actif pour passer de la sélection (V) au déplacement de la vue (H). La Main est pratique sur téléphone une fois zoomé : glisser déplace la vue sans rien sélectionner ni déplacer.
 
-Au téléphone, la barre a deux rangées : *Grille*, ⋮ **Plus d'outils** (Recadrer, Calques, Ambiance et animations,
+Au téléphone, la barre a deux rangées : *Grille*, ⋮ **Plus d'outils** (*Appliquer* quand il y a des modifications non enregistrées, *Coller* une fois quelque chose copié, Recadrer, Gérer les étages, Calques, Ambiance et animations,
 Nettoyer le plan, Restaurer un plan d'avant nettoyage s'il y en a un, Importer / exporter, Paramètres), **Ajouter**,
 **Quitter** et **Enregistrer** en haut ; Annuler, Rétablir et les sept outils en dessous.
 
@@ -146,7 +150,7 @@ Les poignées des coins les redimensionnent (Maj garde les proportions).
 - Un tableau de bord **Maquette** créé par *Ajouter un tableau de bord* est converti en vues ordinaires au premier
   enregistrement.
 - **Versions précédentes** : les cinq dernières versions remplacées par un enregistrement (et les trois derniers plans
-  d'avant un nettoyage) sont listées dans le dialogue [Exporter / importer](#export-et-import), avec **Charger**.
+  d'avant un nettoyage) sont listées dans le dialogue [Exporter / importer](#export-et-import) (*Versions de ce compte*), avec **Charger**.
   *Nouveau en 0.3.0 :* elles sont rangées dans votre compte Home Assistant (données utilisateur, compressées, 1 Mo par
   carte) : elles vous suivent sur tous vos appareils et chaque utilisateur a les siennes ; le navigateur garde une copie
   de secours, fusionnée dans votre compte à la première ouverture de l'éditeur.
@@ -171,8 +175,8 @@ correspondent.
 | **Pièces et tracé** | **Pièce Home Assistant** (tracer une pièce liée à une pièce HA, avec ses appareils) · **Toutes mes pièces HA** (une pièce par pièce HA, voir [Premiers pas](Getting-started-FR#2-ouvrir-léditeur)) · Pièce rectangulaire · Pièce de forme libre · Mur · Limite / clôture · Texte · **Zone d'informations** |
 | **Appareils** | Lumière (halo) · Prise / interrupteur · Appareil mesuré (valeur et « actif » d'après un capteur de puissance) · Caméra (clignote) · Détecteur de mouvement · Thermostat · Capteur (valeur) · TV / média · Appareil libre |
 | **Ouvertures** | **Créer une ouverture** · Fenêtre + volet + contact · Fenêtre + contact · Fenêtre oscillo-battante · Porte + volet + contact · Porte + contact · Porte-fenêtre + volet + contact · Baie coulissante · Porte intérieure · Porte de garage · Portail |
-| **Meubles** | **Créer un meuble** · Sous-zones (Cuisine, Douche, Coin repas, Coin salon, Coin bureau, Dressing, Buanderie, Entrée, Sous-zone) · 47 meubles en 8 catégories, voir [Meubles](Furniture-FR) |
-| **Widgets** | Les 10 types de base et **Tous les widgets** (65 prêts à l'emploi, voir [Widgets](Widgets-FR)) ; ← / → sur une tuile choisit le panneau gauche ou droit |
+| **Meubles** | **Créer un meuble** · Sous-zones (Cuisine, Douche, Coin repas, Coin salon, Coin bureau, Dressing, Buanderie, Entrée, Sous-zone) · 48 meubles en 8 catégories, voir [Meubles](Furniture-FR) |
+| **Widgets** | Les 10 types de base, la [**Bibliothèque de widgets**](#bibliothèque-de-widgets) et **Tous les widgets** (65 prêts à l'emploi, voir [Widgets](Widgets-FR)) ; ← / → sur une tuile choisit le panneau gauche ou droit |
 | **Mes modèles** | Vos pastilles, ouvertures et widgets enregistrés (un meuble personnalisé apparaît dans sa catégorie) |
 
 Un appareil demande une entité (sélecteur complet, filtré par domaine), puis un clic sur le plan. Les champs restés vides
@@ -200,8 +204,8 @@ le nom contient celui de la pièce ou y est contenu (quatre lettres au moins). D
 d'informations, mur, limite, widget, puce du résumé) fonctionnent de la même façon :
 
 1. **Cliquez**-le : ses poignées apparaissent, avec une petite **barre flottante** à côté, toujours hors de l'élément et
-   visible (elle suit le zoom et le déplacement) : *Modifier*, *Dupliquer*, verrou, *Premier plan* / *Arrière-plan*,
-   *Supprimer*.
+   visible (elle suit le zoom et le déplacement) : *Modifier*, *Dupliquer*, *Copier*, verrou, *Premier plan* / *Arrière-plan*,
+   *Partager* (voir [Partager](#partager-et-importer-un-partage) ; pas sur téléphone), *Supprimer*.
 2. **Modifier**, un double-clic ou **Entrée** ouvre sa **fenêtre d'édition**, en onglets, avec un **aperçu en direct** :
    l'élément découpé dans le vrai plan, dans sa pièce (un widget ou une puce se montre lui-même). Ctrl+Z y fonctionne ;
    **Appliquer** garde le changement, Échap ferme. Plein écran au téléphone.
@@ -329,9 +333,11 @@ surlignés pour les widgets, cherchés dans la pièce pour les ouvertures et les
 
 *Nouveau en 0.3.0.* **Ajouter › Widgets › Bibliothèque de widgets** (ou *Bibliothèque* dans *Ajouter un widget*, ou ✎ sur
 un modèle de widget) ouvre tous les modèles de widgets dans une fenêtre : recherche, vrai aperçu à la taille d'un panneau
-PC ou d'un téléphone, réglages du widget et, sous chaque champ d'entité, *Demander à chaque pose*. **Placer à gauche** /
+PC ou d'un téléphone, réglages du widget et, sous chaque champ d'entité, *À choisir à chaque placement*. **Placer à gauche** /
 **Placer à droite** ajoutent une copie au panneau de la maison ou de la pièce ; **Nouveau modèle**, **Dupliquer**,
 **Supprimer** (les copies sont détachées, rien ne casse).
+
+![La bibliothèque de widgets : liste des modèles, vrai aperçu, réglages, Placer à gauche / à droite](images/widget-library-pc-dark.png)
 
 Une copie posée depuis un modèle est **liée** (`template`) : sa fenêtre affiche *Copie du modèle « … »* avec **Mettre à
 jour** (applique le modèle, garde les entités propres à la copie), **Ouvrir** et **Détacher**. **Mettre à jour les N
@@ -376,7 +382,7 @@ plans de personnes de confiance : voir [Sécurité › Vérification à l'import
 appareils, textes) et **Dessin** (pièces, sous-zones, halos de lumière, meubles, limites, murs, ouvertures). Glissez une
 ligne (ou ↑ / ↓) pour changer l'ordre, 👁 pour masquer un calque en vue, 🔒 pour laisser passer les clics dans l'éditeur.
 **Éléments du plan** liste chaque pièce, appareil, ouverture, meuble, texte, widget, puce et groupe : un clic ouvre
-sa fenêtre d'édition, Échap revient à *Calques*. Voir [Dessiner le plan › Calques et groupes](Drawing-the-plan-FR#calques-et-groupes).
+sa fenêtre d'édition, Échap revient à *Calques*. Voir [Dessiner le plan › Calques et groupes](Drawing-the-plan-FR#calques-et-groupes). Les réglages de l'*Image de fond* (envoi, calibrage, *Sol des pièces*) sont décrits dans [Étages](Floors-FR#image-de-fond).
 
 ![Calques](images/layers-pc-light.png)
 
@@ -401,7 +407,7 @@ permet de glisser les avatars des personnes présentes.
 du YAML ; un nombre hors bornes est refusé. La liste complète des champs et des clés est dans
 [Référence › Réglages généraux](Reference-FR#réglages-généraux).
 
-Sous le titre : la version installée (*Maquette 0.2.0*) et deux liens, **Documentation** (le README du dépôt) et
+Sous le titre : la version installée (*Maquette 0.3.0*) et deux liens, **Documentation** (le README du dépôt) et
 **Signaler un problème** (ses issues). Indiquez la version quand vous signalez un problème.
 
 ![Paramètres, onglet Général](images/settings-general-pc-dark.png)
@@ -409,6 +415,8 @@ Sous le titre : la version installée (*Maquette 0.2.0*) et deux liens, **Docume
 ## Sur téléphone ou tablette
 
 - La barre a deux rangées ; les boutons moins fréquents sont dans ⋮ **Plus d'outils**.
+- *Nouveau en 0.3.0.* Les boutons de zoom sont dans l'en-tête de la carte, comme hors de l'éditeur, au lieu de couvrir le
+  plan (`interaction.zoom_buttons` : `map` les garde sur le plan).
 - Touchez un élément pour sa barre flottante ; sa fenêtre d'édition et les autres fenêtres sont en plein écran.
 - Terminez murs, clôtures et pièces de forme libre avec **Terminer**. Pincez pour zoomer.
 - Le dialogue Ajouter un widget et les ateliers sont en plein écran ; dans *Créer un meuble*, l'aperçu reste en haut

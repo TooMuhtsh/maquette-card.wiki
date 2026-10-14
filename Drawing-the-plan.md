@@ -21,6 +21,10 @@ Everything is in **centimetres**. `x` grows to the right, **`y` grows downwards*
 `[x1, y1, x2, y2]`, a room outline a list of points. The editor writes these for you; you only need them to edit the
 YAML by hand.
 
+*New in 0.3.0.* Coordinates are bounded to ± 100,000 cm (1 km): a wall, room corner, opening, badge, text or piece of
+furniture placed further away (for example `1e12`) is ignored like one without valid coordinates, with a console warning.
+Normal plans are not affected.
+
 ## Rooms
 
 A room is a polygon with optional sensors. Tapping it opens its [room view](Using-the-card#room-view).

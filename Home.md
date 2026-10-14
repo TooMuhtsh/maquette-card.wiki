@@ -23,7 +23,7 @@ prepare, no external tool, no YAML to write (but everything is plain YAML if you
 | **Side panels** | 11 widget types and 65 ready-made widgets: live tariff, EV, gauge, chart tile, thermostat, lock, room climate, day / week / month / year tables from HA statistics… |
 | **Ambience** | Optional: day and night from `sun.sun`, real weather on outdoor areas, fading traces of what just changed, energy flows, people at home or away in their real direction, and [light](Light): sun and sky through the windows, moon, colored lamp halos. |
 | **Alerts and replay** | Full-plan alerts (smoke, leak, opening while nobody is home…) and a replay of the last hours of the whole plan. |
-| **Editor** | Walls, rooms, openings, 47 furniture symbols and your own, floating toolbar and edit dialogs with a live preview, layers, groups, snapping, undo, templates, Home Assistant area import, *Clean up the plan*, YAML / JSON export and import. Admins only. |
+| **Editor** | Walls, rooms, openings, 48 furniture symbols and your own, floating toolbar and edit dialogs with a live preview, layers, groups, snapping, undo, templates, Home Assistant area import, *Clean up the plan*, YAML / JSON export and import. Admins only. |
 | **Security** | Sensitive actions (unlock, open a garage, disarm, run a script…) always confirmed in a dialog naming the real service; imports checked before they apply. See [Security](Security). |
 | **Everywhere** | Material Design 3 on top of your HA theme, light and dark, desktop and phone, English and French. |
 
@@ -41,6 +41,8 @@ prepare, no external tool, no YAML to write (but everything is plain YAML if you
 | **[Clean up the plan](Clean-up-the-plan#missing-entities)** | *Missing entities*: where each one is used, replaced everywhere in one step. |
 | **[Versions](Editor-guide#undo-drafts-saving-and-versions)** | Saved versions follow your Home Assistant account, on every device. |
 | **[Security](Security)** | A `switch.*` given to an element asks whether every tap must be confirmed; ignored items are listed before saving; coordinates bounded to ± 1 km. |
+| **[Background image](Floors#background-image)** | Room floors are see-through over the image (`background.room_opacity`, 60 % by default); the temperature colours stay. |
+| **[Editor](Editor-guide#on-a-phone-or-tablet)** | On a phone the zoom buttons sit in the card header, not on the plan. |
 
 ## What's new in 0.2.1 and 0.2.2
 
@@ -65,7 +67,7 @@ prepare, no external tool, no YAML to write (but everything is plain YAML if you
 |---|---|
 | ![Daylight in the demo apartment](images/light-day-pc-dark.png) | ![Edit dialog of a room](images/editor-room-dialog-pc-dark.png) |
 
-New pages and sections are marked *New in 0.2.0*.
+New pages and sections are marked *New in 0.2.0*; what came after 0.2.2 is marked *New in 0.3.0*.
 
 ## Start here
 
@@ -91,7 +93,7 @@ and nothing is ever sent to your devices. See [Getting started › The demo](Get
 
 ## About this wiki
 
-This wiki documents version 0.2.0. Screenshots come from the demo apartment, in English. Configuration keys are
+This wiki documents version 0.3.0. Screenshots come from the demo apartment, in English. Configuration keys are
 English; the card interface follows your Home Assistant profile language (English or French). Changes between versions
 are listed in [CHANGELOG.md](https://github.com/TooMuhtsh/maquette-card/blob/main/CHANGELOG.md). The installed version
 is shown at the top of ⚙ Settings in the editor.

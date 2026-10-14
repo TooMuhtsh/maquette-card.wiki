@@ -33,7 +33,7 @@ propre**.
 
 ## Choisir les corrections
 
-Chaque correction indique combien d'endroits elle touche. Les quatre premières sont cochées par défaut :
+Chaque correction indique combien d'endroits elle touche. Les quatre premières sont cochées par défaut (sur un plan à étages, la correction des escaliers ci-dessous l'est aussi) :
 
 | Correction | Ce qu'elle fait |
 |---|---|
@@ -52,6 +52,8 @@ Sous **Facultatif**, décochées par défaut :
 | **Arrondir à 5 cm** | Sommets, murs et ouvertures. Proposé seulement quand au moins 30 % des coordonnées sont hors de la grille de 5 cm, ce qui est typique d'un plan décalqué d'une image |
 | **Poser le côté dehors des fenêtres** *(nouveau en 0.2.0)* | Une fenêtre ou une porte vitrée sans `outside` (une pièce intérieure d'un seul côté) ne reçoit pas de [lumière du jour](Light-FR) : pose `outside` vers l'extérieur. Une verrière entre deux pièces n'est pas touchée |
 | **Retirer les volets reliés à rien** *(nouveau en 0.2.0)* | Un `shutter` qui pointe vers une entité qui n'existe pas, ou `shutter_only` sans `shutter` : le lien est retiré |
+| **Retirer le côté dehors des fenêtres intérieures** | Une fenêtre entre deux pièces qui a un côté `outside` : sans lui, la lumière passe comme par une verrière. Pour une terrasse, marquez plutôt la pièce comme extérieure |
+| **Retirer les liens d'escalier vers un étage absent** *(cochée par défaut, seulement avec des étages)* | Un escalier dont `floor` pointe vers un étage qui n'existe plus : le lien est retiré. Les escaliers sans escalier de retour sur l'étage visé sont seulement listés, à titre d'information |
 
 ![Corrections facultatives, pièce par pièce](images/cleanup-options-pc-dark.png)
 
@@ -65,8 +67,9 @@ tracés et quelle que soit l'orientation du plan ; relancé aussitôt, il ne tro
 
 1. **Annuler** : *Appliquer* est une seule action. Ctrl+Z, ou **Annuler** dans le message « 16 corrections », remet tout
    comme avant.
-2. **Plans d'avant nettoyage** : avant d'appliquer, une copie de `rooms`, `walls` et `openings` est gardée dans ce
-   navigateur (les trois dernières, à côté des versions enregistrées). Ouvrez-les avec le lien **Plans d'avant nettoyage
+2. **Plans d'avant nettoyage** : avant d'appliquer, une copie de `rooms`, `walls` et `openings` est gardée (les trois
+   dernières, à côté des versions enregistrées ; *depuis la 0.3.0* dans votre compte Home Assistant, dans ce navigateur
+   seulement si le compte n'est pas disponible). Ouvrez-les avec le lien **Plans d'avant nettoyage
    (n)** du dialogue, ou ⋮ **Plus d'outils › Restaurer un plan d'avant nettoyage** au téléphone : prévisualisez chacune et
    **Restaurer** (annulable aussi). Les copies suivent la carte si elle reçoit un `id` à son premier enregistrement.
 3. **Copier le plan d'avant (YAML)** : copie les `rooms`, `walls` et `openings` de la copie choisie, pour les coller sur un
@@ -74,6 +77,9 @@ tracés et quelle que soit l'orientation du plan ; relancé aussitôt, il ne tro
    après avoir ajouté le reste du plan).
 
 ![Plans d'avant nettoyage](images/cleanup-copies-pc-dark.png)
+
+Sur un plan à étages, le dialogue porte le nom de l'étage nettoyé (*Nettoyer le plan — Premier étage*), ne touche que cet
+étage, et une copie est restaurée sur son seul étage.
 
 Le nettoyage n'enregistre jamais tout seul : après avoir appliqué, vérifiez le plan et **Enregistrer** comme d'habitude.
 

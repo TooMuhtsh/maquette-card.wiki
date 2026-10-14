@@ -30,7 +30,7 @@ dans les `data` des `actions` d'une pièce.
 ## Réseau
 
 - La carte ne fait **aucune requête en dehors de Home Assistant** : pas de CDN, pas de police, pas de statistiques
-  d'usage, pas d'API extérieure.
+  d'usage, pas d'API extérieure. Le fichier de l'éditeur `maquette-editeur.js` est lu dans le même dossier que la carte, à la première utilisation.
 - Elle parle à Home Assistant uniquement par la connexion de l'interface :
 
 | Appel | Sert à |
@@ -39,6 +39,7 @@ dans les `data` des `actions` d'une pièce.
 | `recorder/statistic_during_period` | Tableaux des périodes |
 | `search/related` | Automatisations, scènes et scripts d'une pièce |
 | `lovelace/config`, `lovelace/config/save` | Enregistrement de l'éditeur |
+| `frontend/get_user_data`, `frontend/set_user_data` | Versions enregistrées de votre compte (*nouveau en 0.3.0*) |
 | `/static/mdi/iconList.json` (servi par Home Assistant) | Recherche d'icônes dans l'éditeur |
 
 - L'avatar d'une personne est chargé depuis son `entity_picture` seulement s'il est servi par Home Assistant (chemin
@@ -82,7 +83,7 @@ quoi que ce soit depuis un autre site. Voir [Sécurité › Vérification à l'i
 - `effects: light` (par défaut sur écran tactile avec `effects: auto`) dessine la lumière des fenêtres sans flou et fige
   nuages et brouillard ; forcez `effects: full` sur une tablette murale puissante si vous préférez le rendu complet.
 - Le plan est dessiné une fois, puis chaque mise à jour de Home Assistant ne change que ce qui dépend des entités du plan.
-- Les animations sont en CSS et SVG, et se mettent en pause quand la carte est hors de l'écran ; météo et flux d'énergie
+- Les animations sont en CSS et SVG, et se mettent en pause quand la carte est hors de l'écran ou la page cachée ; météo et flux d'énergie
   ne sont redessinés que quand leur entité change.
 - L'historique est lu à la demande : courbes et tendances par entité (en cache 5 minutes), statistiques (en cache
   5 minutes), et le replay (toutes les entités du plan sur 1 à 72 heures, chargé quand vous l'ouvrez). Sur un serveur lent,

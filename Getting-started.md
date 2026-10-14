@@ -80,8 +80,10 @@ Below the left and right columns, **Add widget** opens the widget catalogue: 10 
 
 ## 7. Save
 
-**Save** (Ctrl+S) writes the plan into the dashboard configuration, like any other card. A dot on the button means there
-are unsaved changes; an unsaved draft is also kept in the browser. **Exit** leaves the editor.
+**Apply** (Ctrl+S) writes the plan into the dashboard configuration, like any other card, and keeps the editor open;
+**Save** writes it and leaves the editor. A dot on **Save** means there are unsaved changes; an unsaved draft is also
+kept in the browser. **Exit** leaves the editor (it asks first if changes are unsaved). *New in 0.3.0:* before saving,
+the items the card ignores (no valid coordinates, invalid values) are listed, and you choose to remove or keep them.
 
 ## What the editor wrote
 

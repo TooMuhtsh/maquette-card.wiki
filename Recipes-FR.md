@@ -19,6 +19,9 @@ d'entités sont des exemples : remplacez-les par les vôtres. Chaque extrait est
 - [Caméra qui clignote au mouvement](#caméra-qui-clignote-au-mouvement)
 - [Terrasse avec la météo](#terrasse-avec-la-météo)
 - [Boutons de pièce : mode cinéma et tout éteindre](#boutons-de-pièce--mode-cinéma-et-tout-éteindre)
+- [Pergola bioclimatique](#pergola-bioclimatique)
+- [Un widget dans chaque pièce](#un-widget-dans-chaque-pièce)
+- [Partager un widget](#partager-un-widget)
 - [Tablette murale](#tablette-murale)
 
 ## Porte, volet et contact
@@ -207,6 +210,7 @@ panels:
 
 Une `duration` plus longue (120 min) convient à l'inertie d'un plancher chauffant. Le widget thermostat ne change que la
 consigne (`climate.set_temperature`) ; les modes restent dans Home Assistant.
+*Nouveau en 0.3.0* : un meuble ou une pastille sur un `climate` sans `attribute` ni `value` affiche tout seul la consigne (ou la plage basse – haute).
 
 ## Portail et porte de garage avec confirmation
 
@@ -321,6 +325,36 @@ rooms:
 `target: room` utilise la pièce Home Assistant de la pièce (sans elle, toutes ses entités du domaine du service). Ces
 boutons appellent exactement ce qui est écrit : ajoutez `confirm: true` à tout ce qui ne doit pas arriver par erreur.
 
+## Pergola bioclimatique
+
+*Nouveau en 0.3.0.* Les lames de la pergola s'affinent quand le `cover` s'ouvre.
+
+```yaml
+furniture:
+  - type: pergola
+    pos: [300, -200]
+    name: Pergola
+    entity: cover.pergola            # current_tilt_position, sinon current_position
+```
+
+Éditeur : *Ajouter › Meubles › Extérieur › Pergola*, puis *Connecté › Entité*.
+
+## Un widget dans chaque pièce
+
+*Nouveau en 0.3.0.* Construisez le widget une fois comme modèle, puis placez des copies qui restent liées à lui.
+
+1. *Ajouter › Widgets › Bibliothèque de widgets › Nouveau modèle* ; réglez-le, cochez *À choisir à chaque placement* sous les champs d'entité qui changent d'une pièce à l'autre (par exemple le capteur de CO₂).
+2. Dans la bibliothèque, *Placer à gauche* ou *Placer à droite* ajoute une copie aux panneaux de la maison ou de la pièce choisie dans la liste à côté : la copie demande sa propre entité.
+3. Plus tard, modifiez le modèle et appuyez sur **Mettre à jour les N copies** : toutes les copies suivent et gardent leurs propres entités. Une copie ouverte seule affiche *Copie du modèle « … »* avec *Mettre à jour*, *Ouvrir* et *Détacher*.
+
+## Partager un widget
+
+*Nouveau en 0.3.0.* Envoyez un widget, un modèle ou un meuble à quelqu'un d'autre sans vos entités.
+
+1. Sélectionnez-le, puis *Partager* dans la barre flottante (ou *Partager…* dans *Exporter / importer le plan*).
+2. Choisissez le *code compact* (`MAQ1:…`) pour une messagerie, ou le YAML. Vos entités sont remplacées par des espaces réservés ; *Garder mes entités* les partage telles quelles.
+3. L'autre personne le colle dans *Exporter / importer le plan*, associe chaque paramètre fictif à une entité (*Remplir d'après un appareil* propose un appareil entier), puis l'ajoute à ses modèles ou le place sur le plan. Les commandes d'un partage demandent toujours une confirmation.
+
 ## Tablette murale
 
 ```yaml
@@ -331,6 +365,7 @@ interaction:
   lock_view: true
   reset_after: 60             # retour au plan entier après une minute
 animation_level: reduced      # facultatif : moins de boucles sur un écran toujours allumé
+effects: full                 # facultatif : garder la lumière floue des fenêtres (les écrans tactiles utilisent `light` par défaut)
 ```
 
 Voir [Utiliser la carte › Interaction et tablette murale](Using-the-card-FR#interaction-et-tablette-murale).

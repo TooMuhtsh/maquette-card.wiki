@@ -32,7 +32,7 @@ plan**. If there is nothing to fix and nothing optional to offer, the dialog jus
 
 ## Choose the fixes
 
-Each fix shows how many places it touches. The first four are ticked by default:
+Each fix shows how many places it touches. The first four are ticked by default (on a plan with floors, so is the stairs fix below):
 
 | Fix | What it does |
 |---|---|
@@ -51,6 +51,8 @@ Under **Optional**, unticked by default:
 | **Round to 5 cm** | Corners, walls and openings. Offered only when at least 30 % of the coordinates are off the 5 cm grid, which is typical of a plan traced from an image |
 | **Set the outside side of windows** *(new in 0.2.0)* | A window or glazed door without `outside` (an indoor room on one side only) gets no [daylight](Light): sets `outside` towards the exterior. An interior glass wall between two rooms is left alone |
 | **Remove shutters linked to nothing** *(new in 0.2.0)* | A `shutter` pointing to an entity that does not exist, or `shutter_only` without a `shutter`: the link is removed |
+| **Remove the outside side of inside windows** | A window between two rooms that has an `outside` side: without it, light goes through like an interior glass wall. For a terrace, mark the room as outdoor instead |
+| **Remove stair links to a missing floor** *(ticked by default, only with floors)* | Stairs whose `floor` points to a floor that no longer exists: the link is removed. Stairs with no stairs back on the target floor are only listed, for information |
 
 ![Optional fixes, room by room](images/cleanup-options-pc-dark.png)
 
@@ -63,8 +65,9 @@ orientation of the plan; running it again right away finds nothing more.
 ## Undo, three ways
 
 1. **Undo**: *Apply* is a single action. Ctrl+Z, or **Undo** in the message "16 fixes", brings everything back.
-2. **Plans before clean-up**: before applying, a copy of `rooms`, `walls` and `openings` is kept in this browser (the
-   last three, next to the saved versions). Open them with the **Plans before clean-up (n)** link of the dialog, or ⋮
+2. **Plans before clean-up**: before applying, a copy of `rooms`, `walls` and `openings` is kept (the last three, next to
+   the saved versions; *since 0.3.0* in your Home Assistant account, in this browser only if the account is not
+   available). Open them with the **Plans before clean-up (n)** link of the dialog, or ⋮
    **More tools › Restore a plan from before clean-up** on a phone: preview each one and **Restore** it (also
    undoable). The copies follow the card if it receives an `id` when it is first saved.
 3. **Copy the plan from before (YAML)**: copies the `rooms`, `walls` and `openings` of the selected copy, to paste on
@@ -72,6 +75,9 @@ orientation of the plan; running it again right away finds nothing more.
    adding the rest of the plan).
 
 ![Plans before clean-up](images/cleanup-copies-pc-dark.png)
+
+On a plan with floors, the dialog is titled with the floor being cleaned (*Clean up the plan — First floor*), only touches
+that floor, and a copy is restored on its own floor only.
 
 Clean-up never saves by itself: after applying, check the plan and **Save** as usual.
 

@@ -46,7 +46,8 @@ summary:
 - `show: away` shows the chip only when nobody is home, `show: home` only when somebody is. Presence comes from the
   chip's `presence`, else the card's `presence` (⚙ *Settings › Features › Default presence*), else `zone.home`: a
   number > 0, or `home` / `on`, means somebody is home.
-- A tap on an `entity` chip opens its more-info.
+- A tap on an `entity` chip opens its more-info. A tap on an `openings`, `lights`, `shutters` or `temperature` chip lists the items behind it (open openings, lights on, shutters down, room temperatures); tap one to zoom on it, then it behaves as a normal tap.
+- With several [floors](Floors), these chips and the `type: openings` alerts count the whole house (an entity placed on two floors counts once). The list is grouped by floor, and a tap on an item of another floor switches to that floor. A dot on a floor button shows an alert (red) or an open window or door (amber) there; the alert banner names the floor of an item that is not on screen.
 - In the editor, click a chip, then *Edit* in its floating toolbar (preview: the chip itself); **+ Chip** adds one (each built-in type once, entity chips as many as you
   like), and drag a chip next to another, under it (stack) or below all of them (new line).
 - Tablet mode hides the chips unless `tablet.summary: true`.

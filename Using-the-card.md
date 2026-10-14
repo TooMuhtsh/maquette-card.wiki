@@ -31,7 +31,7 @@ the plan between its left and right [panels](#side-panels), and the legend (temp
   plan.
 - Ctrl+wheel or a touchpad pinch on a computer, a two-finger pinch on a phone; drag to pan once zoomed.
 - `interaction.lock_view: true` disables panning and zooming and hides the buttons (taps still work).
-- *New in 0.2.1.* `interaction.zoom_buttons` decides where the buttons sit: `map` (on the plan), `header` (in the header, off the plan), `hidden`, or `auto` (default: in the header on a phone so they no longer cover the plan, on the plan otherwise). Unlike `lock_view`, hiding them keeps pinching, dragging and room taps. Editor: ⚙ *Settings › Interaction*.
+- *New in 0.2.1.* `interaction.zoom_buttons` decides where the buttons sit: `map` (on the plan), `header` (in the header, off the plan), `hidden`, or `auto` (default: in the header on a phone so they no longer cover the plan, on the plan otherwise). Unlike `lock_view`, hiding them keeps pinching, dragging and room taps. Editor: ⚙ *Settings › Interaction*. *New in 0.3.0:* in the editor the buttons are never hidden: they sit in the header on a phone (or with `header`), on the plan otherwise.
 
 ## Room view
 
@@ -136,6 +136,7 @@ interaction:
   reset_after: 0        # seconds without interaction before going back to the whole plan; 0 = never
 tablet: true            # or {summary: false, panels: false, burn_in: true}
 animation_level: full   # full | reduced | none
+effects: auto           # auto (light on touch screens) | full | light
 ```
 
 - `room_tap: more_info` opens the more-info of the room's `tap` entity (else its `temperature`); `none` does nothing.
@@ -145,7 +146,7 @@ animation_level: full   # full | reduced | none
   and centred. With `title: ""` there is no header (the Edit plan button joins the zoom buttons). `tablet.summary` /
   `tablet.panels` bring the chips / panels back; `burn_in` (on by default) moves the whole card by one pixel every
   three minutes, within 2 px, to protect the screen.
-- [Animation level](Ambience#animation-level) limits the motion.
+- [Animation level](Ambience#animation-level) limits the motion. *New in 0.3.0:* `effects` (⚙ *Settings › Interaction › Animations › Effects*) decides how much is drawn: `light` shows window light without blur and keeps clouds and fog still; `auto` picks `light` on a touch screen (phone, tablet) and `full` otherwise. It is independent of `animation_level`.
 
 Recommended for a wall tablet:
 

@@ -13,7 +13,7 @@ configuration when you **Save**.
 - [The Add catalogue](#the-add-catalogue)
 - [Floating toolbar and edit dialogs](#floating-toolbar-and-edit-dialogs) *(new in 0.2.0)*
 - [Workshops](#workshops): [Create a widget](#create-a-widget) · [Create an opening](#create-an-opening) · [Create furniture](#create-furniture)
-- [My templates](#my-templates)
+- [My templates](#my-templates) · [Widget library](#widget-library) · [Share and import a share](#share-and-import-a-share)
 - [Export and import](#export-and-import)
 - [Layers](#layers) · [Ambience and animations](#ambience-and-animations) · [Settings](#settings)
 - [On a phone or tablet](#on-a-phone-or-tablet)
@@ -29,6 +29,9 @@ The **Edit plan** button (ruler and pencil) sits at the top right of the card. I
 - when `editor: false` is not set (⚙ *Settings › General › Edit button (pencil)*; to get a hidden button back, remove
   `editor: false` in the card's code editor);
 - outside the card picker and outside the dashboard's own edit mode.
+
+*New in 0.3.0.* The editor is a separate file, `maquette-editeur.js`, loaded the first time you open it (see
+[Installation](Installation)). If it is missing or from another version, the card keeps working and says so.
 
 When it opens, the drawing area is the plan plus a **5 m margin** on every side (it grows when you draw near the edge).
 On a phone, the view is framed on the plan. If the plan contains elements without valid coordinates (a room without three
@@ -49,15 +52,15 @@ On a desktop, from left to right:
 | | **Freeform room** | P |
 | | **Text** | T |
 | Grid | **Grid: 5 cm ▾**: grid step 1, 5, 10 or 25 cm (also the snapping and arrow-key step) | |
-| | **Reframe**: the whole plan with the 5 m margin | |
-| Dialogs | **Layers** · **Ambience and animations** | |
+| | **Reframe** (*Fit to view* in the ⋮ menu): the whole plan with the 5 m margin | |
+| Dialogs | **Manage floors** (see [Floors](Floors)) · **Layers** · **Ambience and animations** | |
 | Files | **Clean up the plan** (magic wand, see [Clean up the plan](Clean-up-the-plan)) · **Export / import the plan (YAML, JSON)** · **Settings** ⚙ · **Keyboard shortcuts** ⌨ | ? |
 | End | **Add** | A |
 | | **Exit** · **Apply** (save and keep editing) · **Save** (save and leave; a dot = unsaved changes) | Ctrl+S = Apply |
 
 *New in 0.2.2.* **Select** and **Hand** share one button, on every screen: tap the active button again to switch between selecting (V) and moving the view (H). The Hand tool is handy on a phone once zoomed in: dragging moves the view without selecting or moving anything.
 
-On a phone the bar has two rows: *Grid*, ⋮ **More tools** (Reframe, Layers, Ambience and animations, Clean up the plan,
+On a phone the bar has two rows: *Grid*, ⋮ **More tools** (*Apply* when there are unsaved changes, *Paste* once something is copied, Fit to view, Manage floors, Layers, Ambience and animations, Clean up the plan,
 Restore a plan from before clean-up when there is one, Import / export, Settings), **Add**, **Exit** and **Save** on top; Undo, Redo and the seven tools below.
 
 ### Keyboard shortcuts
@@ -138,7 +141,7 @@ resize it (Shift keeps the proportions).
   saved: export the plan and paste it into your YAML.
 - A **Maquette** dashboard created from *Add dashboard* is converted to normal views on the first save.
 - **Previous versions**: the last five versions replaced by a save (and the last three plans before a clean-up) are
-  listed in the [Export / import](#export-and-import) dialog with **Load**. *New in 0.3.0:* they are stored in your Home
+  listed in the [Export / import](#export-and-import) dialog (*Versions of this account*) with **Load**. *New in 0.3.0:* they are stored in your Home
   Assistant account (user data, compressed, 1 MB per card), so they follow you on every device and each user has their
   own; the browser keeps a copy as a fallback, merged into your account the first time the editor opens.
 - **Before saving**, items the card ignores (no valid coordinates, invalid or unknown values or keys) are listed with
@@ -160,8 +163,8 @@ it searches all tabs, ready-made widgets included, and lists name matches first.
 | **Rooms and drawing** | **Home Assistant area** (draw a room linked to an area, with its devices) · **All my HA areas** (one room per area, see [Getting started](Getting-started#2-open-the-editor)) · Rectangular room · Freeform room · Wall · Boundary / fence · Text · **Info box** |
 | **Devices** | Light (halo) · Plug / switch · Metered device (value and "active" from a power sensor) · Camera (blinks) · Motion sensor · Thermostat · Sensor (value) · TV / media · Any device |
 | **Openings** | **Create an opening** · Window + shutter + contact · Window + contact · Tilt and turn window · Door + shutter + contact · Door + contact · French window + shutter + contact · Sliding bay window · Interior door · Garage door · Gate |
-| **Furniture** | **Create furniture** · Sub-areas (Kitchen, Shower, Dining area, Lounge area, Office corner, Walk-in closet, Laundry room, Entrance, Sub-area) · 47 symbols in 8 categories, see [Furniture](Furniture) |
-| **Widgets** | The 10 basic types and **All widgets** (65 ready-made, see [Widgets](Widgets)); ← / → on a tile chooses the left or right panel |
+| **Furniture** | **Create furniture** · Sub-areas (Kitchen, Shower, Dining area, Lounge area, Office corner, Walk-in closet, Laundry room, Entrance, Sub-area) · 48 symbols in 8 categories, see [Furniture](Furniture) |
+| **Widgets** | The 10 basic types, the [**Widget library**](#widget-library) and **All widgets** (65 ready-made, see [Widgets](Widgets)); ← / → on a tile chooses the left or right panel |
 | **My templates** | Your saved badges, openings and widgets (custom furniture shows in its own category) |
 
 Devices ask for an entity (full picker, filtered by domain), then a click on the plan. Fields left empty are
@@ -188,7 +191,7 @@ whose name contains the room name or is contained in it (four letters at least).
 widget, summary chip) works the same way:
 
 1. **Click** it: its handles appear with a small **floating toolbar** next to it, kept outside the element and in view
-   (it follows zoom and pan): *Edit*, *Duplicate*, lock, *Bring to front* / *Send to back*, *Delete*.
+   (it follows zoom and pan): *Edit*, *Duplicate*, *Copy*, lock, *Bring to front* / *Send to back*, *Share* (see [Share](#share-and-import-a-share); not on a phone), *Delete*.
 2. **Edit**, a double-click or **Enter** opens its **edit dialog**, in tabs, with a **live preview**: the element cropped
    from the real plan in its room (a widget or a chip shows itself). Ctrl+Z works inside; **Apply** keeps the change,
    Esc closes. Full screen on a phone.
@@ -315,6 +318,8 @@ widget template in one window: search, a real preview at PC panel or phone size,
 each entity field, *Ask each time it is placed*. **Place left** / **Place right** add a copy to the home or room panel;
 **New template**, **Duplicate**, **Delete** (copies are detached, nothing breaks).
 
+![The widget library: template list, real preview, settings, Place left / Place right](images/widget-library-pc-dark.png)
+
 A copy placed from a template is **linked** (`template`): its dialog shows *Copy of the “…” template* with **Update**
 (applies the template, keeps the copy's own entities), **Open** and **Detach**. **Update the N copies** in the library
 does it for the whole plan, after a confirmation, in one undo step.
@@ -355,7 +360,7 @@ dashboard keys ignored; nothing is applied until you click **Import**. Only impo
 **Layers** (a dialog since 0.2.0) lists the layers in two groups, **Above the drawing** (room labels, area labels, devices, texts) and
 **Drawing** (rooms, sub-areas, light halos, furniture, boundaries, walls, openings). Drag a row (or ↑ / ↓) to reorder,
 👁 to hide a layer in the view, 🔒 to let clicks go through in the editor. **Plan elements** lists every room, device,
-opening, piece of furniture, text, widget, chip and group: a click opens its edit dialog, Esc comes back to *Layers*. See [Drawing the plan › Layers](Drawing-the-plan#layers-and-groups).
+opening, piece of furniture, text, widget, chip and group: a click opens its edit dialog, Esc comes back to *Layers*. See [Drawing the plan › Layers](Drawing-the-plan#layers-and-groups). The *Background image* settings (upload, calibration, *Room floors*) are described in [Floors](Floors#background-image).
 
 ![Layers](images/layers-pc-light.png)
 
@@ -378,7 +383,7 @@ weather, traces), **Light** ([light](Light), with a sample room previewed at any
 be undone; a setting put back to its default is removed from the YAML; a number out of range is refused. The full list
 of fields and keys is in [Reference › Global settings](Reference#global-settings).
 
-Under the title: the installed version (*Maquette 0.2.0*) and two links, **Documentation** (the repository's README) and
+Under the title: the installed version (*Maquette 0.3.0*) and two links, **Documentation** (the repository's README) and
 **Report an issue** (its issues). Give the version when you report a problem.
 
 ![Settings, General tab](images/settings-general-pc-dark.png)
@@ -386,6 +391,8 @@ Under the title: the installed version (*Maquette 0.2.0*) and two links, **Docum
 ## On a phone or tablet
 
 - The bar has two rows; less frequent buttons are in ⋮ **More tools**.
+- *New in 0.3.0.* The zoom buttons sit in the card header, like outside the editor, instead of covering the plan
+  (`interaction.zoom_buttons`: `map` keeps them on the plan).
 - Touch an element for its floating toolbar; its edit dialog and the other dialogs are full screen.
 - Finish walls, fences and freeform rooms with **Done**. Pinch to zoom.
 - The Add widget dialog and the workshops are full screen; in *Create furniture* the preview stays at the top while

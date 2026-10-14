@@ -43,14 +43,14 @@ La liste exacte est dans [Référence › Sécurité](Reference-FR#sécurité).
 | Où | Ce qui est confirmé |
 |---|---|
 | Boutons des pièces (`rooms[].actions[].confirm`) | Le service du bouton |
-| Bulles, ouvertures, meubles connectés (`confirm` sur l'élément) | Leur interrupteur marche / arrêt, dans leur fiche et dans la vue de la pièce |
+| Pastilles, ouvertures, meubles connectés (`confirm` sur l'élément) | Leur interrupteur marche / arrêt, dans leur fiche et dans la vue de la pièce |
 | Widgets (`confirm` sur le widget) | Interrupteurs et boutons *Activer* de ses lignes, −/+ du thermostat, boutons des widgets cover et lock |
 
 Cas typique : une porte de garage, un portail ou un radiateur commandé par un `switch`.
 
-| L'option sur une bulle | Le dialogue pour un service sûr |
+| L'option sur une pastille | Le dialogue pour un service sûr |
 |---|---|
-| ![Toujours demander confirmation, dans la section fiche d'une bulle (interface en anglais)](images/editor-confirm-pc-light.png) | ![« Turn off? » pour un interrupteur avec confirm: true](images/confirm-turn-off-pc-light.png) |
+| ![Toujours demander confirmation, dans la section fiche d'une pastille (interface en anglais)](images/editor-confirm-pc-light.png) | ![« Turn off? » pour un interrupteur avec confirm: true](images/confirm-turn-off-pc-light.png) |
 
 ```yaml
 badges:
@@ -67,10 +67,16 @@ rooms:
 - `confirm: false` ne retire jamais la confirmation d'un service sensible.
 - Les widgets `cover` confirment par défaut pour les portes de garage, portails, portes et vannes ; les widgets `lock`
   confirment toujours *Déverrouiller* et *Ouvrir*.
-- `protected: true` (bulles, ouvertures, meubles) empêche d'éteindre l'appareil depuis le plan : pas d'interrupteur
+- `protected: true` (pastilles, ouvertures, meubles) empêche d'éteindre l'appareil depuis le plan : pas d'interrupteur
   « arrêt » dans sa fiche, interrupteur grisé quand il est allumé dans la vue de la pièce.
 
-Dans l'éditeur : **Toujours demander confirmation** sur un bouton de pièce, dans la section fiche d'une bulle, d'une
+*Nouveau en 0.3.0.* Dans l'éditeur, donner une entité `switch.*` à une pastille, un meuble, une ouverture, un bouton de
+pièce ou un widget demande *Confirmer chaque appui ?* (Oui / Non dans une notification, rien ne bloque) et écrit
+`confirm`. *Oui* est présélectionné quand l'interrupteur ressemble à un accès (porte, portail, garage, serrure… dans son
+id, son nom, son icône ou son appareil, ou une serrure / porte de garage sur le même appareil), car un interrupteur peut
+commander un portail. Les interrupteurs déjà dans un plan ne changent pas.
+
+Dans l'éditeur : **Toujours demander confirmation** sur un bouton de pièce, dans la section fiche d'une pastille, d'une
 ouverture ou d'un meuble, et sur les widgets liste et thermostat ; **Confirmer avant d'agir** sur les widgets cover et lock.
 
 ## Vérification à l'import
@@ -87,6 +93,14 @@ rien tant que vous n'avez pas cliqué sur **Importer** :
 
 ![Vérifier avant d'importer : services appelés, valeurs retirées, clés ignorées (interface en anglais)](images/import-check-pc-light.png)
 
+*Nouveau en 0.3.0.* Un **partage** (modèles, widgets et objets d'un autre plan, voir
+[Guide de l'éditeur › Partager](Editor-guide-FR#partager-et-importer-un-partage)) passe par les mêmes contrôles, puis
+montre ce qui est importé, les commandes qu'il contient (les sensibles marquées), ce qui a été ignoré (genre ou type de
+widget inconnu, réglages inconnus ou invalides) et une ligne par espace réservé à associer à vos entités. Chaque
+commande importée reçoit `confirm: true` ; les identifiants de modèle sont régénérés et les liens vers des modèles
+retirés. Limites : 1 Mo, 200 éléments, et un plafond sur la taille décompressée d'un code compact (`MAQ1:`). Un partage
+ne remplace jamais le plan.
+
 Réimporter le plan sans changement l'applique directement. Limites : 2 Mo de texte, 40 niveaux d'imbrication, 5 000
 éléments par liste ; le YAML est lu sans ses types étendus. Les brouillons et copies gardés dans le navigateur sont
 relus de la même façon.
@@ -97,6 +111,9 @@ relus de la même façon.
   nombres finis, les valeurs énumérées doivent être connues, les textes s'affichent toujours comme du texte. Une valeur
   invalide est retirée, avec un avertissement unique dans la console du navigateur
   (`maquette-card : invalid value(s) removed: …`).
+- **Placer des choses hors de portée.** *Nouveau en 0.3.0.* Les coordonnées sont bornées à ± 100 000 cm (1 km) : un
+  élément placé plus loin (par ex. `1e12`) est ignoré, avec un avertissement dans la console, au lieu de casser le cadrage
+  et l'éditeur.
 - **Utiliser une couleur douteuse.** Les couleurs acceptent `#rgb` à `#rrggbbaa`, `rgb()` / `hsl()` avec des nombres,
   un nom de couleur CSS (`red`, `teal`…) ou une variable du thème (`var(--primary-color)`). Tout le reste est retiré :
   une couleur ne peut jamais charger une image ni changer le style de la page.
@@ -106,7 +123,8 @@ relus de la même façon.
 - **Agir toute seule.** Rien n'est appelé sans un toucher ; l'historique, les statistiques et les éléments liés sont
   seulement lus.
 
-Où sont stockés le plan et ses copies : [Vie privée, sécurité et performances](Privacy-security-and-performance-FR).
+Avant l'enregistrement, l'éditeur liste ce que la carte ignore (sans coordonnées valides, valeurs ou clés invalides ou
+inconnues) et vous laisse le retirer ou le garder tel quel (*nouveau en 0.3.0*). Où sont stockés le plan et ses copies : [Vie privée, sécurité et performances](Privacy-security-and-performance-FR).
 
 ## Signaler une faille
 

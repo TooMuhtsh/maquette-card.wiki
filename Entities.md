@@ -10,7 +10,7 @@ call. Any entity can be used almost anywhere; some domains get a special treatme
 - [The "active" rule](#the-active-rule) · [Values and units](#values-and-units)
 - [By domain](#by-domain)
 - [What a tap does](#what-a-tap-does) · [Services Maquette can call](#services-maquette-can-call)
-- [Entity pre-fill](#entity-pre-fill) · [Fill from device](#fill-from-device) · [Importing Home Assistant areas](#importing-home-assistant-areas)
+- [Missing entities](#missing-entities) · [Entity pre-fill](#entity-pre-fill) · [Fill from device](#fill-from-device) · [Importing Home Assistant areas](#importing-home-assistant-areas)
 
 ## Where entities go
 
@@ -96,6 +96,7 @@ binary sensor in Home Assistant for anything else.
 - Widgets, rows, chips and info boxes: `decimals` if set, else **1 decimal, or 0 from 100 up**; unit = `unit`, else the
   entity's `unit_of_measurement`. `decimals` is a maximum (21.0 shows as 21).
 - Badge and furniture `value`: 0 decimals by default. With `attribute`, at most 1 decimal and only the `unit` you give.
+- *New in 0.3.0*: a badge or a piece of furniture on a `climate` with no `attribute` and no `value` shows its target temperature (or its low – high range). Thin furniture (electrical panel, radiator, TV stand) keeps its value badge while its length is over 24 px on screen; the badge is hidden only when the piece is under 24 px both ways.
 - Non-numeric states are shown as Home Assistant formats them (translated).
 - In English there is no space before `%` and `°`; numbers follow the Home Assistant language.
 
@@ -114,12 +115,14 @@ binary sensor in Home Assistant for anything else.
   Inside a card, list rows show values, not toggles.
 - `protected: true` removes the "off" switch from the element's card (fridge, freezer…); a **Turn back on** button
   appears when it is off. Room view and side-panel toggles do not follow `protected`.
+- *New in 0.3.0*: in the editor, giving a badge, a piece of furniture, an opening, a room button or a widget a `switch.*` entity asks "Confirm every tap?" (Yes / No, in a notification) and writes `confirm`. *Yes* is preselected when the switch looks like an access (door, gate, garage, lock… in its id, name, icon or device), since a switch can drive a gate. Switches already in a plan are unchanged.
 - A plug with a power sensor: `value` + `active` on the power, `threshold: 5` (the editor's *Metered device*).
 
 ### cover (shutters, blinds, gates, garage doors)
 
 - Opening `shutter`: drawn outside, opacity from `current_position` (no position: `closed` = 0 %, anything else 100 %),
   animated while `opening` / `closing`. Counted in the **shutters** chip when below 50 %.
+- Furniture `pergola` with a `cover` as `entity`: the louvres narrow as it opens (`current_tilt_position`, else `current_position`).
 - Opening `entity`: motorised gate or door, its state drives the opening colour when there is no contact.
 - `cover` widget: state, position bar, **Open / Stop / Close** (buttons hidden when `supported_features` lacks them).
   Confirmation dialog by default for device classes `garage`, `gate`, `door` (see [Security](Security)).
@@ -236,6 +239,10 @@ Sensitive services (unlock, open a garage door, a gate or a valve, disarm, run a
 always open a confirmation dialog that names the real service, whatever the button says. `confirm: true` asks for it
 even for a safe service (room buttons, badges, openings, furniture, widgets). Details: [Security](Security).
 
+## Missing entities
+
+*New in 0.3.0.* An entity of the plan can disappear from Home Assistant (deleted, renamed). *Clean up the plan* lists such entities as **Missing entities (N)**, with where each one is used, and replaces one everywhere in a single undo step ([Clean up the plan](Clean-up-the-plan#missing-entities)).
+
 ## Entity pre-fill
 
 When you add something in the editor, Maquette looks for matching entities so that you rarely type an entity id.
@@ -269,7 +276,7 @@ the same Home Assistant device (hidden and configuration entities left out), sho
 | Element | Proposed widgets |
 |---|---|
 | EV charger | Charging power chart with energy and cost, then plugged, voltage, temperature, alerts |
-| Electrical panel | Power gauge (max = subscribed power, else 6000), apparent power, voltage, current, energy and cost, tariff (price and Tempo colours found anywhere in Home Assistant) |
+| Electrical panel | Power gauge (max = subscribed power, else 6000), apparent power, voltage, current, energy and cost, tariff (the current price rather than off-peak / peak, and a Tempo colour rather than a count of remaining days, found anywhere in Home Assistant; when two candidates are equally likely, none is picked) |
 | Boiler, or a device with a climate entity | Heating list (climate, temperatures, power, energy, alerts) |
 | TV unit | Media players, then consumption |
 | Other furniture | Consumption (power chart, energy, cost), else the device's entities |

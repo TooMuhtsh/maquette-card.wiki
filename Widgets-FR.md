@@ -11,7 +11,7 @@ Les widgets remplissent les **panneaux latéraux** à côté du plan (`panels.le
 - Types : [tile](#tile) · [gauge](#gauge) · [entities](#entities) · [cover](#cover) · [lock](#lock) ·
   [thermostat](#thermostat) · [climate](#climate) · [periods](#periods) · [tariff](#tariff) · [ev](#ev) · [divider](#divider)
 - [Widgets prêts à l'emploi](#widgets-prêts-à-lemploi) (65, par catégorie)
-- [Ajouter des widgets dans l'éditeur](#ajouter-des-widgets-dans-léditeur)
+- [Ajouter des widgets dans l'éditeur](#ajouter-des-widgets-dans-léditeur) · [Bibliothèque de widgets et copies liées](#bibliothèque-de-widgets-et-copies-liées)
 
 ![Tous les types de widgets dans les panneaux latéraux](images/widgets-all-pc-dark.png)
 
@@ -42,7 +42,8 @@ plan ; sur un écran étroit, ils s'empilent sous le plan. Le mode tablette les 
 | `icon` | Icône de l'en-tête (une par défaut selon le type) |
 | `color` | Couleur d'accent (icône, courbe, barre de position ; l'arc d'une jauge sans `severity`) |
 | `rows` | Lignes supplémentaires sous `tile`, `gauge`, `tariff`, `ev`, `cover`, `lock` et `thermostat` |
-| `confirm` | `true` : chaque service du widget demande confirmation, même sûr (interrupteurs et *Activer* de ses lignes, − / + du thermostat, boutons cover et lock). Voir [Sécurité](Security-FR) |
+| `confirm` | `true` : chaque service du widget demande confirmation, même sûr (interrupteurs et *Activer* de ses lignes, − / + du thermostat, boutons cover et lock). Voir [Sécurité](Security-FR). Quand vous choisissez un `switch` pour un widget, l'éditeur demande « Confirmer chaque appui ? » |
+| `template` | *Nouveau en 0.3.0.* Écrit par l'éditeur sur un widget posé depuis un [modèle](#bibliothèque-de-widgets-et-copies-liées) : l'`id` du modèle, qui lie la copie à lui |
 
 Une ligne (et un élément du widget `entities`) est un identifiant d'entité ou `{entity, name, icon, decimals, unit}` :
 
@@ -409,3 +410,12 @@ d'appareil ; les mots sont cherchés dans l'identifiant ou le nom de l'entité (
 - Cliquez un widget, puis *Modifier* dans sa barre flottante : sa fenêtre d'édition montre le widget lui-même en aperçu ; glissez-le pour le réordonner ou le passer dans l'autre panneau.
 
 ![Recherche de « co2 » dans le catalogue des widgets](images/add-widget-search-pc-dark.png)
+
+
+## Bibliothèque de widgets et copies liées
+
+*Nouveau en 0.3.0.* *Ajouter › Widgets › Bibliothèque de widgets* (ou *Bibliothèque* dans *Ajouter un widget*) ouvre tous les modèles de widgets dans une fenêtre : recherche, vrai aperçu à la taille d'un panneau PC ou d'un téléphone, réglages du widget et, sous chaque champ d'entité, *À choisir à chaque placement*. *Placer à gauche* / *Placer à droite* ajoutent une copie aux panneaux de la maison ou de la pièce choisie à côté. Détails : [Guide de l'éditeur › Bibliothèque de widgets](Editor-guide-FR#bibliothèque-de-widgets).
+
+Une copie garde l'`id` du modèle dans `template`. Sa fenêtre affiche *Copie du modèle « … »* avec *Mettre à jour* (applique le modèle, garde les entités « à choisir » propres à la copie), *Ouvrir* et *Détacher* ; *Mettre à jour les N copies* dans la bibliothèque le fait pour tout le plan en une seule étape d'annulation. Supprimer un modèle détache ses copies, rien ne casse. Un type de widget inconnu de cette version est affiché comme tel et gardé tel quel.
+
+Modèles, widgets et objets peuvent aussi se partager en YAML lisible ou en code compact (`MAQ1:`), sans vos entités : [Guide de l'éditeur › Partager](Editor-guide-FR#partager-et-importer-un-partage).

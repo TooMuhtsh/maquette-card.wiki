@@ -5,7 +5,7 @@
 Every element of a Maquette card and every key it accepts, one section per element, with types, values, defaults, a
 valid YAML example and where to find it in the built-in editor.
 
-> This page is the exhaustive *reference*: a lookup table for every public key and enumerated value of version 0.2.0 (keys new in 0.2.0 are listed in [Home › What's new in 0.2.0](Home#whats-new-in-020)).
+> This page is the exhaustive *reference*: a lookup table for every public key and enumerated value.
 > The other pages of this wiki are the *guides*: [Drawing the plan](Drawing-the-plan), [Entities](Entities),
 > [Widgets](Widgets), [Ambience](Ambience)… If this page and the card disagree, the card is right: please report it.
 
@@ -14,6 +14,7 @@ valid YAML example and where to find it in the built-in editor.
 - [Conventions](#conventions)
 - [Card root](#card-root)
 - [Global settings](#global-settings)
+- [Floors and background image](#floors-and-background-image)
 - [Rooms and sub-areas](#rooms-and-sub-areas)
 - [Walls](#walls)
 - [Fences](#fences)
@@ -55,11 +56,8 @@ valid YAML example and where to find it in the built-in editor.
 - **Angles** are in degrees, clockwise (`rotation`, `north`, `direction`).
 - **Entities.** Any field typed *entity* takes a Home Assistant entity id (`sensor.living_temperature`). Fields typed
   *attribute* take an attribute name of that entity (`current_temperature`).
-- **Booleans** are `true` / `false`. For most boolean keys (`outside`, `zoom`, `hidden`, `sub_area`, `protected`,
-  `mirror`, `tint`, `alert`, `confirm`, `full_page`, `editor`, `legend`, `replay`, `showcase`, `when_away`, `average`,
-  `marker`, `view_button`, the keys of `interaction`, `tablet` and `room_labels`…), booleans written as text (`"false"`,
-  `"no"`, `"off"`, `"0"`, `"true"`, `"yes"`…) are read as booleans; numbers written as text (`"120"`) are accepted for
-  coordinates and numbers.
+- **Booleans** are `true` / `false`. Booleans written as text (`"false"`, `"no"`, `"off"`, `"0"`, `"true"`, `"yes"`…) are
+  read as booleans for boolean keys; numbers written as text (`"120"`) are accepted for coordinates and numbers.
 - **Free values.** Names, entity ids, icons (`mdi:…`), colours (`#rgb`…`#rrggbbaa`, `rgb()` / `hsl()` with numeric
   values, a CSS colour name or `var(--…)`), numbers, coordinates, service `data` and HA states are copied as they are.
   Only **keys** and **enumerated values** (the *Values* column, listed again under [Enumerated values](#enumerated-values))
@@ -68,11 +66,12 @@ valid YAML example and where to find it in the built-in editor.
   numbers must be finite numbers (a point keeps only its `x` and `y`), enumerated values must be known, colours and icons
   must have the formats above. An invalid value is removed (never an error) with one warning in the browser console
   (`maquette-card : invalid value(s) removed: …`); texts are always shown as text. See [Security](#security).
-- **Unknown keys.** A key that is not in this page is ignored with a warning in the browser console
-  (`maquette-card : unknown key « … » (ignored)`); an enumerated value written with its former French name gives
-  `maquette-card : unknown value « … » for « … » (ignored)`. Each warning is shown once per page. A configuration written
-  with the former French keys of the development versions (`pieces` without `rooms`) is refused with a message asking to
-  convert it to the English keys ([CHANGELOG › Former French keys](https://github.com/TooMuhtsh/maquette-card/blob/main/CHANGELOG.md#former-french-keys)).
+- **Bounds.** Plan coordinates are bounded to ± 100,000 cm (1 km): a wall, room vertex, opening, badge, text or piece of
+  furniture placed further away (e.g. `1e12`) is ignored like one without valid coordinates, with a console warning,
+  instead of breaking the framing and the editor. Most other numbers are bounded to ± 10,000,000. *New in 0.3.0*.
+- **Unknown keys.** A key that is not in this page, or an enumerated value written with its former French name, is
+  ignored with a warning in the browser console (`maquette-card : unknown key « … » (ignored)`). A configuration written
+  entirely with the former French keys (`pieces`, `murs`…) is refused with a message; see the [CHANGELOG](https://github.com/TooMuhtsh/maquette-card/blob/main/CHANGELOG.md#former-french-keys).
 - **Omitted keys** use the default shown. *—* means “absent / not set”. The editor removes a key whose value is put
   back to its default, so saved YAML stays minimal.
 - **Common element keys.** Rooms, openings, badges, texts and furniture also take `hidden`, `level`, `group` and `locked`
@@ -104,6 +103,10 @@ The card itself: its type, identity, title, and the lists of every element of th
 | `texts` | list | | `[]` | [Texts and info boxes](#texts-and-info-boxes) |
 | `furniture` | list | | `[]` | [Furniture](#furniture) and [connected furniture](#connected-furniture) |
 | `panels` | object | | — | [Panels](#panels) of the home view |
+| `floors` | list | | — | [Floors](#floors-and-background-image), bottom to top. With `floors`, `rooms`, `walls`, `fences`, `openings`, `badges`, `texts`, `furniture`, `groups` and `background` move into each floor |
+| `default_floor` | string | a floor `id` | first floor | [Floor](#floors-and-background-image) shown on load |
+| `floor_selector` | enum | `elevator` `tabs` | `elevator` | [Floor selector](#floors-and-background-image) |
+| `background` | object | | — | [Background image](#floors-and-background-image) of a plan without `floors` |
 | `layers` | object | | — | [Layers](#layers) |
 | `groups` | list | | — | [Groups](#groups) |
 | `templates` | list | | — | [Templates](#templates) saved by the editor |
@@ -117,7 +120,7 @@ The card itself: its type, identity, title, and the lists of every element of th
 | `interaction` | object | | — | [Interaction](#interaction) |
 | `tablet` | bool / object | | — | [Wall tablet](#wall-tablet) |
 | `animation_level` | enum | `full` `reduced` `none` | `full` | [Animation level](#animation-level) |
-| `effects` | enum | `auto` `full` `light` | `auto` | [Animation level](#animation-level) (effects) |
+| `effects` | enum | `auto` `full` `light` | `auto` | [Animation level](#animation-level) (effects). *New in 0.3.0* |
 | `demo` | bool | | — | [Demo](#demo) |
 | `language`, `full_page`, `margin`, `editor`, `show_furniture`, `presence`, `room_labels`, `temperature_tint`, `legend` | | | | [Global settings](#global-settings) |
 | `view_layout`, `layout_options`, `grid_options`, `visibility`, `card_mod` | | | | [Preserved Home Assistant keys](#preserved-home-assistant-keys) |
@@ -188,6 +191,7 @@ Editor: ⚙ Settings. Every field, its key and its range:
 | General | Edit button (pencil) | `editor` | switch (confirmation before hiding) | `true` |
 | Display | Furniture shown | `show_furniture` | Always / Large screens (`desktop`) / Never | `true` |
 | Display | Layers button for viewers | `layers.view_button` | switch | `false` |
+| Display | Named colors | `palette` | name → colour, see [Card root](#card-root) | — |
 | Features | Replay the day | `replay` | switch | off |
 | Features | Replayed period (with replay) | `replay.hours` | 1–72 h | `24` |
 | Features | Starting speed (with replay) | `replay.speed` | ×60 / ×300 / ×900 / ×3600 | `900` |
@@ -200,14 +204,124 @@ Editor: ⚙ Settings. Every field, its key and its range:
 | Rooms and legend | Legend below the plan | `legend` | switch | `true` |
 | People on the plan (only with `ambience.people`) | People away / People at home / Avatar | `ambience.people.away` / `.at_home` / `.avatar` | see [People](#people) | `direction` / `grouped` / `picture` |
 | Device badges | Unavailable device / Inactive device / Badge size / Values in badges | `badge_style.*` | see [Badge style](#badge-style) | |
-| Interaction | Tapping a room / Locked view / Zoom buttons / Back to the whole plan after | `interaction.*` | see [Interaction](#interaction); `reset_after` 0–3600 s, step 10 | |
+| Interaction | Tapping a room / Locked view / Zoom buttons / Back to the whole plan after | `interaction.*` | see [Interaction](#interaction); `reset_after` 0–86400 s, step 10 | |
 | Interaction › Wall tablet | Tablet mode, then Summary chips / Side panels / Screen burn-in protection | `tablet`, `tablet.*` | see [Wall tablet](#wall-tablet) | |
 | Interaction › Animations | Animation level | `animation_level` | Full / Reduced / None | `full` |
 
 A setting put back to its default is removed from the YAML; a number out of range is refused. Help texts are behind the
 ⓘ buttons.
-Under the dialog title: the installed version (*Maquette 0.1.0*), a *Documentation* link and *Report an issue*
-(the repository's issues).
+
+## Floors and background image
+
+A plan can be split into floors. Each floor has its own drawing; summary, alerts, ambience, layers, templates, replay and
+every other setting are common to the whole house. A plan without `floors` works exactly as before.
+
+| Key | Type | Values | Default | Description |
+|---|---|---|---|---|
+| `floors` | list | at least 1 floor | — | Floors, **bottom to top** |
+| `floors[].id` | string | letters, digits, `_` `-` `.` `:` (80 at most) | `floor_<rank>` | Stable identifier, used by `default_floor` and `furniture[].floor`. A missing, invalid or duplicate id is fixed (`floor_2`, `id_2`…) with a warning |
+| `floors[].name` | string | | — | Full name, shown on hover and in the `tabs` selector |
+| `floors[].short` | string | 3 characters at most | rank from `0` | Text of the elevator button |
+| `floors[].icon` | icon | `mdi:…` | `mdi:layers-outline` | Icon of the `tabs` selector |
+| `floors[].rooms`, `walls`, `fences`, `openings`, `badges`, `texts`, `furniture`, `groups` | | | `[]` | Same keys and rules as at the root of a plan without floors |
+| `floors[].panels` | object | | — | [Panels](#panels) of this floor only. Without it, the floor shows the card's `panels` (common to the house) |
+| `floors[].background` | object | see below | — | [Background image](#background-image) of this floor |
+| `default_floor` | string | a floor `id` | first floor | Floor shown on load. Without it, the card reopens the last floor viewed in this browser |
+| `floor_selector` | enum | `elevator` `tabs` | `elevator` | `elevator`: a small stack of buttons at the edge of the plan, top floor on top. `tabs`: Material tabs (icon and name) above the plan. Nothing is shown with a single floor |
+| `furniture[].floor` | string | a floor `id` | — | `stairs` only: the floor the stairs lead to. Another floor than its own, or the key is removed |
+
+```yaml
+type: custom:maquette-card
+default_floor: ground
+floor_selector: elevator
+floors:
+  - id: ground
+    name: Ground floor
+    short: "0"
+    rooms:
+      - name: Living room
+        poly: [[0, 0], [500, 0], [500, 420], [0, 420]]
+    walls: [[0, 0, 500, 0], [500, 0, 500, 420], [500, 420, 0, 420], [0, 420, 0, 0]]
+    furniture:
+      - {type: stairs, pos: [450, 200], floor: upstairs}
+  - id: upstairs
+    name: Upstairs
+    short: "1"
+    rooms:
+      - name: Bedroom
+        poly: [[0, 0], [500, 0], [500, 420], [0, 420]]
+    walls: [[0, 0, 500, 0], [500, 0, 500, 420], [500, 420, 0, 420], [0, 420, 0, 0]]
+    furniture:
+      - {type: stairs, pos: [450, 200], floor: ground}
+```
+
+**Rules**
+
+- `floors` must be a list. `floors` together with a non-empty `rooms`, `walls`, `furniture`… (or `background`) at the root stops
+  with a message that says what to move into `floors[n]`.
+- Room names should be unique in the house (the editor warns, it never blocks). An entity placed on two floors (a stair light)
+  counts once in the summary.
+- The plan keeps the same frame on every floor, so switching floors never shifts the drawing.
+- Switching floors resets the room view, the zoom and the open detail sheet. Keyboard: arrow keys in the selector, Page Up /
+  Page Down on the plan.
+- Stairs with `floor` take you to that floor, zoomed on the stairs leading back, and show a small ↑ or ↓ badge. A `tap` set on
+  the stairs wins.
+- Wall tablets: `interaction.reset_after` also goes back to `default_floor` (or the first floor).
+
+### Roof window
+
+A `furniture` item of type `skylight` ("Roof window" in the catalogue), placed on the floor it lights.
+
+| Key | Type | Values | Default | Description |
+|---|---|---|---|---|
+| `type` | enum | `skylight` | — | Roof window. Its rectangle is the window seen from above; the bottom of the rectangle is the bottom of the slope (use `rotation`). Default size 78 × 118 |
+| `roof_tilt` | number (°) | 0–75 | `40` | Roof pitch; `0` = flat roof |
+| `sill_height` | number (cm) | 0–1000 | `200` | Height of the bottom edge of the window above the floor |
+| `entity` | entity | `cover.…` or `binary_sensor.…` | — | A blind: its `current_position` shortens the sun patch (closed = none). A contact only shows the open state |
+
+With `ambience.light`, a roof window casts a sun patch that follows `sun.sun` and `north`, cut by the room that holds it
+(nothing when the sun is behind the roof slope). The other furniture keys apply.
+
+```yaml
+furniture:
+  - {type: skylight, pos: [250, 100], rotation: 0, roof_tilt: 35, sill_height: 180, entity: cover.studio_blind}
+```
+
+Editor: roof pitch, bottom height and blind or contact in the furniture window.
+
+### Background image
+
+A scanned plan or a photo drawn under everything else. It is the `background` layer, locked by default in the editor
+(clicks go through to the rooms). The same keys are used at the root (plan without floors) and in `floors[].background`.
+
+| Key | Type | Values | Default | Description |
+|---|---|---|---|---|
+| `background.image` | string | `/local/….png` (`jpg`, `jpeg`, `webp`, `avif`, `svg`) or `/api/image/serve/<id>/original` | — | Image **of the same site only**. `http(s)://`, `data:`, `blob:` and other sites are refused. Without a valid image or a `width`, the whole `background` is removed |
+| `background.pos` | `[x, y]` | | `[0, 0]` | Top-left corner (cm) |
+| `background.width` | number (cm) | > 0 | required | Width of the image on the plan |
+| `background.height` | number (cm) | > 0 | keeps the image ratio | Height; leave it out to keep the proportions |
+| `background.rotation` | number (°) | 0–360 | `0` | Clockwise rotation |
+| `background.opacity` | number | 0–1 | `0.5` | Opacity |
+| `background.room_opacity` | number | 0–1 | `0.6` | Opacity of the room floors while the image is drawn: the image shows through the rooms, the temperature tint stays. `1` = opaque floors (before 0.3.0). *New in 0.3.0*. |
+| `background.show` | enum | `editor` `always` | `editor` | `editor`: the image is drawn while editing only, and not even loaded in the view. `always`: also in the view (unless the layer is hidden) |
+
+```yaml
+floors:
+  - id: ground
+    background:
+      image: /local/plans/ground.png
+      pos: [-40, -40]
+      width: 620
+      opacity: 0.6
+      show: always
+```
+
+> **Privacy.** Everything in `/local` (the `www` folder) and `/api/image/serve` is readable **without signing in** by anyone
+> who can reach your Home Assistant, if it is exposed on the Internet. Do not put there a plan you do not want to make public.
+
+Editor: *Layers › Background image*: path with preview, opacity, position, width, rotation, *Also show in view mode*,
+lock, *Upload an image* (administrators), *Calibrate* (two points and their real distance), *Align with a wall*, *Remove*.
+Floors are managed from the toolbar *Floors* button (*More › Manage floors* on phones). Every change can be undone.
 
 ## Rooms and sub-areas
 
@@ -434,13 +548,13 @@ halo, animation and card.
 | `color` | colour | | HA active state colour (`--state-active-color`, else yellow) | Colour when active |
 | `light_color` | bool | | guessed from `color` | The colour is light: the icon is drawn dark when active |
 | `halo` | number (cm) / bool | | — | Light halo radius while active; `true` = 130 |
-| `room` | string / `false` | a room `name` | the room it sits in (with the ambience light) | Clip the halo to this room and the rooms open onto it (shared edge with no wall or opening); `false` = free halo. New in 0.2.1 |
+| `room` | string / `false` | a room `name` | the room it sits in (with the ambience light) | Clip the halo to this room and the rooms open onto it (shared edge with no wall or opening); `false` = free halo. *New in 0.2.1*. |
 | `alert` | bool | | `false` | Alert badge: uses `animations.alert` (pulse) when active |
 | `active` | entity | | `entity` | Entity that defines “active” |
 | `active_attribute` | attribute | | — | Use this attribute of the active entity instead of its state |
 | `threshold` | number | | — | Active when the active value is above this number. Without it: active for `on`, `open`, `opening`, `closing`, `playing`, `heating`, `cooling`, `cleaning`, `detected`, `home` |
 | `value` | entity | | — | Numeric value shown in the badge |
-| `attribute` | attribute | | — | Show this attribute of `entity` as the value (wins over `value`) |
+| `attribute` | attribute | | — | Show this attribute of `entity` as the value (wins over `value`)A thermostat (`climate.*`) with neither `attribute` nor `value` shows its target temperature (or its low – high range). *New in 0.3.0*. |
 | `unit` | string | | entity unit | Unit after the value (written as is, e.g. `" °C"`) |
 | `decimals` | number | 0–6 | `0` (`attribute`: 1) | Decimals of `value`, or of a numeric `attribute` |
 | `tap` | enum | `card` `more_info` `none` | `card` with a `card`, else more-info | See [Cards](#cards) |
@@ -547,7 +661,7 @@ Top-view symbols. Plain furniture never catches clicks in the view; furniture wi
 | `type` | enum | see the catalogue below, or `custom` | required | Symbol. An unknown type is drawn as a rectangle |
 | `shape` | list | at most 40 shapes | — | `custom` only: the drawing, see below |
 | `pos` | `[x, y]` | | `[0, 0]` | Centre |
-| `size` | `[width, depth]` / number | 5–5000 each (the *Create furniture* workshop: up to 2000) | catalogue size | Size before rotation; a single number = a square |
+| `size` | `[width, depth]` / number | 5–5000 each | catalogue size | Size before rotation; a single number = a square |
 | `rotation` | number (°) | | `0` | Clockwise rotation |
 | `mirror` | bool | | `false` | Mirrored (corner sofa, bath…) |
 | `name` | string | | type name | Tooltip; for `area`, the label drawn on the plan |
@@ -556,6 +670,7 @@ Top-view symbols. Plain furniture never catches clicks in the view; furniture wi
 | `hidden` | bool | | `false` | Hidden in the view |
 | `level` | number | | `0` (`-1` for `rug` and `area`) | Order inside the Furniture layer |
 | `group` | string | group `id` | — | Editor group |
+| `floor`, `roof_tilt`, `sill_height` | | | | `stairs` and `skylight`: see [Floors](#floors-and-background-image) |
 | `entity`, `value`, `active`, `active_attribute`, `threshold`, `attribute`, `unit`, `decimals`, `color`, `tap`, `protected`, `confirm`, `card`, `animation` | | | | See [Connected furniture](#connected-furniture) |
 
 ```yaml
@@ -624,13 +739,14 @@ furniture:
 | Shapes and areas | `area` | Named area | 300 × 200 | level −1 |
 | Shapes and areas | `rect` | Rectangle | 100 × 60 |  |
 | Shapes and areas | `circle` | Circle | 60 × 60 | round |
-| Shapes and areas | `stairs` | Stairs | 90 × 280 |  |
+| Shapes and areas | `stairs` | Stairs | 90 × 280 | `floor`: the floor they lead to |
+| Shapes and areas | `skylight` | Roof window | 78 × 118 | `roof_tilt`, `sill_height`, see [Roof window](#roof-window) |
 | Outdoor | `car` | Car | 178 × 406 | colour `#43a047` |
 | Outdoor | `bike` | Bike | 60 × 180 |  |
 | Outdoor | `tree` | Tree / shrub | 200 × 200 | round |
 | Outdoor | `pool` | Pool | 800 × 400 |  |
-| Outdoor | `pergola` | Pergola | 400 × 300 | louvres follow a linked `cover` (0.2.1) |
-| Outdoor | `shed` | Garden shed | 250 × 200 | two-sided roof (0.2.1) |
+| Outdoor | `pergola` | Pergola | 400 × 300 | posts and louvres; linked to a `cover`, the louvres narrow as they open (`current_tilt_position`, else `current_position`). *New in 0.2.1* |
+| Outdoor | `shed` | Garden shed | 250 × 200 | two-sided roof seen from above. *New in 0.2.1* |
 
 Rugs and named areas are drawn under the other furniture (`level: -1` by default). *Round* types have no mirror button.
 The *colour* is the default accent of connected furniture of that type.
@@ -683,11 +799,11 @@ badge, and a tap target that opens its card or more-info. Same keys and meaning 
 | Key | Type | Values | Default | Description |
 |---|---|---|---|---|
 | `entity` | entity | | — | Main entity: state, active look, on / off in its card |
-| `value` | entity | | — | Numeric value shown in a badge on the furniture (hidden below 24 px on screen) |
+| `value` | entity | | — | Numeric value shown in a badge on the furniture (hidden only when the piece is smaller than 24 px on screen both ways: a thin electrical panel, radiator or TV unit keeps its badge) |
 | `active` | entity | | `entity` | Entity that defines “active” |
 | `active_attribute` | attribute | | — | Attribute of the active entity |
 | `threshold` | number | | — | Active above this value (e.g. `50` W for a charger) |
-| `attribute` | attribute | | — | Show this attribute of `entity` as the value |
+| `attribute` | attribute | | — | Show this attribute of `entity` as the valueA thermostat (`climate.*`) with neither `attribute` nor `value` shows its target temperature (or its low – high range). *New in 0.3.0*. |
 | `unit` | string | | entity unit | Unit of the value |
 | `decimals` | number | 0–6 | `0` | Decimals of the value |
 | `color` | colour | `#rgb`…`#rrggbbaa`, CSS name, `var(--…)` | per type, else theme primary | Accent colour (see the catalogue) |
@@ -749,7 +865,6 @@ rows show values (no toggles, no *Activate* button). The services a card can cal
 close a cover or a valve), [lock](#widget-lock) (lock / unlock / open) and [thermostat](#widget-thermostat)
 (`climate.set_temperature`) widgets. Sensitive ones (unlock, open a garage door…) always ask for confirmation, see
 [Security](#security).
-`card.more_info` also accepts `none` (same as `false`).
 
 ```yaml
 badges:
@@ -842,7 +957,7 @@ panels:
 
 Editor: *Add › Widgets*, or *Add widget* in a panel or a card; click the widget, then *Edit* in its floating toolbar: the
 edit dialog shows the widget itself as its preview (← or Esc goes back to the room or the card it belongs to).
-The editor also offers 65 ready-made widgets built on these types: see [Widgets › Ready-made widgets](Widgets#ready-made-widgets).
+The editor also offers about 65 ready-made widgets built on these types, by category (*Add › Widgets*).
 
 ### Widget: tariff
 
@@ -1169,12 +1284,13 @@ the drawing.
 |---|---|---|---|---|
 | `layers.drawing_order` | list | `rooms` `sub_areas` `halos` `furniture` `fences` `walls` `openings` | that order | Drawing layers, bottom → top; missing ones follow in default order |
 | `layers.overlay_order` | list | `room_labels` `area_labels` `badges` `texts` | that order | Layers above the drawing, bottom → top |
-| `layers.hidden` | list | any layer | `[]` | Hidden in the view (drawn at 25 % and not clickable in the editor) |
-| `layers.locked` | list | any layer | `[]` | Not selectable in the editor (clicks go through); no effect in the view |
+| `layers.hidden` | list | any layer, and `background` | `[]` | Hidden in the view (drawn at 25 % and not clickable in the editor) |
+| `layers.locked` | list | any layer, and `background` | `[]` | Not selectable in the editor (clicks go through); no effect in the view |
 | `layers.view_button` | bool | | `false` | *Layers* button next to the zoom buttons: each viewer hides layers for himself (kept in the browser) |
 | `hidden` (on an element) | bool | | `false` | This element is hidden in the view |
 | `level` (on an element) | number | | `0` | Order inside its layer, higher = on top (`rug`, `area`: `-1`) |
 
+`background` is the [background image](#background-image): under every other layer, outside the drawing order.
 `area_labels` holds the labels of named areas and sub-areas; `badges` the device badges; `room_labels` the room labels.
 
 ```yaml
@@ -1222,7 +1338,7 @@ Reusable elements saved by the editor and offered again in *Add › My templates
 | Key | Type | Values | Default | Description |
 |---|---|---|---|---|
 | `name` | string | | — | Template name |
-| `id` | string | | — | Short identifier written by the workshops (*Create a widget*, *Create an opening*, *Create furniture*) |
+| `id` | string | | — | Short identifier written by the editor: by the workshops (*Create a widget*, *Create an opening*, *Create furniture*), and for a widget template when its first copy is placed ([linked copies](#widget-library)). A template without `id` keeps working as it is |
 | `kind` | enum | `badge` `opening` `furniture` `widget` | — | What `item` is |
 | `icon` | icon | | — | Icon in the catalogue |
 | `description` | string | | — | Subtitle in the catalogue |
@@ -1286,7 +1402,22 @@ templates:
 Editor: select an element › *Template* (*Save as template*); a card › *Save card as template*; *Add a widget › Create a
 widget*, *Add › Create an opening* or *Create furniture* › *Save to My templates*; reuse from *Add › My templates*.
 
+### Widget library
+
+*New in 0.3.0*. One window for all widget templates: *Add › Widgets › Widget library*, *Library* in *Add a widget*, or the pencil on
+a widget that is a copy of a template. It offers a search, a real preview at PC panel or phone size, the widget's own
+settings and, under each entity field, *Ask each time it is placed* (`ask`). *Place left* / *Place right* add a copy to
+the home or a room panel. *New template*, *Duplicate*, *Delete* (the copies are detached, nothing breaks). Undo works
+inside the window. It is a real modal dialog: Esc closes it, focus stays inside and is given back.
+
+**Linked copies.** A widget placed from a template keeps its `id` in `template`. Its window shows *Copy of the “…”
+template* with *Update* (applies the template, keeps the copy's own “ask” entities), *Open* and *Detach* (removes the
+key). *Update the N copies* in the library does the same for every copy of the plan, after a confirmation, in one undo
+step. A widget type unknown to this version is shown as such and kept as is.
+
 ### Share format
+
+*New in 0.3.0*.
 
 *Share* (floating bar of a selected widget, badge, opening or furniture; *Share* in the widget library; *Share…* in
 *Export / import the plan*) writes templates in a separate, readable format. Nothing is sent anywhere: copy the text or
@@ -1326,7 +1457,7 @@ single object is placed with a click). The plan itself is never replaced. Every 
 Same safety as a plan import: 2 MB of text (1 MB once decompressed), 200 elements, `__proto__` removed, the card's own
 validation (colours, icons, numbers), unknown keys dropped, new template ids.
 
-**Missing entities**: *Clean up the plan* shows *Missing entities (N)* when entities of the plan no longer exist in
+**Missing entities** (*New in 0.3.0*): *Clean up the plan* shows *Missing entities (N)* when entities of the plan no longer exist in
 Home Assistant: where each one is used (rooms, buttons, badges, openings, furniture, cards, widgets, chips, ambience,
 templates) and *Choose…* to replace it everywhere, in one undo step.
 
@@ -1476,7 +1607,7 @@ redrawn only when the sun (to the degree), a shutter, the moon phase or a lamp c
 | `light.sky_kelvin` | `auto` / number | `1800` to `10000` | `auto` | Sky light color as a color temperature (black body); `auto` = the default slightly warm white |
 | `light.sun_kelvin` | `auto` / number | `1800` to `10000` | `auto` | Sun patch color (the bounced glow is a little warmer); `auto` = the default, golden near sunset |
 | `light.moon` | boolean / entity | `true`, `false` or a `sensor.*` | `true` | At night, a cool light through the same windows. The moon's direction is computed by the card from the Home Assistant latitude / longitude and the time: a faint cool patch behind the windows that see it, only the night-sky glow through the others (and when the moon is down). Phase from a moon phase sensor (Moon integration, `sensor.moon_phase` used if present), else computed; stronger near full moon. Without coordinates, a glow straight through each window |
-| `light.doors` | enum | `open` `closed` | `open` | Daylight of a lit room also reaches the next room through an inside door that is open (its `contact` on / open) or an interior glass wall (a `window`, or a `glazed` door, between two indoor rooms): a fainter light over the whole next room and a glow near the opening, one step only (not passed on further), lamps not included. `closed` = an inside door without a sensor counts as closed |
+| `light.doors` | enum | `open` `closed` | `open` | Daylight of a lit room also reaches the next room through an inside door that is open (its `contact` on / open) or an interior glass wall (a `window`, or a `glazed` door, between two indoor rooms, without `outside`: with it, it counts as an outside window only): a fainter light over the whole next room and a glow near the opening, one step only (not passed on further), lamps not included. `closed` = an inside door without a sensor counts as closed |
 | `light.lamps` | boolean | | `true` | Halos of `light.*` badges with `halo` take the lamp color (`rgb_color`, else `hs_color`, else `color_temp_kelvin`) and brightness, blend (screen) where they overlap, and stay inside the lamp's room (`room`, else the room it is in) |
 
 ```yaml
@@ -1641,7 +1772,7 @@ How the card reacts to touch. Without these keys it behaves as before. Never app
 |---|---|---|---|---|
 | `interaction.room_tap` | enum | `room_view` `more_info` `none` | `room_view` | Tapping a room: room view; more-info of its `tap` entity (else `temperature`); nothing. A room with `zoom: false` keeps its own behaviour |
 | `interaction.lock_view` | bool | | `false` | No panning nor wheel / pinch zoom, zoom buttons hidden; taps still work |
-| `interaction.zoom_buttons` | `auto` / `map` / `header` / `hidden` | | `auto` | Zoom buttons on the map, in the header (off the map) or hidden (pinch and room taps still work, unlike `lock_view`); `auto` = header on a phone, map otherwise. Always on the map in the editor. New in 0.2.1 |
+| `interaction.zoom_buttons` | `auto` / `map` / `header` / `hidden` | | `auto` | Zoom buttons on the map, in the header (off the map) or hidden (pinch and room taps still work); `auto` = header on a phone, map otherwise; in the editor: never hidden, header on a phone unless `map`. *New in 0.2.1*; in the editor on a phone the buttons move to the header too (*New in 0.3.0*). |
 | `interaction.reset_after` | number (s) | 0–86400 (editor: step 10) | `0` | Back to the whole plan after this many seconds without interaction (room view, zoom, cards closed, paused replay back to live); `0` = never |
 
 ```yaml
@@ -1682,7 +1813,7 @@ A global limit on motion. The system “reduce motion” setting is always respe
 | Key | Type | Values | Default | Description |
 |---|---|---|---|---|
 | `animation_level` | enum | `full` `reduced` `none` | `full` | `full`: every animation; `reduced`: nothing loops (pulses, waves, weather, flows), short transitions; `none`: no animation nor transition. Replay and showcase follow it |
-| `effects` | enum | `auto` `full` `light` | `auto` | `light`: window light without blur, still clouds and fog; `auto`: `light` on a touch screen (`pointer: coarse`), `full` otherwise |
+| `effects` | enum | `auto` `full` `light` | `auto` | `light`: window light without blur, still clouds and fog; `auto`: `light` on a touch screen (`pointer: coarse`), `full` otherwise. *New in 0.3.0*. |
 
 How they combine: `animation_level` (and the system setting) decides **whether** things move; `effects` decides **how costly** what is shown may be. `reduced` + `full` = frozen loops, blurred light; `full` + `light` = moving flows and rain, still clouds, light without blur.
 
@@ -1709,7 +1840,7 @@ language: en
 ```
 
 Editor: none (the demo has no editor). The card picker offers **Maquette — demo** (`custom:maquette-card-demo`), and *Add
-dashboard* the **Maquette — demo** strategy. The demo also turns on `replay` and `showcase`.
+dashboard* the **Maquette — demo** strategy.
 
 ## Preserved Home Assistant keys
 
@@ -1759,7 +1890,7 @@ view) and widgets (switches and *Activate* of their rows, thermostat −/+, cove
 door, a gate or a heater driven by a `switch`. `confirm: false` never removes the confirmation of a sensitive service.
 `protected: true` (badges, openings, furniture) keeps the device from being turned off from the plan.
 
-**Switches: the editor asks.** A `switch` can drive a gate, a garage door or a door strike, but it stays a safe service
+**Switches: the editor asks** (*New in 0.3.0*). A `switch` can drive a gate, a garage door or a door strike, but it stays a safe service
 on the plan. When you give a badge, a piece of furniture, an opening, a room button or a widget a `switch.*` entity, the
 editor writes `confirm` at once and asks in a notification: *Confirm every tap on “…”?* **Yes** / **No**. *Yes* is
 preselected when the switch looks like an access: an access word (`porte`, `portail`, `portillon`, `garage`,
@@ -1778,11 +1909,19 @@ Limits: 2 MB of text, 200,000 values, 40 levels of nesting, 5,000 items per list
 types; `__proto__`, `constructor` and `prototype` keys are dropped. Drafts and copies kept in the browser are read back the
 same way.
 
-**Saving a plan with invalid items.** The editor only sees what the card accepted. Before saving, if the card's
+**Saving a plan with invalid items** (*New in 0.3.0*). The editor only sees what the card accepted. Before saving, if the card's
 configuration in the dashboard holds items or values the card ignores (no valid coordinates, a value out of its list,
 an unknown key…), the editor lists them (what, where, why) and asks: **Remove them** (the plan is saved as drawn),
 **Keep them as they are** (copied unchanged from the dashboard, still ignored on display) or *Cancel*. The choice holds
 for the rest of the editing session. An item you changed or deleted in the editor is saved as drawn.
+
+**Saved versions** (*New in 0.3.0*). The last 5 saved versions of the plan and the last 3 plans from before a *Clean up the plan*
+are stored in your Home Assistant user data (`frontend/set_user_data`, key `maquette-versions:<id>`, no server-side
+integration), not only in the browser: they follow your account on every device, and each user has their own history
+(*Versions of this account* in the editor). Nothing is sent anywhere but your Home Assistant. The browser copy stays as
+a fallback (older Home Assistant, error); versions already kept in a browser are merged into your account the first time
+the editor opens, without duplicates. In Home Assistant the list is compressed and limited to 1 MB per card; beyond
+that the oldest entries go first, never the latest version.
 
 **What is never drawn as code.** Texts, names and HA states are escaped; numbers, enumerated values, colours, icons and links
 are checked (see [Conventions](#conventions)); every piece of HTML the card or the editor builds goes through a filter
@@ -1819,6 +1958,7 @@ Every public key, alphabetically, with the sections that document it.
 | `avatar` | [People](#people) |
 | `average` | [Widgets](#widgets), [Widget: climate](#widget-climate) |
 | `away` | [People](#people) |
+| `background` | [Card root](#card-root), [Background image](#background-image), [Layers](#layers) |
 | `badge` | [Animations](#animations) |
 | `badge_style` | [Card root](#card-root), [Badge style](#badge-style) |
 | `badges` | [Card root](#card-root), [Device badges](#device-badges), [Energy flows](#energy-flows) |
@@ -1840,6 +1980,7 @@ Every public key, alphabetically, with the sections that document it.
 | `day` | [Widget: periods](#widget-periods) |
 | `day_night` | [Day and night](#day-and-night), [Ambience](#ambience) |
 | `decimals` | [Summary chips](#summary-chips), [Widgets](#widgets), [Widget: gauge](#widget-gauge), [Widget: tile](#widget-tile), [Widget: periods](#widget-periods), [Device badges](#device-badges), [Texts and info boxes](#texts-and-info-boxes), [Connected furniture](#connected-furniture) |
+| `default_floor` | [Card root](#card-root), [Floors](#floors-and-background-image) |
 | `demo` | [Card root](#card-root), [Demo](#demo) |
 | `description` | [Templates](#templates) |
 | `direction` | [Weather](#weather) |
@@ -1854,6 +1995,9 @@ Every public key, alphabetically, with the sections that document it.
 | `entity` | [Summary chips](#summary-chips), [Widgets](#widgets), [Widget: gauge](#widget-gauge), [Widget: tile](#widget-tile), [Widget: cover](#widget-cover), [Widget: lock](#widget-lock), [Widget: thermostat](#widget-thermostat), [Openings](#openings), [Device badges](#device-badges), [Texts and info boxes](#texts-and-info-boxes), [Connected furniture](#connected-furniture), [Weather](#weather), [People](#people), [Full-plan alerts](#full-plan-alerts) |
 | `factor` | [Widget: periods](#widget-periods) |
 | `fences` | [Card root](#card-root), [Fences](#fences) |
+| `floor` | [Floors](#floors-and-background-image), [Furniture](#furniture) |
+| `floor_selector` | [Card root](#card-root), [Floors](#floors-and-background-image) |
+| `floors` | [Card root](#card-root), [Floors](#floors-and-background-image) |
 | `full_page` | [Global settings](#global-settings) |
 | `furniture` | [Card root](#card-root), [Furniture](#furniture), [Animations](#animations) |
 | `glazed` | [Openings](#openings) |
@@ -1864,7 +2008,7 @@ Every public key, alphabetically, with the sections that document it.
 | `h_max` | [Widgets](#widgets), [Widget: climate](#widget-climate) |
 | `h_min` | [Widgets](#widgets), [Widget: climate](#widget-climate) |
 | `halo` | [Device badges](#device-badges) |
-| `height` | [Openings](#openings) |
+| `height` | [Openings](#openings), [Background image](#background-image) |
 | `hidden` | [Rooms and sub-areas](#rooms-and-sub-areas), [Layers](#layers), [Openings](#openings), [Device badges](#device-badges), [Texts and info boxes](#texts-and-info-boxes), [Furniture](#furniture) |
 | `hide_if` | [Summary chips](#summary-chips) |
 | `history` | [Widgets](#widgets), [Widget: tile](#widget-tile) |
@@ -1872,8 +2016,9 @@ Every public key, alphabetically, with the sections that document it.
 | `hours` | [Replay](#replay) |
 | `humidity` | [Rooms and sub-areas](#rooms-and-sub-areas), [Global settings](#global-settings) |
 | `humidity_attribute` | [Rooms and sub-areas](#rooms-and-sub-areas) |
-| `icon` | [Summary chips](#summary-chips), [Rooms and sub-areas](#rooms-and-sub-areas), [Widgets](#widgets), [Device badges](#device-badges), [Texts and info boxes](#texts-and-info-boxes), [Templates](#templates), [Full-plan alerts](#full-plan-alerts) |
-| `id` | [Card root](#card-root), [Groups](#groups), [Templates](#templates) |
+| `icon` | [Summary chips](#summary-chips), [Rooms and sub-areas](#rooms-and-sub-areas), [Widgets](#widgets), [Device badges](#device-badges), [Texts and info boxes](#texts-and-info-boxes), [Templates](#templates), [Full-plan alerts](#full-plan-alerts), [Floors](#floors-and-background-image) |
+| `id` | [Card root](#card-root), [Groups](#groups), [Templates](#templates), [Floors](#floors-and-background-image) |
+| `image` | [Background image](#background-image) |
 | `inactive` | [Badge style](#badge-style) |
 | `info` | [Texts and info boxes](#texts-and-info-boxes) |
 | `intensity` | [Animations](#animations), [Ambience](#ambience), [Day and night](#day-and-night), [Weather](#weather) |
@@ -1894,6 +2039,7 @@ Every public key, alphabetically, with the sections that document it.
 | `light` | [Animations](#animations), [Light](#light) |
 | `light_color` | [Device badges](#device-badges) |
 | `lock_view` | [Interaction](#interaction) |
+| `zoom_buttons` | [Interaction](#interaction) |
 | `locked` | [Layers](#layers), [Conventions](#conventions) (on an element) |
 | `margin` | [Global settings](#global-settings) |
 | `marker` | [Day and night](#day-and-night) |
@@ -1903,10 +2049,11 @@ Every public key, alphabetically, with the sections that document it.
 | `month` | [Widget: periods](#widget-periods) |
 | `moon` | [Light](#light) |
 | `more_info` | [Cards](#cards) |
-| `name` | [Summary chips](#summary-chips), [Rooms and sub-areas](#rooms-and-sub-areas), [Widgets](#widgets), [Widget: periods](#widget-periods), [Openings](#openings), [Device badges](#device-badges), [Texts and info boxes](#texts-and-info-boxes), [Furniture](#furniture), [Groups](#groups), [Templates](#templates), [Full-plan alerts](#full-plan-alerts), [Global settings](#global-settings) |
+| `name` | [Summary chips](#summary-chips), [Rooms and sub-areas](#rooms-and-sub-areas), [Widgets](#widgets), [Widget: periods](#widget-periods), [Openings](#openings), [Device badges](#device-badges), [Texts and info boxes](#texts-and-info-boxes), [Furniture](#furniture), [Groups](#groups), [Templates](#templates), [Full-plan alerts](#full-plan-alerts), [Global settings](#global-settings), [Floors](#floors-and-background-image) |
 | `new_line` | [Summary chips](#summary-chips) |
 | `north` | [Ambience](#ambience) |
 | `note` | [Widgets](#widgets), [Widget: periods](#widget-periods) |
+| `opacity` | [Background image](#background-image) |
 | `opening` | [Animations](#animations) |
 | `openings` | [Card root](#card-root), [Openings](#openings) |
 | `outside` | [Rooms and sub-areas](#rooms-and-sub-areas), [Widgets](#widgets), [Widget: climate](#widget-climate), [Openings](#openings) |
@@ -1915,7 +2062,7 @@ Every public key, alphabetically, with the sections that document it.
 | `overhang_height` | [Openings](#openings) |
 | `overlay_order` | [Layers](#layers) |
 | `palette` | [Card root](#card-root) |
-| `panels` | [Rooms and sub-areas](#rooms-and-sub-areas), [Panels](#panels), [Card root](#card-root), [Wall tablet](#wall-tablet) |
+| `panels` | [Rooms and sub-areas](#rooms-and-sub-areas), [Panels](#panels), [Card root](#card-root), [Wall tablet](#wall-tablet), [Floors](#floors-and-background-image) |
 | `people` | [People](#people), [Ambience](#ambience) |
 | `period` | [Widgets](#widgets), [Widget: tariff](#widget-tariff) |
 | `periods` | [Widgets](#widgets), [Widget: periods](#widget-periods) |
@@ -1923,7 +2070,7 @@ Every public key, alphabetically, with the sections that document it.
 | `plugged` | [Widgets](#widgets), [Widget: ev](#widget-ev) |
 | `points` | [Custom furniture](#custom-furniture) |
 | `poly` | [Rooms and sub-areas](#rooms-and-sub-areas) |
-| `pos` | [Device badges](#device-badges), [Texts and info boxes](#texts-and-info-boxes), [Furniture](#furniture), [Showcase](#showcase) |
+| `pos` | [Device badges](#device-badges), [Texts and info boxes](#texts-and-info-boxes), [Furniture](#furniture), [Showcase](#showcase), [Background image](#background-image) |
 | `power` | [Widgets](#widgets), [Widget: ev](#widget-ev) |
 | `presence` | [Summary chips](#summary-chips), [Full-plan alerts](#full-plan-alerts), [Global settings](#global-settings) |
 | `price` | [Widgets](#widgets), [Widget: tariff](#widget-tariff) |
@@ -1933,18 +2080,20 @@ Every public key, alphabetically, with the sections that document it.
 | `replay` | [Card root](#card-root), [Replay](#replay) |
 | `reset_after` | [Interaction](#interaction) |
 | `right` | [Rooms and sub-areas](#rooms-and-sub-areas), [Panels](#panels) |
+| `roof_tilt` | [Roof window](#roof-window) |
 | `room` | [Device badges](#device-badges) |
 | `room_labels` | [Global settings](#global-settings) |
 | `room_tap` | [Interaction](#interaction) |
 | `rooms` | [Card root](#card-root), [Rooms and sub-areas](#rooms-and-sub-areas), [Widgets](#widgets), [Widget: climate](#widget-climate) |
-| `rotation` | [Furniture](#furniture) |
+| `rotation` | [Furniture](#furniture), [Background image](#background-image) |
 | `rows` | [Widgets](#widgets) |
 | `seg` | [Openings](#openings) |
 | `session_cost` | [Widgets](#widgets), [Widget: ev](#widget-ev) |
-| `severity` (`green`, `yellow`, `red`) | [Widgets](#widgets), [Widget: gauge](#widget-gauge) |
+| `severity` | [Widgets](#widgets), [Widget: gauge](#widget-gauge) |
 | `session_kwh` | [Widgets](#widgets), [Widget: ev](#widget-ev) |
 | `shape` | [Animations](#animations), [Furniture](#furniture) |
-| `show` | [Summary chips](#summary-chips) |
+| `short` | [Floors](#floors-and-background-image) |
+| `show` | [Summary chips](#summary-chips), [Background image](#background-image) |
 | `show_furniture` | [Global settings](#global-settings) |
 | `showcase` | [Card root](#card-root), [Showcase](#showcase) |
 | `shutter` | [Openings](#openings), [Animations](#animations) |
@@ -1952,6 +2101,7 @@ Every public key, alphabetically, with the sections that document it.
 | `shutter_only` | [Openings](#openings) |
 | `sill` | [Openings](#openings) |
 | `slats` | [Openings](#openings) |
+| `sill_height` | [Roof window](#roof-window) |
 | `size` | [Texts and info boxes](#texts-and-info-boxes), [Furniture](#furniture), [Badge style](#badge-style) |
 | `source` | [Widget: periods](#widget-periods), [Energy flows](#energy-flows) |
 | `spacing` | [Widgets](#widgets), [Widget: divider](#widget-divider) |
@@ -1995,7 +2145,7 @@ Every public key, alphabetically, with the sections that document it.
 | `week` | [Widget: periods](#widget-periods) |
 | `when_away` | [Full-plan alerts](#full-plan-alerts) |
 | `widgets` | [Cards](#cards) |
-| `width` | [Showcase](#showcase) |
+| `width` | [Showcase](#showcase), [Background image](#background-image) |
 | `x` | [Custom furniture](#custom-furniture) |
 | `y` | [Custom furniture](#custom-furniture) |
 | `year` | [Widget: periods](#widget-periods) |
@@ -2015,7 +2165,7 @@ Every enumerated value, by key.
 | `<widget>.type` | `tariff` `ev` `gauge` `tile` `entities` `periods` `divider` `cover` `lock` `thermostat` `climate` |
 | `alerts[].level` | `critical` `warning` `info` |
 | `alerts[].type` | `openings` |
-| `ambience.energy.source`<br>`furniture[].type`<br>`templates[].type` | `sofa` `corner_sofa` `armchair` `coffee_table` `tv_unit` `shelf` `rug` `plant` `fireplace` `square_table` `rect_table` `round_table` `chair` `counter` `sink` `hob` `fridge` `washing_machine` `dishwasher` `single_bed` `double_bed` `crib` `nightstand` `wardrobe` `dresser` `desk` `shower` `bathtub` `washbasin` `toilet` `boiler` `water_heater` `radiator` `electrical_panel` `router` `ev_charger` `heat_pump` `car` `bike` `tree` `pool` `area` `rect` `circle` `stairs` `custom` |
+| `ambience.energy.source`<br>`furniture[].type`<br>`templates[].type` | `sofa` `corner_sofa` `armchair` `coffee_table` `tv_unit` `shelf` `rug` `plant` `fireplace` `square_table` `rect_table` `round_table` `chair` `counter` `sink` `hob` `fridge` `washing_machine` `dishwasher` `single_bed` `double_bed` `crib` `nightstand` `wardrobe` `dresser` `desk` `shower` `bathtub` `washbasin` `toilet` `boiler` `water_heater` `radiator` `electrical_panel` `router` `ev_charger` `heat_pump` `car` `bike` `tree` `pool` `pergola` `shed` `area` `rect` `circle` `stairs` `skylight` `custom` |
 | `ambience.intensity` | `subtle` `normal` `strong` |
 | `ambience.people.at_home`<br>`ambience.people.persons.<person>.at_home` | `grouped` `hidden` |
 | `ambience.people.avatar`<br>`ambience.people.persons.<person>.avatar` | `picture` `initials` |
@@ -2030,6 +2180,8 @@ Every enumerated value, by key.
 | `badge_style.values` | `always` `hover` `never` |
 | `badges[].tap`<br>`furniture[].tap`<br>`openings[].tap` | `card` `more_info` `none` |
 | `effects` | `auto` `full` `light` |
+| `floor_selector` | `elevator` `tabs` |
+| `floors[].background.show`<br>`background.show` | `editor` `always` |
 | `furniture[].shape[].kind`<br>`templates[].item.shape[].kind` | `rect` `rounded_rect` `ellipse` `line` `polygon` |
 | `furniture[].shape[].style`<br>`templates[].item.shape[].style` | `filled` `outline` `dashed` |
 | `interaction.room_tap` | `room_view` `more_info` `none` |
@@ -2043,9 +2195,6 @@ Every enumerated value, by key.
 | `templates[].kind` | `widget` `furniture` `badge` `opening` |
 | `templates[].category` | `living` `dining` `kitchen` `bedroom` `bathroom` `utility` `shapes` `outdoor` |
 | `texts[].style` | `subtle` |
-
-The same enumerations apply inside templates: `templates[].item` (badge, opening, furniture or widget keys) and
-`templates[].items[]` (widgets), and inside a `card` written as a plain list of widgets.
 
 Not translated, but restricted by the card:
 

@@ -84,9 +84,11 @@ prêts à l'emploi (jauge de CO₂, fuites d'eau, serrure, production solaire…
 
 ## 7. Enregistrer
 
-**Enregistrer** (Ctrl+S) écrit le plan dans la configuration du tableau de bord, comme n'importe quelle carte. Un point
-sur le bouton signale des modifications non enregistrées ; un brouillon est aussi gardé dans le navigateur. **Quitter**
-ferme l'éditeur.
+**Appliquer** (Ctrl+S) écrit le plan dans la configuration du tableau de bord, comme n'importe quelle carte, et garde
+l'éditeur ouvert ; **Enregistrer** l'écrit et quitte l'éditeur. Un point sur **Enregistrer** signale des modifications non
+enregistrées ; un brouillon est aussi gardé dans le navigateur. **Quitter** ferme l'éditeur (en demandant d'abord s'il
+reste des modifications non enregistrées). *Nouveau en 0.3.0 :* avant l'enregistrement, les éléments que la carte ignore
+(sans coordonnées valides, valeurs invalides) sont listés, et vous choisissez de les retirer ou de les garder.
 
 ## Ce que l'éditeur a écrit
 

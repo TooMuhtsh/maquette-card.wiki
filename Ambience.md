@@ -8,7 +8,7 @@ badges, never in the editor (except as a live preview while the *Ambience and an
 
 - [Turning it on](#turning-it-on) · [Intensity and north](#intensity-and-north)
 - [Day and night](#day-and-night) · [Light](Light) · [Weather](#weather) · [Traces](#traces) · [Energy flows](#energy-flows) · [People](#people)
-- [Animations](#animations) · [Animation level](#animation-level)
+- [Animations](#animations) · [Animation level](#animation-level) · [Effects](#effects)
 
 ![Day to night, lights turning on](images/day-night.gif)
 
@@ -62,7 +62,7 @@ ambience:
   [outdoor rooms](Drawing-the-plan#outdoor-areas).
 - **Sunlight**: while the sun is up, outdoor rooms get a light gradient coming from the sun's side (azimuth + `north`),
   warm orange when the sun is low, pale yellow higher up.
-- Refreshed every 30 seconds, with slow transitions.
+- Refreshed every 30 seconds. Dawn and dusk fades take 40 seconds, in small regular steps (at most two per second). *New in 0.3.0*: before, a continuous transition was repainted on every frame.
 - Indoors, the sun, the sky and the moon are drawn by the [light](Light).
 
 ![Night on the demo apartment: the moon, at its computed position, shines through the bathroom window](images/night-pc-dark.png)
@@ -92,6 +92,7 @@ ambience:
   the wind and fade at night.
 - *New in 0.2.0*: `cloud_coverage` also grades the direct sun of the [light](Light); clouds, fog and rain are painted on
   outdoor rooms only, never over indoor rooms.
+- *New in 0.3.0*: rain, downpour, snow, hail and wind slide with a CSS animation instead of SMIL (same direction, distance and speed). It runs without repainting the plan, so rain or snow costs about as much as no weather.
 - **Direction**: `direction` in degrees (default 135: from top left to bottom right), or `wind` to follow the real wind
   (`wind_bearing` + `north`, above 3 km/h; `wind_speed` in km/h, m/s, mph or kn).
 - `intensity`: factor 0–2 on `ambience.intensity`.
@@ -135,7 +136,7 @@ ambience:
 | `badges` | `true` | `false`: flows to connected furniture only, not to badges |
 
 Targets are the furniture and badges whose `value`, `active` or `entity` is in **W, kW or MW**. One to four beads, from
-about nine seconds per lap at 5 W to under three seconds at 1 kW. With reduced animations only the path is drawn.
+about nine seconds per lap at 5 W to under three seconds at 1 kW. The beads move at 10 steps per second (*New in 0.3.0*: before, they were redrawn on every frame, same path and speed). With reduced animations only the path is drawn.
 
 ![Energy flows from the electrical panel](images/energy.gif)
 
@@ -192,7 +193,7 @@ badges:
 | `scroll` | Moving dashes (openings and shutters; a pulse elsewhere) |
 
 Settings: `color`, `duration` (seconds per cycle, 0.2–20), `intensity` (0.2–2). Animations pause while the card is off
-screen. [Replay and showcase](Replay-and-showcase#showcase) shows every type side by side.
+screen or the page is hidden (other tab, screen off), *new in 0.3.0*. [Replay and showcase](Replay-and-showcase#showcase) shows every type side by side.
 
 ## Animation level
 
@@ -206,3 +207,17 @@ animation_level: reduced   # full (default) | reduced | none
 - `none`: no animation and no transition at all.
 
 ⚙ *Settings › Interaction › Animations*. Replay and showcase follow it.
+
+## Effects
+
+*New in 0.3.0.* How much the moving and blurred parts cost, with `effects`:
+
+```yaml
+effects: auto   # auto (default) | full | light
+```
+
+- `full`: everything.
+- `light`: window light without blur (sun patches with sharp edges, a soft sky glow drawn with gradients only); clouds and fog stay still. Rain and snow keep their animation.
+- `auto`: `light` when the main pointer is a touch screen (phone, tablet), `full` otherwise. A wall tablet that should keep the full look: `effects: full`.
+
+Independent of `animation_level`: `reduced` / `none` and the system "reduce motion" setting still freeze every loop, whatever the effects. ⚙ *Settings › Interaction › Animations › Effects*.

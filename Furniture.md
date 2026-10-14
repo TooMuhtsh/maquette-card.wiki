@@ -2,7 +2,7 @@
 
 # Furniture
 
-Top-view symbols drawn under the walls, openings and badges: 47 in the catalogue, plus your own shapes. A piece of
+Top-view symbols drawn under the walls, openings and badges: 48 in the catalogue, plus your own shapes. A piece of
 furniture can stay a drawing, or become **connected** to a device: it lights up when the device is active, shows its
 power and opens its own card.
 
@@ -88,7 +88,8 @@ Default size in cm (width × depth). The colour is the default accent of a conne
 | Shapes and areas | `area` | Named area | 300 × 200 | dashed, its `name` drawn on the plan; level −1 |
 | | `rect` | Rectangle | 100 × 60 | |
 | | `circle` | Circle | 60 × 60 | round |
-| | `stairs` | Stairs | 90 × 280 | |
+| | `stairs` | Stairs | 90 × 280 | `floor` makes it lead to another floor, see [Floors](Floors) |
+| | `skylight` | Roof window | 78 × 118 | sun patch on the floor, see [Floors › Roof windows](Floors#roof-windows) |
 | Outdoor | `car` | Car | 178 × 406 | green `#43a047` |
 | | `bike` | Bike | 60 × 180 | |
 | | `tree` | Tree / shrub | 200 × 200 | round |
@@ -127,7 +128,7 @@ furniture:
 | At rest | Tinted with its colour (`color`, else the type colour, else the theme accent); `tint: false` = coloured only when active |
 | Active | Brighter tint and an accent outline; optional animation (`animation`, e.g. `{type: wave, shape: outline}`) |
 | Unavailable | Dashed outline |
-| `value` | A badge with the value (unit from HA, or `unit`, `decimals`); hidden while the piece is smaller than 24 px on screen |
+| `value` | A badge with the value (unit from HA, or `unit`, `decimals`); hidden only when the piece is smaller than 24 px both ways on screen (a thin piece such as a radiator or an electrical panel keeps it while it is longer than 24 px). On a thermostat (`climate`) without `attribute` or `value`, it shows the target temperature (*new in 0.3.0*) |
 | Tap | `tap: card` (default with a `card`), `more_info` (default with an entity or value), `none` |
 
 Only connected furniture is clickable in the view, through a centred target of at least 44 × 44 px; keyboard and screen

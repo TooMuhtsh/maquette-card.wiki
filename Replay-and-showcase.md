@@ -22,8 +22,9 @@ people, full-plan alerts and side panels.
 
 - **Timeline**: play / pause, a slider by the minute, the time (with "yesterday" or the date when needed) and the speed (×60,
   ×300, ×900, ×3600). Playback starts two hours before now.
+- With several floors, the replay covers the whole house: the marks of the floor on screen are solid, those of the other floors faded.
 - **Marks** on the slider: an opening opens (red), a light badge turns on (yellow), a person comes home (accent).
-- Live updates are ignored until you close the replay with ×. Opening the editor, changing the language, or
+- Live updates are ignored until you close the replay with × (*Back to live*). Opening the editor, changing the language, or
   `interaction.reset_after` also closes it.
 - The plan gets an accent frame while replaying. On a phone the bar sits at the bottom of the plan, the slider on its
   own row.

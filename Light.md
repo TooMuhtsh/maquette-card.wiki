@@ -116,6 +116,6 @@ nothing is saved. ⚙ Settings › Display › Light links to this tab. Per open
 - **No light at all?** Check `north`, the opening's `outside` and its type (a solid door lets nothing in). *Clean up the
   plan* can set the missing `outside` sides ([Clean up the plan](Clean-up-the-plan)).
 - **Too strong or too pale?** Change `sky` / `bounce` / `sun` before `ambience.intensity`, which also changes the night tint.
-- **Beam edges too visible?** Raise `sky_diffusion`.
+- **Beam edges too visible?** Raise `sky_diffusion`. On a touch screen the [`effects`](Ambience#effects) setting is `light` by default (*new in 0.3.0*): sun patches have sharp edges and the sky beam is a soft gradient, whatever `sky_diffusion` says. `effects: full` brings the blur back.
 - The light is static (no animation), redrawn only when the sun moves by a degree, a shutter, the moon phase or a lamp
   changes: no cost on a wall tablet.

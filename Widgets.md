@@ -11,7 +11,7 @@ the editor offers 65 ready-made widgets built on them.
 - Types: [tile](#tile) · [gauge](#gauge) · [entities](#entities) · [cover](#cover) · [lock](#lock) ·
   [thermostat](#thermostat) · [climate](#climate) · [periods](#periods) · [tariff](#tariff) · [ev](#ev) · [divider](#divider)
 - [Ready-made widgets](#ready-made-widgets) (65, by category)
-- [Adding widgets in the editor](#adding-widgets-in-the-editor)
+- [Adding widgets in the editor](#adding-widgets-in-the-editor) · [Widget library and linked copies](#widget-library-and-linked-copies)
 
 ![Every widget type in the side panels](images/widgets-all-pc-dark.png)
 
@@ -42,7 +42,8 @@ narrow screen they stack under the plan. Tablet mode hides them unless `tablet.p
 | `icon` | Header icon (a default per type) |
 | `color` | Accent colour (icon, chart, position bar; the arc of a gauge without `severity`) |
 | `rows` | Extra lines under `tile`, `gauge`, `tariff`, `ev`, `cover`, `lock` and `thermostat` |
-| `confirm` | `true`: every service of the widget asks for confirmation, even a safe one (toggles and *Activate* of its rows, thermostat − / +, cover and lock buttons). See [Security](Security) |
+| `confirm` | `true`: every service of the widget asks for confirmation, even a safe one (toggles and *Activate* of its rows, thermostat − / +, cover and lock buttons). See [Security](Security). When you pick a `switch` for a widget, the editor asks "Confirm every tap?" |
+| `template` | *New in 0.3.0.* Written by the editor on a widget placed from a [template](#widget-library-and-linked-copies): the template's `id`, which links the copy to it |
 
 A row (and an item of the `entities` widget) is an entity id or `{entity, name, icon, decimals, unit}`:
 
@@ -401,3 +402,12 @@ sensible bounds and colours; on insertion its entity fields are filled from your
 - Click a widget, then *Edit* in its floating toolbar: its edit dialog shows the widget itself as the preview; drag it to reorder or to move it to the other panel.
 
 ![Searching "co2" in the widget catalogue](images/add-widget-search-pc-dark.png)
+
+
+## Widget library and linked copies
+
+*New in 0.3.0.* *Add › Widgets › Widget library* (or *Library* in *Add a widget*) opens every widget template in one window: search, a real preview at PC panel or phone size, the widget's own settings and, under each entity field, *Ask each time it is placed*. *Place left* / *Place right* add a copy to the panels of the home or of the room chosen next to them. Details: [Editor guide › Widget library](Editor-guide#widget-library).
+
+A copy keeps the template's `id` in `template`. Its window shows *Copy of the “…” template* with *Update* (applies the template, keeps the copy's own "ask" entities), *Open* and *Detach*; *Update the N copies* in the library does it for the whole plan in one undo step. Deleting a template detaches its copies, nothing breaks. A widget type this version does not know is shown as such and kept as is.
+
+Templates, widgets and objects can also be shared as readable YAML or a compact code (`MAQ1:`), without your entities: [Editor guide › Share](Editor-guide#share-and-import-a-share).

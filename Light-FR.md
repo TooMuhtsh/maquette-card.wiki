@@ -119,6 +119,6 @@ ouverture : sa fenêtre d'édition › onglet **Lumière**.
   passer). *Nettoyer le plan* peut poser les côtés dehors manquants ([Nettoyer le plan](Clean-up-the-plan-FR)).
 - **Trop fort ou trop pâle ?** Réglez `sky` / `bounce` / `sun` plutôt que `ambience.intensity`, qui change aussi la
   teinte de nuit.
-- **Bords du faisceau trop visibles ?** Augmentez `sky_diffusion`.
+- **Bords du faisceau trop visibles ?** Augmentez `sky_diffusion`. Sur un écran tactile, le réglage [`effects`](Ambience-FR#effets) vaut `light` par défaut (*nouveau en 0.3.0*) : les taches de soleil ont un bord net et le faisceau du ciel est un dégradé doux, quel que soit `sky_diffusion`. `effects: full` rend le flou.
 - La lumière est fixe (aucune animation), redessinée seulement quand le soleil bouge d'un degré, qu'un volet, la phase de
   la lune ou une lampe change : rien ne coûte sur une tablette murale.

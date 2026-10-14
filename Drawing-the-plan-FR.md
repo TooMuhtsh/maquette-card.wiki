@@ -22,6 +22,10 @@ Tout est en **centimètres**. `x` augmente vers la droite, **`y` augmente vers l
 segment `[x1, y1, x2, y2]`, le contour d'une pièce est une liste de points. L'éditeur les écrit pour vous ; vous n'en avez
 besoin que pour modifier le YAML à la main.
 
+*Nouveau en 0.3.0.* Les coordonnées sont bornées à ± 100 000 cm (1 km) : un mur, un sommet de pièce, une ouverture, une
+pastille, un texte ou un meuble placé plus loin (par exemple `1e12`) est ignoré comme un élément sans coordonnées valides,
+avec un avertissement dans la console. Les plans normaux ne sont pas touchés.
+
 ## Pièces
 
 Une pièce est un polygone, avec des capteurs facultatifs. La toucher ouvre sa [vue de pièce](Using-the-card-FR#vue-de-pièce).

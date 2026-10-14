@@ -2,8 +2,9 @@
 
 # Installation
 
-Maquette tient en un seul fichier JavaScript, `maquette-card.js` : la carte, son éditeur, les textes français et anglais
-et la démo sont dedans. Rien d'autre à installer : ni intégration, ni module complémentaire.
+Maquette tient en deux fichiers JavaScript : `maquette-card.js` (la carte, les textes français et anglais et la démo) et,
+*nouveau en 0.3.0*, `maquette-editeur.js` (l'éditeur), que la carte charge d'elle-même à la première ouverture de
+l'éditeur. Rien d'autre à installer : ni intégration, ni module complémentaire.
 
 ## Prérequis
 
@@ -22,7 +23,7 @@ et la démo sont dedans. Rien d'autre à installer : ni intégration, ni module 
 4. Chercher **Maquette** dans HACS, l'ouvrir et cliquer sur **Télécharger**.
 5. Recharger le navigateur (ou fermer et rouvrir l'application) quand HACS le demande.
 
-HACS ajoute la ressource du tableau de bord. Les mises à jour apparaissent ensuite dans HACS comme pour toute carte ; la 0.2.0 est une version stable, l'interrupteur *Pre-release* n'est pas nécessaire.
+HACS ajoute la ressource du tableau de bord et télécharge les deux fichiers. Les mises à jour apparaissent ensuite dans HACS comme pour toute carte ; les versions publiées sont stables, l'interrupteur *Pre-release* n'est pas nécessaire.
 
 ## Installation manuelle
 
@@ -39,16 +40,16 @@ HACS ajoute la ressource du tableau de bord. Les mises à jour apparaissent ensu
 > Le menu **Ressources** n'apparaît qu'avec le **mode avancé** activé dans votre profil utilisateur.
 
 Seul `maquette-card.js` est ajouté en ressource. Si `maquette-editeur.js` manque ou vient d'une autre version, la carte
-fonctionne toujours et le signale à l'ouverture de l'éditeur.
+fonctionne toujours et le signale quand vous essayez d'ouvrir l'éditeur.
 
 Pour une mise à jour manuelle, remplacer les deux fichiers et changer l'URL de la ressource pour forcer le navigateur à le
 recharger, par exemple `/local/maquette-card.js?v=2`.
 
 ## Vérifier que c'est chargé
 
-- Dans l'éditeur, **⚙ Paramètres** affiche la version installée sous son titre (*Maquette 0.2.0*), avec les liens
+- Dans l'éditeur, **⚙ Paramètres** affiche la version installée sous son titre (*Maquette 0.3.0*), avec les liens
   *Documentation* et *Signaler un problème*.
-- La console du navigateur (F12) affiche aussi un bandeau bleu **MAQUETTE 0.2.0** au chargement du fichier.
+- La console du navigateur (F12) affiche aussi un bandeau bleu **MAQUETTE 0.3.0** au chargement du fichier.
 - Dans un tableau de bord, **Ajouter une carte** propose **Maquette** et **Maquette — démo**.
 - **Paramètres › Tableaux de bord › Ajouter un tableau de bord** propose **Maquette** (un plan vierge) et **Maquette —
   démo** (dans les versions de Home Assistant qui listent les stratégies de tableau de bord personnalisées ; sinon,

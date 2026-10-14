@@ -35,6 +35,14 @@ reorder, delete, choose the floor shown on load. *New in 0.2.1*: **Outdoor** add
 
 ![The Floors window](images/etages-editeur.png)
 
+Good to know:
+
+- A stairs window has a **Leads to** list (other floors, or none); it only appears when the plan has several floors.
+- Copy / paste (Ctrl+C / Ctrl+V) keeps the position, also from one floor to another.
+- Side widgets are shared by the whole house; a floor can have its own in ⚙ *Settings › Display › Side widgets*.
+- *Clean up the plan* works floor by floor and also flags stairs that lead to a missing floor ([Clean up the plan](Clean-up-the-plan)).
+- *Replay the day* loads the whole house once: you can switch floors while it plays or is paused.
+
 ## Background image
 
 A scanned plan or a photo under the drawing, per floor: *Layers › Background image*. Upload it from the editor, then

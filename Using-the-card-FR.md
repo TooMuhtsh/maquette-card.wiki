@@ -34,7 +34,7 @@ volet baissé).
 - Ctrl+molette ou pincement sur le pavé tactile d'un ordinateur, pincement à deux doigts au téléphone ; glissez pour vous
   déplacer une fois zoomé.
 - `interaction.lock_view: true` désactive déplacement et zoom et masque les boutons (les touchers fonctionnent toujours).
-- *Nouveau en 0.2.1.* `interaction.zoom_buttons` choisit l'emplacement des boutons : `map` (sur le plan), `header` (dans l'en-tête, hors du plan), `hidden`, ou `auto` (défaut : dans l'en-tête sur un téléphone pour qu'ils ne cachent plus le plan, sur le plan sinon). Contrairement à `lock_view`, les masquer garde le pincement, le glissement et le toucher des pièces. Éditeur : ⚙ *Paramètres › Interaction*.
+- *Nouveau en 0.2.1.* `interaction.zoom_buttons` choisit l'emplacement des boutons : `map` (sur le plan), `header` (dans l'en-tête, hors du plan), `hidden`, ou `auto` (défaut : dans l'en-tête sur un téléphone pour qu'ils ne cachent plus le plan, sur le plan sinon). Contrairement à `lock_view`, les masquer garde le pincement, le glissement et le toucher des pièces. Éditeur : ⚙ *Paramètres › Interaction*. *Nouveau en 0.3.0 :* dans l'éditeur les boutons ne sont jamais cachés : ils sont dans l'en-tête sur téléphone (ou avec `header`), sur le plan sinon.
 
 ## Vue de pièce
 
@@ -145,6 +145,7 @@ interaction:
   reset_after: 0        # secondes sans interaction avant de revenir au plan entier ; 0 = jamais
 tablet: true            # ou {summary: false, panels: false, burn_in: true}
 animation_level: full   # full | reduced | none
+effects: auto           # auto (light sur écran tactile) | full | light
 ```
 
 - `room_tap: more_info` ouvre le plus d'infos de l'entité `tap` de la pièce (sinon de sa `temperature`) ; `none` ne fait
@@ -155,7 +156,7 @@ animation_level: full   # full | reduced | none
   carte, en pleine page et centré. Avec `title: ""`, il n'y a pas d'en-tête (le bouton Modifier le plan rejoint les
   boutons de zoom). `tablet.summary` / `tablet.panels` font revenir les puces / panneaux ; `burn_in` (activé par défaut)
   décale toute la carte d'un pixel toutes les trois minutes, dans un rayon de 2 px, pour protéger l'écran.
-- Le [niveau d'animation](Ambience-FR#niveau-danimation) limite les mouvements.
+- Le [niveau d'animation](Ambience-FR#niveau-danimation) limite les mouvements. *Nouveau en 0.3.0 :* `effects` (⚙ *Paramètres › Interaction › Animations › Effets*) décide de ce qui est dessiné : `light` montre la lumière des fenêtres sans flou et garde nuages et brouillard immobiles ; `auto` choisit `light` sur écran tactile (téléphone, tablette) et `full` sinon. Il est indépendant de `animation_level`.
 
 Conseillé pour une tablette murale :
 

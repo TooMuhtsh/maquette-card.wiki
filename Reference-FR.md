@@ -11,7 +11,7 @@ les défauts, un exemple YAML valide et l'endroit où le trouver dans l'éditeur
 > l'éditeur.
 
 > Cette page est la *référence* exhaustive : une table de consultation de chaque clé publique et de chaque valeur
-> énumérée de la version 0.2.0 (nouveautés : [Accueil › Nouveautés de la 0.2.0](Home-FR#nouveautés-de-la-020)). Les autres pages de ce wiki sont les *guides* : [Dessiner le plan](Drawing-the-plan-FR),
+> énumérée. Les autres pages de ce wiki sont les *guides* : [Dessiner le plan](Drawing-the-plan-FR),
 > [Entités](Entities-FR), [Widgets](Widgets-FR), [Ambiance](Ambience-FR)… Si cette page et la carte ne disent pas la même
 > chose, c'est la carte qui a raison : merci de le signaler.
 
@@ -20,6 +20,7 @@ les défauts, un exemple YAML valide et l'endroit où le trouver dans l'éditeur
 - [Conventions](#conventions)
 - [Racine de la carte](#racine-de-la-carte)
 - [Réglages généraux](#réglages-généraux)
+- [Étages et image de fond](#étages-et-image-de-fond)
 - [Pièces et sous-zones](#pièces-et-sous-zones)
 - [Murs](#murs)
 - [Limites et clôtures](#limites-et-clôtures)
@@ -62,11 +63,9 @@ les défauts, un exemple YAML valide et l'endroit où le trouver dans l'éditeur
 - **Les angles** sont en degrés, dans le sens horaire (`rotation`, `north`, `direction`).
 - **Entités.** Tout champ de type *entité* prend un identifiant d'entité Home Assistant (`sensor.living_temperature`).
   Les champs de type *attribut* prennent le nom d'un attribut de cette entité (`current_temperature`).
-- **Les booléens** s'écrivent `true` / `false`. Pour la plupart des clés booléennes (`outside`, `zoom`, `hidden`,
-  `sub_area`, `protected`, `mirror`, `tint`, `alert`, `confirm`, `full_page`, `editor`, `legend`, `replay`, `showcase`,
-  `when_away`, `average`, `marker`, `view_button`, les clés de `interaction`, `tablet` et `room_labels`…), les booléens
-  écrits en texte (`"false"`, `"no"`, `"off"`, `"0"`, `"true"`, `"yes"`…) sont lus comme des booléens ; les nombres écrits
-  en texte (`"120"`) sont acceptés pour les coordonnées et les nombres.
+- **Les booléens** s'écrivent `true` / `false`. Les booléens écrits en texte (`"false"`, `"no"`, `"off"`, `"0"`,
+  `"true"`, `"yes"`…) sont lus comme des booléens pour les clés booléennes ; les nombres écrits en texte (`"120"`) sont
+  acceptés pour les coordonnées et les nombres.
 - **Valeurs libres.** Les noms, identifiants d'entités, icônes (`mdi:…`), couleurs (`#rgb`…`#rrggbbaa`, `rgb()` /
   `hsl()` aux valeurs numériques, un nom de couleur CSS ou `var(--…)`), nombres, coordonnées, `data` de service et états HA
   sont recopiés tels quels. Seules les **clés** et les **valeurs énumérées** (colonne *Valeurs*, reprise sous
@@ -76,12 +75,14 @@ les défauts, un exemple YAML valide et l'endroit où le trouver dans l'éditeur
   icônes aux formats ci-dessus. Une valeur invalide est retirée (jamais d'erreur), avec un avertissement unique dans la
   console du navigateur (`maquette-card : invalid value(s) removed: …`) ; les textes s'affichent toujours comme du texte.
   Voir [Sécurité](#sécurité).
-- **Clés inconnues.** Une clé absente de cette page est ignorée avec un avertissement dans la console du navigateur
-  (`maquette-card : unknown key « … » (ignored)`) ; une valeur énumérée écrite sous son ancien nom français donne
-  `maquette-card : unknown value « … » for « … » (ignored)`. Chaque avertissement n'apparaît qu'une fois par page. Une
-  configuration écrite avec les anciennes clés françaises des versions de développement (`pieces` sans `rooms`) est
-  refusée avec un message demandant de la convertir en clés anglaises
-  ([CHANGELOG › Former French keys](https://github.com/TooMuhtsh/maquette-card/blob/main/CHANGELOG.md#former-french-keys)).
+- **Bornes.** Les coordonnées du plan sont bornées à ± 100 000 cm (1 km) : un mur, un sommet de pièce, une ouverture, une
+  pastille, un texte ou un meuble placé plus loin (par ex. `1e12`) est ignoré comme un élément sans coordonnées valides,
+  avec un avertissement dans la console, au lieu de casser le cadrage et l'éditeur. La plupart des autres nombres sont
+  bornés à ± 10 000 000. *Nouveau en 0.3.0*.
+- **Clés inconnues.** Une clé absente de cette page, ou une valeur énumérée écrite sous son ancien nom français, est
+  ignorée avec un avertissement dans la console du navigateur (`maquette-card : unknown key « … » (ignored)`). Une
+  configuration écrite entièrement avec les anciennes clés françaises (`pieces`, `murs`…) est refusée avec un message ;
+  voir le [CHANGELOG](https://github.com/TooMuhtsh/maquette-card/blob/main/CHANGELOG.md#former-french-keys) (en anglais).
 - **Les clés omises** prennent le défaut indiqué. *—* signifie « absent / non défini ». L'éditeur supprime une clé
   remise à sa valeur par défaut, pour que le YAML enregistré reste minimal.
 - **Clés communes aux éléments.** Les pièces, ouvertures, pastilles, textes et meubles acceptent aussi `hidden`, `level`,
@@ -116,6 +117,10 @@ La carte elle-même : son type, son identité, son titre, et les listes de tous 
 | `texts` | liste | | `[]` | [Textes et zones d'informations](#textes-et-zones-dinformations) |
 | `furniture` | liste | | `[]` | [Meubles](#meubles) et [meubles connectés](#meubles-connectés) |
 | `panels` | objet | | — | [Panneaux](#panneaux) de la vue d'ensemble |
+| `floors` | liste | | — | [Étages](#étages-et-image-de-fond), du bas vers le haut. Avec `floors`, `rooms`, `walls`, `fences`, `openings`, `badges`, `texts`, `furniture`, `groups` et `background` passent dans chaque étage |
+| `default_floor` | texte | `id` d'un étage | premier étage | [Étage](#étages-et-image-de-fond) affiché au chargement |
+| `floor_selector` | énum | `elevator` `tabs` | `elevator` | [Sélecteur d'étage](#étages-et-image-de-fond) |
+| `background` | objet | | — | [Image de fond](#image-de-fond) d'un plan sans `floors` |
 | `layers` | objet | | — | [Calques](#calques) |
 | `groups` | liste | | — | [Groupes](#groupes) |
 | `templates` | liste | | — | [Modèles](#modèles) enregistrés par l'éditeur |
@@ -129,7 +134,7 @@ La carte elle-même : son type, son identité, son titre, et les listes de tous 
 | `interaction` | objet | | — | [Interaction](#interaction) |
 | `tablet` | booléen / objet | | — | [Tablette murale](#tablette-murale) |
 | `animation_level` | énum | `full` `reduced` `none` | `full` | [Niveau d'animation](#niveau-danimation) |
-| `effects` | énum | `auto` `full` `light` | `auto` | [Niveau d'animation](#niveau-danimation) (effets) |
+| `effects` | énum | `auto` `full` `light` | `auto` | [Niveau d'animation](#niveau-danimation) (effets). *Nouveau en 0.3.0* |
 | `demo` | booléen | | — | [Démo](#démo) |
 | `language`, `full_page`, `margin`, `editor`, `show_furniture`, `presence`, `room_labels`, `temperature_tint`, `legend` | | | | [Réglages généraux](#réglages-généraux) |
 | `view_layout`, `layout_options`, `grid_options`, `visibility`, `card_mod` | | | | [Clés Home Assistant conservées](#clés-home-assistant-conservées) |
@@ -201,6 +206,7 @@ legend: false
 | Général | Bouton d'édition (crayon) | `editor` | interrupteur (confirmation avant de le masquer) | `true` |
 | Affichage | Meubles affichés | `show_furniture` | Toujours / Grands écrans (`desktop`) / Jamais | `true` |
 | Affichage | Bouton Calques pour les visiteurs | `layers.view_button` | interrupteur | `false` |
+| Affichage | Couleurs nommées | `palette` | nom → couleur, voir [Racine de la carte](#racine-de-la-carte) | — |
 | Fonctions | Revoir la journée | `replay` | interrupteur | désactivé |
 | Fonctions | Période revue (avec le replay) | `replay.hours` | 1–72 h | `24` |
 | Fonctions | Vitesse au départ (avec le replay) | `replay.speed` | ×60 / ×300 / ×900 / ×3600 | `900` |
@@ -213,14 +219,124 @@ legend: false
 | Pièces et légende | Légende sous le plan | `legend` | interrupteur | `true` |
 | Personnes sur le plan (seulement avec `ambience.people`) | Personnes absentes / à la maison / Avatar | `ambience.people.away` / `.at_home` / `.avatar` | voir [Personnes](#personnes) | `direction` / `grouped` / `picture` |
 | Pastilles d'appareils | Appareil indisponible / inactif / Taille / Valeurs | `badge_style.*` | voir [Style des pastilles](#style-des-pastilles) | |
-| Interaction | Toucher une pièce / Vue figée / Boutons de zoom / Retour au plan entier après | `interaction.*` | voir [Interaction](#interaction) ; `reset_after` 0–3600 s, pas de 10 | |
+| Interaction | Toucher une pièce / Vue figée / Boutons de zoom / Retour au plan entier après | `interaction.*` | voir [Interaction](#interaction) ; `reset_after` 0–86400 s, pas de 10 | |
 | Interaction › Tablette murale | Mode tablette, puis Puces / Panneaux / Protection contre le marquage | `tablet`, `tablet.*` | voir [Tablette murale](#tablette-murale) | |
 | Interaction › Animations | Niveau d'animation | `animation_level` | Complet / Réduit / Aucun | `full` |
 
 Un réglage remis à sa valeur par défaut sort du YAML ; un nombre hors bornes est refusé. Les aides sont derrière les
 boutons ⓘ.
-Sous le titre de la fenêtre : la version installée (*Maquette 0.1.0*), un lien vers la *Documentation* et *Signaler un problème*
-(les issues du dépôt).
+
+## Étages et image de fond
+
+Un plan peut être découpé en étages. Chaque étage a son propre dessin ; le résumé, les alertes, l'ambiance, les calques, les
+modèles, la relecture et tous les autres réglages sont communs à la maison. Un plan sans `floors` fonctionne exactement comme avant.
+
+| Clé | Type | Valeurs | Défaut | Description |
+|---|---|---|---|---|
+| `floors` | liste | 1 étage au moins | — | Étages, **du bas vers le haut** |
+| `floors[].id` | texte | lettres, chiffres, `_` `-` `.` `:` (80 au plus) | `floor_<rang>` | Identifiant stable, utilisé par `default_floor` et `furniture[].floor`. Un id absent, invalide ou en double est corrigé (`floor_2`, `id_2`…) avec un avertissement |
+| `floors[].name` | texte | | — | Nom complet, affiché au survol et dans le sélecteur `tabs` |
+| `floors[].short` | texte | 3 caractères au plus | rang depuis `0` | Texte du bouton de l'ascenseur |
+| `floors[].icon` | icône | `mdi:…` | `mdi:layers-outline` | Icône du sélecteur `tabs` |
+| `floors[].rooms`, `walls`, `fences`, `openings`, `badges`, `texts`, `furniture`, `groups` | | | `[]` | Mêmes clés et mêmes règles qu'à la racine d'un plan sans étages |
+| `floors[].panels` | objet | | — | [Panneaux](#panneaux) de cet étage seulement. Sans cette clé, l'étage montre les `panels` de la carte (communs à la maison) |
+| `floors[].background` | objet | voir plus bas | — | [Image de fond](#image-de-fond) de cet étage |
+| `default_floor` | texte | `id` d'un étage | premier étage | Étage affiché au chargement. Sans cette clé, la carte rouvre le dernier étage vu dans ce navigateur |
+| `floor_selector` | énum | `elevator` `tabs` | `elevator` | `elevator` : une petite pile de boutons au bord du plan, l'étage le plus haut en haut. `tabs` : onglets Material (icône et nom) au-dessus du plan. Rien n'est affiché avec un seul étage |
+| `furniture[].floor` | texte | `id` d'un étage | — | `stairs` seulement : l'étage où mène l'escalier. Un autre étage que le sien, sinon la clé est retirée |
+
+```yaml
+type: custom:maquette-card
+default_floor: ground
+floor_selector: elevator
+floors:
+  - id: ground
+    name: Rez-de-chaussée
+    short: "0"
+    rooms:
+      - name: Séjour
+        poly: [[0, 0], [500, 0], [500, 420], [0, 420]]
+    walls: [[0, 0, 500, 0], [500, 0, 500, 420], [500, 420, 0, 420], [0, 420, 0, 0]]
+    furniture:
+      - {type: stairs, pos: [450, 200], floor: upstairs}
+  - id: upstairs
+    name: Étage
+    short: "1"
+    rooms:
+      - name: Chambre
+        poly: [[0, 0], [500, 0], [500, 420], [0, 420]]
+    walls: [[0, 0, 500, 0], [500, 0, 500, 420], [500, 420, 0, 420], [0, 420, 0, 0]]
+    furniture:
+      - {type: stairs, pos: [450, 200], floor: ground}
+```
+
+**Règles**
+
+- `floors` doit être une liste. `floors` avec un `rooms`, `walls`, `furniture`… non vide (ou un `background`) à la racine
+  s'arrête avec un message qui dit quoi déplacer dans `floors[n]`.
+- Les noms de pièce devraient être uniques dans la maison (l'éditeur prévient, sans jamais bloquer). Une entité placée sur deux
+  étages (lumière d'escalier) compte une seule fois dans le résumé.
+- Le plan garde le même cadre sur tous les étages : changer d'étage ne décale jamais le dessin.
+- Changer d'étage remet à zéro la vue d'une pièce, le zoom et la fiche ouverte. Clavier : flèches dans le sélecteur, Page
+  précédente / Page suivante sur le plan.
+- Un escalier avec `floor` mène à cet étage, zoomé sur l'escalier de retour, et porte une petite pastille ↑ ou ↓. Un `tap`
+  posé sur l'escalier l'emporte.
+- Tablettes murales : `interaction.reset_after` ramène aussi à `default_floor` (ou au premier étage).
+
+### Fenêtre de toit
+
+Un meuble `furniture` de type `skylight` (« Fenêtre de toit » dans le catalogue), posé sur l'étage qu'il éclaire.
+
+| Clé | Type | Valeurs | Défaut | Description |
+|---|---|---|---|---|
+| `type` | énum | `skylight` | — | Fenêtre de toit. Son rectangle est la fenêtre vue du dessus ; le bas du rectangle est le bas de la pente (utiliser `rotation`). Taille par défaut 78 × 118 |
+| `roof_tilt` | nombre (°) | 0–75 | `40` | Pente du toit ; `0` = toit plat |
+| `sill_height` | nombre (cm) | 0–1000 | `200` | Hauteur du bord bas de la fenêtre au-dessus du sol |
+| `entity` | entité | `cover.…` ou `binary_sensor.…` | — | Un store : sa `current_position` raccourcit la tache de soleil (fermé = aucune). Un contact montre seulement l'état ouvert |
+
+Avec `ambience.light`, une fenêtre de toit projette une tache de soleil qui suit `sun.sun` et `north`, coupée par la pièce qui
+la contient (rien quand le soleil est derrière le pan de toit). Les autres clés de meuble s'appliquent.
+
+```yaml
+furniture:
+  - {type: skylight, pos: [250, 100], rotation: 0, roof_tilt: 35, sill_height: 180, entity: cover.store_atelier}
+```
+
+Éditeur : pente, hauteur du bas et store ou contact dans la fenêtre du meuble.
+
+### Image de fond
+
+Un plan scanné ou une photo, dessiné sous tout le reste. C'est le calque `background`, verrouillé par défaut dans l'éditeur
+(les clics passent aux pièces). Les mêmes clés servent à la racine (plan sans étages) et dans `floors[].background`.
+
+| Clé | Type | Valeurs | Défaut | Description |
+|---|---|---|---|---|
+| `background.image` | texte | `/local/….png` (`jpg`, `jpeg`, `webp`, `avif`, `svg`) ou `/api/image/serve/<id>/original` | — | Image **du même site seulement**. `http(s)://`, `data:`, `blob:` et les autres sites sont refusés. Sans image valide ou sans `width`, tout le `background` est retiré |
+| `background.pos` | `[x, y]` | | `[0, 0]` | Coin haut gauche (cm) |
+| `background.width` | nombre (cm) | > 0 | obligatoire | Largeur de l'image sur le plan |
+| `background.height` | nombre (cm) | > 0 | garde le rapport de l'image | Hauteur ; l'omettre garde les proportions |
+| `background.rotation` | nombre (°) | 0–360 | `0` | Rotation dans le sens horaire |
+| `background.opacity` | nombre | 0–1 | `0.5` | Opacité |
+| `background.room_opacity` | nombre | 0–1 | `0.6` | Opacité du sol des pièces quand l'image est dessinée : l'image se voit à travers les pièces, la teinte des températures reste. `1` = sol opaque (avant la 0.3.0). *Nouveau en 0.3.0*. |
+| `background.show` | énum | `editor` `always` | `editor` | `editor` : l'image n'est dessinée qu'en édition, et même pas chargée en vue. `always` : aussi en vue (sauf si le calque est masqué) |
+
+```yaml
+floors:
+  - id: ground
+    background:
+      image: /local/plans/rdc.png
+      pos: [-40, -40]
+      width: 620
+      opacity: 0.6
+      show: always
+```
+
+> **Confidentialité.** Tout ce qui est dans `/local` (le dossier `www`) et `/api/image/serve` est lisible **sans connexion** par
+> quiconque peut joindre ton Home Assistant, s'il est exposé sur Internet. N'y mets pas un plan que tu ne veux pas rendre public.
+
+Éditeur : *Calques › Image de fond* : chemin avec aperçu, opacité, position, largeur, rotation, *Afficher aussi en vue*,
+verrou, *Envoyer une image* (administrateurs), *Calibrer* (deux points et leur vraie distance), *Aligner sur un mur*, *Retirer*.
+Les étages se gèrent depuis le bouton *Étages* de la barre (*Plus › Gérer les étages* sur téléphone). Chaque changement peut être annulé.
 
 ## Pièces et sous-zones
 
@@ -345,11 +461,12 @@ corrections à cocher avec leur nombre :
 | Arrondir à 5 cm | non | sommets, murs, ouvertures ; proposé seulement si au moins 30 % des cotes sont hors de la grille (plan relevé sur une image) |
 | Poser le côté dehors des fenêtres | non | fenêtre ou porte vitrée sans `outside` (pièce intérieure d'un seul côté) : sans lui, pas de lumière du jour ; `outside` posé vers l'extérieur. Une verrière entre deux pièces n'est pas concernée |
 | Retirer les volets reliés à rien | non | `shutter` vers une entité qui n'existe pas, ou `shutter_only` sans `shutter` : le lien est retiré |
+| Retirer le côté dehors des fenêtres intérieures | non | fenêtre ou porte vitrée entre deux pièces intérieures qui a aussi un `outside` : la carte la compte une fois, en fenêtre extérieure (`outside` fait foi : une terrasse dessinée en pièce reste dehors) ; `outside` est retiré, elle devient une verrière. Une terrasse : la marquer `outside` plutôt |
 
 *Appliquer* = une seule action annulable (Ctrl+Z ou *Annuler* dans la notification) ; relancé juste après, il ne
 trouve plus rien. Avant, une copie de `rooms`, `walls` et `openings` est gardée dans ce navigateur (les 3 dernières) :
 *Plans d'avant nettoyage* les montre, en restaure une (annulable) ou la copie en YAML pour un autre appareil. Aucune
-nouvelle clé de configuration. Guide complet : [Nettoyer le plan](Clean-up-the-plan-FR).
+nouvelle clé de configuration.
 
 ## Limites et clôtures
 
@@ -473,13 +590,13 @@ valeur, un halo lumineux, une animation et une fiche.
 | `color` | couleur | | couleur d'état actif de HA (`--state-active-color`, sinon jaune) | Couleur quand elle est active |
 | `light_color` | booléen | | déduit de `color` | La couleur est claire : l'icône est dessinée en sombre quand la pastille est active |
 | `halo` | nombre (cm) / booléen | | — | Rayon du halo lumineux quand elle est active ; `true` = 130 |
-| `room` | texte / `false` | un `name` de pièce | pièce où il est posé (avec la lumière de l'ambiance) | Limiter le halo à cette pièce et aux pièces ouvertes sur elle (bord commun sans mur ni ouverture) ; `false` = halo libre. Nouveau en 0.2.1 |
+| `room` | texte / `false` | un `name` de pièce | pièce où il est posé (avec la lumière de l'ambiance) | Limiter le halo à cette pièce et aux pièces ouvertes sur elle (bord commun sans mur ni ouverture) ; `false` = halo libre. *Nouveau en 0.2.1*. |
 | `alert` | booléen | | `false` | Pastille d'alerte : utilise `animations.alert` (pulsation) quand elle est active |
 | `active` | entité | | `entity` | Entité qui définit l'état « actif » |
 | `active_attribute` | attribut | | — | Utiliser cet attribut de l'entité active au lieu de son état |
 | `threshold` | nombre | | — | Active quand la valeur active dépasse ce nombre. Sans lui : active pour `on`, `open`, `opening`, `closing`, `playing`, `heating`, `cooling`, `cleaning`, `detected`, `home` |
 | `value` | entité | | — | Valeur numérique affichée dans la pastille |
-| `attribute` | attribut | | — | Affiche cet attribut de `entity` comme valeur (prime sur `value`) |
+| `attribute` | attribut | | — | Affiche cet attribut de `entity` comme valeur (prime sur `value`)Un thermostat (`climate.*`) sans `attribute` ni `value` affiche sa consigne (ou sa plage basse – haute). *Nouveau en 0.3.0*. |
 | `unit` | texte | | unité de l'entité | Unité après la valeur (écrite telle quelle, par exemple `" °C"`) |
 | `decimals` | nombre | 0–6 | `0` (`attribute` : 1) | Décimales de `value`, ou d'un `attribute` numérique |
 | `tap` | énum | `card` `more_info` `none` | `card` s'il y a une `card`, sinon plus d'infos | Voir [Fiches](#fiches) |
@@ -587,7 +704,7 @@ d'une fiche est un [meuble connecté](#meubles-connectés).
 | `type` | énum | voir le catalogue ci-dessous, ou `custom` | obligatoire | Symbole. Un type inconnu est dessiné comme un rectangle |
 | `shape` | liste | 40 formes au plus | — | `custom` seulement : le dessin, voir ci-dessous |
 | `pos` | `[x, y]` | | `[0, 0]` | Centre |
-| `size` | `[largeur, profondeur]` / nombre | 5–5000 chacune (atelier *Créer un meuble* : 2000 au plus) | taille du catalogue | Taille avant rotation ; un nombre seul = un carré |
+| `size` | `[largeur, profondeur]` / nombre | 5–5000 chacune | taille du catalogue | Taille avant rotation ; un nombre seul = un carré |
 | `rotation` | nombre (°) | | `0` | Rotation dans le sens horaire |
 | `mirror` | booléen | | `false` | En miroir (canapé d'angle, baignoire…) |
 | `name` | texte | | nom du type | Info-bulle ; pour `area`, l'étiquette dessinée sur le plan |
@@ -596,6 +713,7 @@ d'une fiche est un [meuble connecté](#meubles-connectés).
 | `hidden` | booléen | | `false` | Masqué en vue |
 | `level` | nombre | | `0` (`-1` pour `rug` et `area`) | Ordre dans le calque Meubles |
 | `group` | texte | `id` de groupe | — | Groupe de l'éditeur |
+| `floor`, `roof_tilt`, `sill_height` | | | | `stairs` et `skylight` : voir [Étages](#étages-et-image-de-fond) |
 | `entity`, `value`, `active`, `active_attribute`, `threshold`, `attribute`, `unit`, `decimals`, `color`, `tap`, `protected`, `confirm`, `card`, `animation` | | | | Voir [Meubles connectés](#meubles-connectés) |
 
 ```yaml
@@ -664,13 +782,14 @@ furniture:
 | Formes et espaces | `area` | Espace nommé | 300 × 200 | niveau −1 |
 | Formes et espaces | `rect` | Rectangle libre | 100 × 60 |  |
 | Formes et espaces | `circle` | Cercle libre | 60 × 60 | rond |
-| Formes et espaces | `stairs` | Escalier | 90 × 280 |  |
+| Formes et espaces | `stairs` | Escalier | 90 × 280 | `floor` : l'étage où il mène |
+| Formes et espaces | `skylight` | Fenêtre de toit | 78 × 118 | `roof_tilt`, `sill_height`, voir [Fenêtre de toit](#fenêtre-de-toit) |
 | Extérieur | `car` | Voiture | 178 × 406 | couleur `#43a047` |
 | Extérieur | `bike` | Vélo | 60 × 180 |  |
 | Extérieur | `tree` | Arbre / arbuste | 200 × 200 | rond |
 | Extérieur | `pool` | Piscine | 800 × 400 |  |
-| Extérieur | `pergola` | Pergola | 400 × 300 | lames suivant un `cover` lié (0.2.1) |
-| Extérieur | `shed` | Abri de jardin / cabanon | 250 × 200 | toit à deux pans (0.2.1) |
+| Extérieur | `pergola` | Pergola | 400 × 300 | poteaux et lames ; reliée à un `cover`, les lames s'affinent en s'ouvrant (`current_tilt_position`, sinon `current_position`). *Nouveau en 0.2.1* |
+| Extérieur | `shed` | Abri de jardin / cabanon | 250 × 200 | toit à deux pans vu du dessus. *Nouveau en 0.2.1* |
 
 Les tapis et les espaces nommés sont dessinés sous les autres meubles (`level: -1` par défaut). Les types *ronds* n'ont
 pas de bouton miroir. La *couleur* est l'accent par défaut des meubles connectés de ce type.
@@ -726,11 +845,11 @@ de valeur, et zone tactile qui ouvre sa fiche ou sa fenêtre plus d'infos. Même
 | Clé | Type | Valeurs | Défaut | Description |
 |---|---|---|---|---|
 | `entity` | entité | | — | Entité principale : état, aspect actif, allumer / éteindre dans sa fiche |
-| `value` | entité | | — | Valeur numérique affichée dans une pastille sur le meuble (masquée en dessous de 24 px à l'écran) |
+| `value` | entité | | — | Valeur numérique affichée dans une pastille sur le meuble (masquée seulement quand la pièce fait moins de 24 px à l'écran dans les deux sens : un tableau électrique, un radiateur ou un meuble TV fin garde sa pastille) |
 | `active` | entité | | `entity` | Entité qui définit l'état « actif » |
 | `active_attribute` | attribut | | — | Attribut de l'entité active |
 | `threshold` | nombre | | — | Actif au-dessus de cette valeur (par exemple `50` W pour une borne de recharge) |
-| `attribute` | attribut | | — | Affiche cet attribut de `entity` comme valeur |
+| `attribute` | attribut | | — | Affiche cet attribut de `entity` comme valeurUn thermostat (`climate.*`) sans `attribute` ni `value` affiche sa consigne (ou sa plage basse – haute). *Nouveau en 0.3.0*. |
 | `unit` | texte | | unité de l'entité | Unité de la valeur |
 | `decimals` | nombre | 0–6 | `0` | Décimales de la valeur |
 | `color` | couleur | `#rgb`…`#rrggbbaa`, nom CSS, `var(--…)` | selon le type, sinon couleur principale du thème | Couleur d'accent (voir le catalogue) |
@@ -794,7 +913,6 @@ fiche peut appeler sont : le `turn_on` / `turn_off` de l'élément lui-même (l'
 [lock](#widget-lock) (verrouiller / déverrouiller / ouvrir) et [thermostat](#widget-thermostat)
 (`climate.set_temperature`). Les services sensibles (déverrouiller, ouvrir une porte de garage…) demandent toujours une
 confirmation, voir [Sécurité](#sécurité).
-`card.more_info` accepte aussi `none` (comme `false`).
 
 ```yaml
 badges:
@@ -889,7 +1007,7 @@ panels:
 Éditeur : *Ajouter › Widgets*, ou *Ajouter un widget* dans un panneau ou une fiche ; cliquer sur le widget, puis
 *Modifier* dans sa barre flottante : la fenêtre d'édition montre le widget lui-même en aperçu (← ou Échap revient à la
 pièce ou à la fiche qui le porte).
-L'éditeur propose aussi 65 widgets prêts à l'emploi construits sur ces types : voir [Widgets › Widgets prêts à l'emploi](Widgets-FR#widgets-prêts-à-lemploi).
+L'éditeur propose aussi environ 65 widgets prêts à l'emploi construits sur ces types, par catégorie (*Ajouter › Widgets*).
 
 ### Widget `tariff`
 
@@ -1221,12 +1339,13 @@ groupe superposé est toujours au-dessus du dessin.
 |---|---|---|---|---|
 | `layers.drawing_order` | liste | `rooms` `sub_areas` `halos` `furniture` `fences` `walls` `openings` | cet ordre | Calques du dessin, du bas vers le haut ; ceux qui manquent suivent dans l'ordre par défaut |
 | `layers.overlay_order` | liste | `room_labels` `area_labels` `badges` `texts` | cet ordre | Calques au-dessus du dessin, du bas vers le haut |
-| `layers.hidden` | liste | n'importe quel calque | `[]` | Masqués en vue (dessinés à 25 % et non cliquables dans l'éditeur) |
-| `layers.locked` | liste | n'importe quel calque | `[]` | Non sélectionnables dans l'éditeur (les clics passent à travers) ; sans effet en vue |
+| `layers.hidden` | liste | n'importe quel calque, et `background` | `[]` | Masqués en vue (dessinés à 25 % et non cliquables dans l'éditeur) |
+| `layers.locked` | liste | n'importe quel calque, et `background` | `[]` | Non sélectionnables dans l'éditeur (les clics passent à travers) ; sans effet en vue |
 | `layers.view_button` | booléen | | `false` | Bouton *Calques* à côté des boutons de zoom : chaque visiteur masque des calques pour lui-même (mémorisé dans le navigateur) |
 | `hidden` (sur un élément) | booléen | | `false` | Cet élément est masqué en vue |
 | `level` (sur un élément) | nombre | | `0` | Ordre dans son calque, plus grand = au-dessus (`rug`, `area` : `-1`) |
 
+`background` est l'[image de fond](#image-de-fond) : sous tous les autres calques, hors de l'ordre du dessin.
 `area_labels` contient les étiquettes des espaces nommés et des sous-zones ; `badges` les pastilles d'appareils ;
 `room_labels` les étiquettes des pièces.
 
@@ -1275,7 +1394,7 @@ membre sélectionne le groupe, un second clic l'élément seul.
 | Clé | Type | Valeurs | Défaut | Description |
 |---|---|---|---|---|
 | `name` | texte | | — | Nom du modèle |
-| `id` | texte | | — | Identifiant court écrit par les ateliers (*Créer un widget*, *Créer une ouverture*, *Créer un meuble*) |
+| `id` | texte | | — | Identifiant court écrit par l'éditeur : par les ateliers (*Créer un widget*, *Créer une ouverture*, *Créer un meuble*), et pour un modèle de widget quand sa première copie est posée ([copies liées](#bibliothèque-de-widgets)). Un modèle sans `id` continue de fonctionner tel quel |
 | `kind` | énum | `badge` `opening` `furniture` `widget` | — | Nature de `item` |
 | `icon` | icône | | — | Icône dans le catalogue |
 | `description` | texte | | — | Sous-titre dans le catalogue |
@@ -1340,7 +1459,24 @@ templates:
 widget › Créer un widget*, *Ajouter › Créer une ouverture* ou *Créer un meuble* › *Enregistrer dans Mes modèles* ;
 réutiliser depuis *Ajouter › Mes modèles*.
 
+### Bibliothèque de widgets
+
+*Nouveau en 0.3.0*. Une seule fenêtre pour tous les modèles de widget : *Ajouter › Widgets › Bibliothèque de widgets*, *Bibliothèque* dans
+*Ajouter un widget*, ou le crayon d'un widget qui est une copie de modèle. Elle propose une recherche, un vrai aperçu à la
+taille d'un panneau de PC ou d'un téléphone, les réglages propres au widget et, sous chaque champ entité, *Demander à
+chaque pose* (`ask`). *Poser à gauche* / *Poser à droite* ajoutent une copie au panneau de la maison ou d'une pièce.
+*Nouveau modèle*, *Dupliquer*, *Supprimer* (les copies sont détachées, rien ne casse). L'annulation fonctionne dans la
+fenêtre. C'est une vraie boîte de dialogue modale : Échap la ferme, le focus reste dedans puis est rendu.
+
+**Copies liées.** Un widget posé depuis un modèle garde son `id` dans `template`. Sa fenêtre affiche *Copie du modèle
+« … »* avec *Mettre à jour* (applique le modèle, garde les entités « à demander » propres à la copie), *Ouvrir* et
+*Détacher* (retire la clé). *Mettre à jour les N copies* dans la bibliothèque fait de même pour toutes les copies du
+plan, après confirmation, en un seul pas d'annulation. Un type de widget inconnu de cette version est montré tel quel et
+conservé.
+
 ### Format de partage
+
+*Nouveau en 0.3.0*.
 
 *Partager* (barre flottante d'un widget, d'une pastille, d'une ouverture ou d'un meuble sélectionné ; *Partager* dans la
 bibliothèque de widgets ; *Partager…* dans *Exporter / importer le plan*) écrit des modèles dans un format à part, lisible.
@@ -1382,7 +1518,7 @@ clic). Le plan n'est jamais remplacé. Toute commande importée reçoit `confirm
 2 Mo de texte (1 Mo une fois décompressé), 200 éléments, `__proto__` retiré, validation de la carte (couleurs, icônes,
 nombres), clés inconnues écartées, nouveaux identifiants de modèles.
 
-**Entités introuvables** : *Nettoyer le plan* montre *Entités introuvables (N)* quand des entités du plan n'existent plus
+**Entités introuvables** (*Nouveau en 0.3.0*) : *Nettoyer le plan* montre *Entités introuvables (N)* quand des entités du plan n'existent plus
 dans Home Assistant : où chacune sert (pièces, boutons, pastilles, ouvertures, meubles, fiches, widgets, puces, ambiance,
 modèles) et *Choisir…* pour la remplacer partout, en un seul pas d'annulation.
 
@@ -1533,7 +1669,7 @@ filtre), redessiné seulement quand le soleil (au degré près), un volet, la ph
 | `light.sky_kelvin` | `auto` / nombre | `1800` à `10000` | `auto` | Teinte de la lumière du ciel en température de couleur (corps noir) ; `auto` = blanc légèrement chaud |
 | `light.sun_kelvin` | `auto` / nombre | `1800` à `10000` | `auto` | Teinte de la tache de soleil (la lueur rediffusée un peu plus chaude) ; `auto` = celle d'origine, dorée près du coucher |
 | `light.moon` | booléen / entité | `true`, `false` ou un `sensor.*` | `true` | La nuit, une lumière froide par les mêmes fenêtres. La direction de la lune est calculée par la carte d'après la latitude / longitude de Home Assistant et l'heure : une tache faible et froide derrière les fenêtres qui la voient, seulement la lueur du ciel nocturne par les autres (et lune couchée). Phase d'après un capteur (intégration Moon, `sensor.moon_phase` pris s'il existe), sinon calculée ; plus forte vers la pleine lune. Sans coordonnées, une lueur dans l'axe de chaque fenêtre |
-| `light.doors` | énum | `open` `closed` | `open` | La lumière du jour d'une pièce éclairée passe aussi dans la pièce voisine par une porte intérieure ouverte (son `contact` à on / open) ou une verrière (une `window`, ou une porte `glazed`, entre deux pièces intérieures) : une lumière plus faible sur toute la voisine et une lueur près de l'ouverture, un seul saut (pas de propagation plus loin), lampes non comprises. `closed` = une porte intérieure sans capteur compte comme fermée |
+| `light.doors` | énum | `open` `closed` | `open` | La lumière du jour d'une pièce éclairée passe aussi dans la pièce voisine par une porte intérieure ouverte (son `contact` à on / open) ou une verrière (une `window`, ou une porte `glazed`, entre deux pièces intérieures, sans `outside` : avec, elle compte en fenêtre extérieure seulement) : une lumière plus faible sur toute la voisine et une lueur près de l'ouverture, un seul saut (pas de propagation plus loin), lampes non comprises. `closed` = une porte intérieure sans capteur compte comme fermée |
 | `light.lamps` | booléen | | `true` | Les halos des pastilles `light.*` avec `halo` prennent la couleur de la lampe (`rgb_color`, sinon `hs_color`, sinon `color_temp_kelvin`) et sa luminosité, se mélangent (écran) quand ils se recouvrent et restent dans la pièce de la lampe (`room`, sinon celle où elle est posée) |
 
 ```yaml
@@ -1698,7 +1834,7 @@ La réaction de la carte au toucher. Sans ces clés, elle se comporte comme avan
 |---|---|---|---|---|
 | `interaction.room_tap` | énum | `room_view` `more_info` `none` | `room_view` | Toucher une pièce : vue de la pièce ; plus d'infos de son entité `tap` (sinon `temperature`) ; rien. Une pièce avec `zoom: false` garde son propre comportement |
 | `interaction.lock_view` | booléen | | `false` | Ni déplacement ni zoom à la molette / au pincement, boutons de zoom masqués ; les touchers fonctionnent toujours |
-| `interaction.zoom_buttons` | `auto` / `map` / `header` / `hidden` | | `auto` | Boutons de zoom sur le plan, dans l'en-tête (hors du plan) ou cachés (pincement et toucher des pièces toujours actifs, contrairement à `lock_view`) ; `auto` = en-tête sur téléphone, plan sinon. Toujours sur le plan dans l'éditeur. Nouveau en 0.2.1 |
+| `interaction.zoom_buttons` | `auto` / `map` / `header` / `hidden` | | `auto` | Boutons de zoom sur le plan, dans l'en-tête (hors du plan) ou cachés (pincement et toucher des pièces toujours actifs) ; `auto` = en-tête sur téléphone, plan sinon ; dans l'éditeur : jamais cachés, en-tête sur téléphone sauf `map`. *Nouveau en 0.2.1* ; dans l'éditeur sur téléphone, les boutons passent aussi dans l'en-tête (*Nouveau en 0.3.0*). |
 | `interaction.reset_after` | nombre (s) | 0–86400 (éditeur : pas de 10) | `0` | Retour au plan entier après ce nombre de secondes sans interaction (vue de la pièce, zoom, fiches fermées, relecture en pause ramenée au direct) ; `0` = jamais |
 
 ```yaml
@@ -1740,7 +1876,7 @@ Une limite globale aux mouvements. Le réglage système « réduire les animatio
 | Clé | Type | Valeurs | Défaut | Description |
 |---|---|---|---|---|
 | `animation_level` | énum | `full` `reduced` `none` | `full` | `full` : toutes les animations ; `reduced` : rien ne tourne en boucle (pulsations, ondes, météo, flux), transitions courtes ; `none` : ni animation ni transition. La relecture et les exemples sous le plan le suivent |
-| `effects` | énum | `auto` `full` `light` | `auto` | `light` : lumière des fenêtres sans flou, nuages et brouillard immobiles ; `auto` : `light` sur écran tactile (`pointer: coarse`), `full` sinon |
+| `effects` | énum | `auto` `full` `light` | `auto` | `light` : lumière des fenêtres sans flou, nuages et brouillard immobiles ; `auto` : `light` sur écran tactile (`pointer: coarse`), `full` sinon. *Nouveau en 0.3.0*. |
 
 Comment ils se combinent : `animation_level` (et le réglage système) décide **si** ça bouge ; `effects` décide **ce que coûte** ce qui est montré. `reduced` + `full` = boucles figées, lumière floue ; `full` + `light` = flux et pluie qui bougent, nuages immobiles, lumière sans flou.
 
@@ -1767,8 +1903,7 @@ language: en
 ```
 
 Éditeur : aucun (la démo n'a pas d'éditeur). Le sélecteur de cartes propose **Maquette — démo**
-(`custom:maquette-card-demo`) et *Ajouter un tableau de bord* la stratégie **Maquette — démo**. La démo active aussi
-`replay` et `showcase`.
+(`custom:maquette-card-demo`) et *Ajouter un tableau de bord* la stratégie **Maquette — démo**.
 
 ## Clés Home Assistant conservées
 
@@ -1820,7 +1955,7 @@ de serrure). Cas typique : une porte de garage, un portail ou un chauffage comma
 retire jamais la confirmation d'un service sensible. `protected: true` (pastilles, ouvertures, meubles) empêche
 d'éteindre l'appareil depuis le plan.
 
-**Interrupteurs : l'éditeur demande.** Un `switch` peut commander un portail, une porte de garage ou une gâche, mais il
+**Interrupteurs : l'éditeur demande** (*Nouveau en 0.3.0*). Un `switch` peut commander un portail, une porte de garage ou une gâche, mais il
 reste un service sûr sur le plan. Quand vous donnez une entité `switch.*` à une pastille, un meuble, une ouverture, un
 bouton de pièce ou un widget, l'éditeur écrit `confirm` aussitôt et demande dans une notification : *Confirmer chaque
 appui sur « … » ?* **Oui** / **Non**. *Oui* est présélectionné quand l'interrupteur ressemble à un accès : un mot d'accès
@@ -1840,12 +1975,21 @@ changement l'applique directement. Limites : 2 Mo de texte, 200 000 valeurs, 40 
 liste ; le YAML est lu sans ses types étendus ; les clés `__proto__`, `constructor` et `prototype` sont écartées. Les
 brouillons et copies gardés dans le navigateur sont relus de la même façon.
 
-**Enregistrer un plan qui contient des éléments invalides.** L'éditeur ne voit que ce que la carte a accepté. Avant
+**Enregistrer un plan qui contient des éléments invalides** (*Nouveau en 0.3.0*). L'éditeur ne voit que ce que la carte a accepté. Avant
 d'enregistrer, si la config de la carte dans le dashboard contient des éléments ou valeurs que la carte ignore (sans
 coordonnées valides, valeur hors de sa liste, clé inconnue…), l'éditeur les liste (quoi, où, pourquoi) et demande :
 **Les retirer** (le plan est enregistré tel que dessiné), **Les garder tels quels** (recopiés à l'identique depuis le
 dashboard, toujours ignorés à l'affichage) ou *Annuler*. Le choix vaut pour le reste de la session d'édition. Un
 élément modifié ou supprimé dans l'éditeur est enregistré tel que dessiné.
+
+**Versions enregistrées** (*Nouveau en 0.3.0*). Les 5 dernières versions enregistrées du plan et les 3 derniers plans d'avant un *Nettoyer le plan*
+sont rangés dans les données utilisateur de Home Assistant (`frontend/set_user_data`, clé `maquette-versions:<id>`, aucune
+intégration côté serveur), et plus seulement dans le navigateur : elles suivent votre compte sur chaque appareil, et
+chaque utilisateur a son propre historique (*Versions de ce compte* dans l'éditeur). Rien n'est envoyé ailleurs que vers
+votre Home Assistant. La copie du navigateur reste en secours (Home Assistant ancien, erreur) ; les versions déjà gardées
+dans un navigateur sont fusionnées dans votre compte à la première ouverture de l'éditeur, sans doublon. Dans Home
+Assistant, la liste est compressée et limitée à 1 Mo par carte ; au-delà, les plus anciennes partent d'abord, jamais la
+dernière version.
 
 **Ce qui n'est jamais dessiné comme du code.** Les textes, noms et états HA sont échappés ; nombres, valeurs énumérées,
 couleurs, icônes et liens sont contrôlés (voir [Conventions](#conventions)) ; tout le HTML construit par la carte ou
@@ -1882,6 +2026,7 @@ Chaque clé publique, par ordre alphabétique, avec les sections qui la document
 | `avatar` | [Personnes](#personnes) |
 | `average` | [Widgets](#widgets), [Widget `climate`](#widget-climate) |
 | `away` | [Personnes](#personnes) |
+| `background` | [Racine de la carte](#racine-de-la-carte), [Image de fond](#image-de-fond), [Calques](#calques) |
 | `badge` | [Animations](#animations) |
 | `badge_style` | [Racine de la carte](#racine-de-la-carte), [Style des pastilles](#style-des-pastilles) |
 | `badges` | [Racine de la carte](#racine-de-la-carte), [Pastilles d'appareils](#pastilles-dappareils), [Flux d'énergie](#flux-dénergie) |
@@ -1903,6 +2048,7 @@ Chaque clé publique, par ordre alphabétique, avec les sections qui la document
 | `day` | [Widget `periods`](#widget-periods) |
 | `day_night` | [Jour et nuit](#jour-et-nuit), [Ambiance](#ambiance) |
 | `decimals` | [Puces de résumé](#puces-de-résumé), [Widgets](#widgets), [Widget `gauge`](#widget-gauge), [Widget `tile`](#widget-tile), [Widget `periods`](#widget-periods), [Pastilles d'appareils](#pastilles-dappareils), [Textes et zones d'informations](#textes-et-zones-dinformations), [Meubles connectés](#meubles-connectés) |
+| `default_floor` | [Racine de la carte](#racine-de-la-carte), [Étages](#étages-et-image-de-fond) |
 | `demo` | [Racine de la carte](#racine-de-la-carte), [Démo](#démo) |
 | `description` | [Modèles](#modèles) |
 | `direction` | [Météo](#météo) |
@@ -1917,6 +2063,9 @@ Chaque clé publique, par ordre alphabétique, avec les sections qui la document
 | `entity` | [Puces de résumé](#puces-de-résumé), [Widgets](#widgets), [Widget `gauge`](#widget-gauge), [Widget `tile`](#widget-tile), [Widget `cover`](#widget-cover), [Widget `lock`](#widget-lock), [Widget `thermostat`](#widget-thermostat), [Ouvertures](#ouvertures), [Pastilles d'appareils](#pastilles-dappareils), [Textes et zones d'informations](#textes-et-zones-dinformations), [Meubles connectés](#meubles-connectés), [Météo](#météo), [Personnes](#personnes), [Alertes plein plan](#alertes-plein-plan) |
 | `factor` | [Widget `periods`](#widget-periods) |
 | `fences` | [Racine de la carte](#racine-de-la-carte), [Limites et clôtures](#limites-et-clôtures) |
+| `floor` | [Étages](#étages-et-image-de-fond), [Meubles](#meubles) |
+| `floor_selector` | [Racine de la carte](#racine-de-la-carte), [Étages](#étages-et-image-de-fond) |
+| `floors` | [Racine de la carte](#racine-de-la-carte), [Étages](#étages-et-image-de-fond) |
 | `full_page` | [Réglages généraux](#réglages-généraux) |
 | `furniture` | [Racine de la carte](#racine-de-la-carte), [Meubles](#meubles), [Animations](#animations) |
 | `glazed` | [Ouvertures](#ouvertures) |
@@ -1927,7 +2076,7 @@ Chaque clé publique, par ordre alphabétique, avec les sections qui la document
 | `h_max` | [Widgets](#widgets), [Widget `climate`](#widget-climate) |
 | `h_min` | [Widgets](#widgets), [Widget `climate`](#widget-climate) |
 | `halo` | [Pastilles d'appareils](#pastilles-dappareils) |
-| `height` | [Ouvertures](#ouvertures) |
+| `height` | [Ouvertures](#ouvertures), [Image de fond](#image-de-fond) |
 | `hidden` | [Pièces et sous-zones](#pièces-et-sous-zones), [Calques](#calques), [Ouvertures](#ouvertures), [Pastilles d'appareils](#pastilles-dappareils), [Textes et zones d'informations](#textes-et-zones-dinformations), [Meubles](#meubles) |
 | `hide_if` | [Puces de résumé](#puces-de-résumé) |
 | `history` | [Widgets](#widgets), [Widget `tile`](#widget-tile) |
@@ -1935,8 +2084,9 @@ Chaque clé publique, par ordre alphabétique, avec les sections qui la document
 | `hours` | [Revoir la journée](#revoir-la-journée) |
 | `humidity` | [Pièces et sous-zones](#pièces-et-sous-zones), [Réglages généraux](#réglages-généraux) |
 | `humidity_attribute` | [Pièces et sous-zones](#pièces-et-sous-zones) |
-| `icon` | [Puces de résumé](#puces-de-résumé), [Pièces et sous-zones](#pièces-et-sous-zones), [Widgets](#widgets), [Pastilles d'appareils](#pastilles-dappareils), [Textes et zones d'informations](#textes-et-zones-dinformations), [Modèles](#modèles), [Alertes plein plan](#alertes-plein-plan) |
-| `id` | [Racine de la carte](#racine-de-la-carte), [Groupes](#groupes), [Modèles](#modèles) |
+| `icon` | [Puces de résumé](#puces-de-résumé), [Pièces et sous-zones](#pièces-et-sous-zones), [Widgets](#widgets), [Pastilles d'appareils](#pastilles-dappareils), [Textes et zones d'informations](#textes-et-zones-dinformations), [Modèles](#modèles), [Alertes plein plan](#alertes-plein-plan), [Étages](#étages-et-image-de-fond) |
+| `id` | [Racine de la carte](#racine-de-la-carte), [Groupes](#groupes), [Modèles](#modèles), [Étages](#étages-et-image-de-fond) |
+| `image` | [Image de fond](#image-de-fond) |
 | `inactive` | [Style des pastilles](#style-des-pastilles) |
 | `info` | [Textes et zones d'informations](#textes-et-zones-dinformations) |
 | `intensity` | [Animations](#animations), [Ambiance](#ambiance), [Jour et nuit](#jour-et-nuit), [Météo](#météo) |
@@ -1957,6 +2107,7 @@ Chaque clé publique, par ordre alphabétique, avec les sections qui la document
 | `light` | [Animations](#animations), [Lumière](#lumière) |
 | `light_color` | [Pastilles d'appareils](#pastilles-dappareils) |
 | `lock_view` | [Interaction](#interaction) |
+| `zoom_buttons` | [Interaction](#interaction) |
 | `locked` | [Calques](#calques), [Conventions](#conventions) (sur un élément) |
 | `margin` | [Réglages généraux](#réglages-généraux) |
 | `marker` | [Jour et nuit](#jour-et-nuit) |
@@ -1966,10 +2117,11 @@ Chaque clé publique, par ordre alphabétique, avec les sections qui la document
 | `month` | [Widget `periods`](#widget-periods) |
 | `moon` | [Lumière](#lumière) |
 | `more_info` | [Fiches](#fiches) |
-| `name` | [Puces de résumé](#puces-de-résumé), [Pièces et sous-zones](#pièces-et-sous-zones), [Widgets](#widgets), [Widget `periods`](#widget-periods), [Ouvertures](#ouvertures), [Pastilles d'appareils](#pastilles-dappareils), [Textes et zones d'informations](#textes-et-zones-dinformations), [Meubles](#meubles), [Groupes](#groupes), [Modèles](#modèles), [Alertes plein plan](#alertes-plein-plan), [Réglages généraux](#réglages-généraux) |
+| `name` | [Puces de résumé](#puces-de-résumé), [Pièces et sous-zones](#pièces-et-sous-zones), [Widgets](#widgets), [Widget `periods`](#widget-periods), [Ouvertures](#ouvertures), [Pastilles d'appareils](#pastilles-dappareils), [Textes et zones d'informations](#textes-et-zones-dinformations), [Meubles](#meubles), [Groupes](#groupes), [Modèles](#modèles), [Alertes plein plan](#alertes-plein-plan), [Réglages généraux](#réglages-généraux), [Étages](#étages-et-image-de-fond) |
 | `new_line` | [Puces de résumé](#puces-de-résumé) |
 | `north` | [Ambiance](#ambiance) |
 | `note` | [Widgets](#widgets), [Widget `periods`](#widget-periods) |
+| `opacity` | [Image de fond](#image-de-fond) |
 | `opening` | [Animations](#animations) |
 | `openings` | [Racine de la carte](#racine-de-la-carte), [Ouvertures](#ouvertures) |
 | `outside` | [Pièces et sous-zones](#pièces-et-sous-zones), [Widgets](#widgets), [Widget `climate`](#widget-climate), [Ouvertures](#ouvertures) |
@@ -1978,7 +2130,7 @@ Chaque clé publique, par ordre alphabétique, avec les sections qui la document
 | `overhang_height` | [Ouvertures](#ouvertures) |
 | `overlay_order` | [Calques](#calques) |
 | `palette` | [Racine de la carte](#racine-de-la-carte) |
-| `panels` | [Pièces et sous-zones](#pièces-et-sous-zones), [Panneaux](#panneaux), [Racine de la carte](#racine-de-la-carte), [Tablette murale](#tablette-murale) |
+| `panels` | [Pièces et sous-zones](#pièces-et-sous-zones), [Panneaux](#panneaux), [Racine de la carte](#racine-de-la-carte), [Tablette murale](#tablette-murale), [Étages](#étages-et-image-de-fond) |
 | `people` | [Personnes](#personnes), [Ambiance](#ambiance) |
 | `period` | [Widgets](#widgets), [Widget `tariff`](#widget-tariff) |
 | `periods` | [Widgets](#widgets), [Widget `periods`](#widget-periods) |
@@ -1986,7 +2138,7 @@ Chaque clé publique, par ordre alphabétique, avec les sections qui la document
 | `plugged` | [Widgets](#widgets), [Widget `ev`](#widget-ev) |
 | `points` | [Meubles personnalisés](#meubles-personnalisés) |
 | `poly` | [Pièces et sous-zones](#pièces-et-sous-zones) |
-| `pos` | [Pastilles d'appareils](#pastilles-dappareils), [Textes et zones d'informations](#textes-et-zones-dinformations), [Meubles](#meubles), [Exemples sous le plan](#exemples-sous-le-plan) |
+| `pos` | [Pastilles d'appareils](#pastilles-dappareils), [Textes et zones d'informations](#textes-et-zones-dinformations), [Meubles](#meubles), [Exemples sous le plan](#exemples-sous-le-plan), [Image de fond](#image-de-fond) |
 | `power` | [Widgets](#widgets), [Widget `ev`](#widget-ev) |
 | `presence` | [Puces de résumé](#puces-de-résumé), [Alertes plein plan](#alertes-plein-plan), [Réglages généraux](#réglages-généraux) |
 | `price` | [Widgets](#widgets), [Widget `tariff`](#widget-tariff) |
@@ -1996,18 +2148,20 @@ Chaque clé publique, par ordre alphabétique, avec les sections qui la document
 | `replay` | [Racine de la carte](#racine-de-la-carte), [Revoir la journée](#revoir-la-journée) |
 | `reset_after` | [Interaction](#interaction) |
 | `right` | [Pièces et sous-zones](#pièces-et-sous-zones), [Panneaux](#panneaux) |
+| `roof_tilt` | [Fenêtre de toit](#fenêtre-de-toit) |
 | `room` | [Pastilles d'appareils](#pastilles-dappareils) |
 | `room_labels` | [Réglages généraux](#réglages-généraux) |
 | `room_tap` | [Interaction](#interaction) |
 | `rooms` | [Racine de la carte](#racine-de-la-carte), [Pièces et sous-zones](#pièces-et-sous-zones), [Widgets](#widgets), [Widget `climate`](#widget-climate) |
-| `rotation` | [Meubles](#meubles) |
+| `rotation` | [Meubles](#meubles), [Image de fond](#image-de-fond) |
 | `rows` | [Widgets](#widgets) |
 | `seg` | [Ouvertures](#ouvertures) |
 | `session_cost` | [Widgets](#widgets), [Widget `ev`](#widget-ev) |
-| `severity` (`green`, `yellow`, `red`) | [Widgets](#widgets), [Widget `gauge`](#widget-gauge) |
+| `severity` | [Widgets](#widgets), [Widget `gauge`](#widget-gauge) |
 | `session_kwh` | [Widgets](#widgets), [Widget `ev`](#widget-ev) |
 | `shape` | [Animations](#animations), [Meubles](#meubles) |
-| `show` | [Puces de résumé](#puces-de-résumé) |
+| `short` | [Étages](#étages-et-image-de-fond) |
+| `show` | [Puces de résumé](#puces-de-résumé), [Image de fond](#image-de-fond) |
 | `show_furniture` | [Réglages généraux](#réglages-généraux) |
 | `showcase` | [Racine de la carte](#racine-de-la-carte), [Exemples sous le plan](#exemples-sous-le-plan) |
 | `shutter` | [Ouvertures](#ouvertures), [Animations](#animations) |
@@ -2015,6 +2169,7 @@ Chaque clé publique, par ordre alphabétique, avec les sections qui la document
 | `shutter_only` | [Ouvertures](#ouvertures) |
 | `sill` | [Ouvertures](#ouvertures) |
 | `slats` | [Ouvertures](#ouvertures) |
+| `sill_height` | [Fenêtre de toit](#fenêtre-de-toit) |
 | `size` | [Textes et zones d'informations](#textes-et-zones-dinformations), [Meubles](#meubles), [Style des pastilles](#style-des-pastilles) |
 | `source` | [Widget `periods`](#widget-periods), [Flux d'énergie](#flux-dénergie) |
 | `spacing` | [Widgets](#widgets), [Widget `divider`](#widget-divider) |
@@ -2058,7 +2213,7 @@ Chaque clé publique, par ordre alphabétique, avec les sections qui la document
 | `week` | [Widget `periods`](#widget-periods) |
 | `when_away` | [Alertes plein plan](#alertes-plein-plan) |
 | `widgets` | [Fiches](#fiches) |
-| `width` | [Exemples sous le plan](#exemples-sous-le-plan) |
+| `width` | [Exemples sous le plan](#exemples-sous-le-plan), [Image de fond](#image-de-fond) |
 | `x` | [Meubles personnalisés](#meubles-personnalisés) |
 | `y` | [Meubles personnalisés](#meubles-personnalisés) |
 | `year` | [Widget `periods`](#widget-periods) |
@@ -2079,7 +2234,7 @@ Chaque valeur énumérée, par clé.
 | `<widget>.type` | `tariff` `ev` `gauge` `tile` `entities` `periods` `divider` `cover` `lock` `thermostat` `climate` |
 | `alerts[].level` | `critical` `warning` `info` |
 | `alerts[].type` | `openings` |
-| `ambience.energy.source`<br>`furniture[].type`<br>`templates[].type` | `sofa` `corner_sofa` `armchair` `coffee_table` `tv_unit` `shelf` `rug` `plant` `fireplace` `square_table` `rect_table` `round_table` `chair` `counter` `sink` `hob` `fridge` `washing_machine` `dishwasher` `single_bed` `double_bed` `crib` `nightstand` `wardrobe` `dresser` `desk` `shower` `bathtub` `washbasin` `toilet` `boiler` `water_heater` `radiator` `electrical_panel` `router` `ev_charger` `heat_pump` `car` `bike` `tree` `pool` `area` `rect` `circle` `stairs` `custom` |
+| `ambience.energy.source`<br>`furniture[].type`<br>`templates[].type` | `sofa` `corner_sofa` `armchair` `coffee_table` `tv_unit` `shelf` `rug` `plant` `fireplace` `square_table` `rect_table` `round_table` `chair` `counter` `sink` `hob` `fridge` `washing_machine` `dishwasher` `single_bed` `double_bed` `crib` `nightstand` `wardrobe` `dresser` `desk` `shower` `bathtub` `washbasin` `toilet` `boiler` `water_heater` `radiator` `electrical_panel` `router` `ev_charger` `heat_pump` `car` `bike` `tree` `pool` `pergola` `shed` `area` `rect` `circle` `stairs` `skylight` `custom` |
 | `ambience.intensity` | `subtle` `normal` `strong` |
 | `ambience.people.at_home`<br>`ambience.people.persons.<person>.at_home` | `grouped` `hidden` |
 | `ambience.people.avatar`<br>`ambience.people.persons.<person>.avatar` | `picture` `initials` |
@@ -2094,6 +2249,8 @@ Chaque valeur énumérée, par clé.
 | `badge_style.values` | `always` `hover` `never` |
 | `badges[].tap`<br>`furniture[].tap`<br>`openings[].tap` | `card` `more_info` `none` |
 | `effects` | `auto` `full` `light` |
+| `floor_selector` | `elevator` `tabs` |
+| `floors[].background.show`<br>`background.show` | `editor` `always` |
 | `furniture[].shape[].kind`<br>`templates[].item.shape[].kind` | `rect` `rounded_rect` `ellipse` `line` `polygon` |
 | `furniture[].shape[].style`<br>`templates[].item.shape[].style` | `filled` `outline` `dashed` |
 | `interaction.room_tap` | `room_view` `more_info` `none` |
@@ -2107,9 +2264,6 @@ Chaque valeur énumérée, par clé.
 | `templates[].kind` | `widget` `furniture` `badge` `opening` |
 | `templates[].category` | `living` `dining` `kitchen` `bedroom` `bathroom` `utility` `shapes` `outdoor` |
 | `texts[].style` | `subtle` |
-
-Les mêmes énumérations valent dans les modèles : `templates[].item` (clés d'une pastille, d'une ouverture, d'un meuble
-ou d'un widget) et `templates[].items[]` (widgets), et dans une `card` écrite comme une simple liste de widgets.
 
 Non traduites, mais restreintes par la carte :
 

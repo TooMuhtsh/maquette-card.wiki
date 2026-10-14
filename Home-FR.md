@@ -22,7 +22,7 @@ dans le tableau de bord avec un éditeur intégré : pas d'image de plan à pré
 | **Panneaux latéraux** | 11 types de widgets et 65 widgets prêts à l'emploi : tarif en direct, VE, jauge, tuile avec courbe, thermostat, serrure, climat des pièces, tableaux jour / semaine / mois / année tirés des statistiques de HA… |
 | **Ambiance** | Facultative : jour et nuit d'après `sun.sun`, vraie météo sur les espaces extérieurs, traces de ce qui vient de changer, flux d'énergie, personnes à la maison ou absentes dans leur vraie direction, et [lumière](Light-FR) : soleil et ciel par les fenêtres, lune, halos colorés des lampes. |
 | **Alertes et replay** | Alertes plein plan (fumée, fuite, ouverture alors que la maison est vide…) et rejeu des dernières heures de tout le plan. |
-| **Éditeur** | Murs, pièces, ouvertures, 47 meubles vus du dessus et les vôtres, barre flottante et fenêtres d'édition avec aperçu en direct, calques, groupes, magnétisme, annulation, modèles, import des pièces Home Assistant, *Nettoyer le plan*, export et import YAML / JSON. Réservé aux administrateurs. |
+| **Éditeur** | Murs, pièces, ouvertures, 48 meubles vus du dessus et les vôtres, barre flottante et fenêtres d'édition avec aperçu en direct, calques, groupes, magnétisme, annulation, modèles, import des pièces Home Assistant, *Nettoyer le plan*, export et import YAML / JSON. Réservé aux administrateurs. |
 | **Sécurité** | Actions sensibles (déverrouiller, ouvrir un garage, désarmer, lancer un script…) toujours confirmées dans un dialogue qui nomme le vrai service ; imports vérifiés avant d'être appliqués. Voir [Sécurité](Security-FR). |
 | **Partout** | Material Design 3 sur votre thème HA, clair et sombre, ordinateur et téléphone, français et anglais. |
 
@@ -44,6 +44,8 @@ dans le tableau de bord avec un éditeur intégré : pas d'image de plan à pré
 | **[Nettoyer le plan](Clean-up-the-plan-FR#entités-introuvables)** | *Entités introuvables* : où chacune sert, remplacée partout en un seul pas. |
 | **[Versions](Editor-guide-FR#annuler-brouillon-enregistrement-et-versions)** | Les versions enregistrées suivent votre compte Home Assistant, sur tous vos appareils. |
 | **[Sécurité](Security-FR)** | Un `switch.*` donné à un élément demande s'il faut confirmer chaque appui ; les éléments ignorés sont listés avant l'enregistrement ; coordonnées bornées à ± 1 km. |
+| **[Image de fond](Floors-FR#image-de-fond)** | Le sol des pièces est translucide au-dessus de l'image (`background.room_opacity`, 60 % par défaut) ; les couleurs de température restent. |
+| **[Éditeur](Editor-guide-FR#sur-téléphone-ou-tablette)** | Sur téléphone, les boutons de zoom sont dans l'en-tête de la carte, pas sur le plan. |
 
 ## Nouveautés des 0.2.1 et 0.2.2
 
@@ -68,7 +70,7 @@ dans le tableau de bord avec un éditeur intégré : pas d'image de plan à pré
 |---|---|
 | ![Lumière du jour dans l'appartement de démo](images/light-day-pc-dark-fr.png) | ![Fenêtre d'édition d'une pièce](images/editor-room-dialog-pc-dark-fr.png) |
 
-Les nouvelles pages et sections sont marquées *Nouveau en 0.2.0*.
+Les nouvelles pages et sections sont marquées *Nouveau en 0.2.0* ; ce qui est venu après la 0.2.2 est marqué *Nouveau en 0.3.0*.
 
 ## Par où commencer
 
@@ -96,7 +98,7 @@ fonctionne et où rien n'est jamais envoyé à vos appareils. Voir [Premiers pas
 ## À propos de ce wiki
 
 Les clés de configuration sont en anglais ; l'interface de la carte suit la langue de votre profil Home Assistant
-(français ou anglais). Ce wiki décrit la version 0.2.0 ; les changements d'une version à l'autre sont listés dans le
+(français ou anglais). Ce wiki décrit la version 0.3.0 ; les changements d'une version à l'autre sont listés dans le
 [CHANGELOG.md](https://github.com/TooMuhtsh/maquette-card/blob/main/CHANGELOG.md) du dépôt. La version installée
 s'affiche en haut de ⚙ Paramètres dans l'éditeur.
 

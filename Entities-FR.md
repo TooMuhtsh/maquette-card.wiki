@@ -11,7 +11,7 @@ décrit ici.
 - [Règle de l'état actif](#règle-de-létat-actif) · [Valeurs et unités](#valeurs-et-unités)
 - [Par domaine](#par-domaine)
 - [Ce que fait un toucher](#ce-que-fait-un-toucher) · [Services que Maquette peut appeler](#services-que-maquette-peut-appeler)
-- [Pré-remplissage des entités](#pré-remplissage-des-entités) · [Remplir depuis l'appareil](#remplir-depuis-lappareil) · [Importer les pièces Home Assistant](#importer-les-pièces-home-assistant)
+- [Entités introuvables](#entités-introuvables) · [Pré-remplissage des entités](#pré-remplissage-des-entités) · [Remplir depuis l'appareil](#remplir-depuis-lappareil) · [Importer les pièces Home Assistant](#importer-les-pièces-home-assistant)
 
 ## Où vont les entités
 
@@ -99,6 +99,7 @@ thermostat, ou un capteur binaire template dans Home Assistant pour le reste.
   100** ; unité = `unit`, sinon le `unit_of_measurement` de l'entité. `decimals` est un maximum (21,0 s'affiche 21).
 - `value` d'une pastille ou d'un meuble : 0 décimale par défaut. Avec `attribute`, 1 décimale au plus et seulement l'`unit`
   que vous donnez.
+- *Nouveau en 0.3.0* : une pastille ou un meuble sur un `climate` sans `attribute` ni `value` affiche sa consigne (ou sa plage basse – haute). Un meuble fin (tableau électrique, radiateur, meuble TV) garde son badge de valeur tant que sa longueur dépasse 24 px à l'écran ; le badge n'est masqué que si la pièce fait moins de 24 px dans les deux sens.
 - Les états non numériques sont affichés tels que Home Assistant les formate (traduits).
 - En français, une espace insécable précède `%` et `°C` ; les nombres suivent la langue de Home Assistant.
 
@@ -118,6 +119,7 @@ thermostat, ou un capteur binaire template dans Home Assistant pour le reste.
 - `protected: true` retire l'interrupteur « arrêt » de la fiche de l'élément (frigo, congélateur…) ; un bouton
   **Rallumer** apparaît quand il est éteint. Les interrupteurs de la vue de pièce et des panneaux latéraux ne suivent pas
   `protected`.
+- *Nouveau en 0.3.0* : dans l'éditeur, donner une entité `switch.*` à une pastille, un meuble, une ouverture, un bouton de pièce ou un widget demande « Confirmer chaque appui ? » (Oui / Non, dans une notification) et écrit `confirm`. *Oui* est présélectionné quand l'interrupteur ressemble à un accès (porte, portail, garage, serrure… dans son id, son nom, son icône ou son appareil), car un interrupteur peut commander un portail. Les interrupteurs déjà dans un plan ne changent pas.
 - Une prise avec un capteur de puissance : `value` + `active` sur la puissance, `threshold: 5` (l'*Appareil mesuré* de
   l'éditeur).
 
@@ -125,6 +127,7 @@ thermostat, ou un capteur binaire template dans Home Assistant pour le reste.
 
 - `shutter` d'une ouverture : dessiné dehors, opacité d'après `current_position` (sans position : `closed` = 0 %, tout le
   reste 100 %), animé pendant `opening` / `closing`. Compté dans la puce **volets** en dessous de 50 %.
+- Meuble `pergola` avec un `cover` en `entity` : les lames s'affinent en s'ouvrant (`current_tilt_position`, sinon `current_position`).
 - `entity` d'une ouverture : portail ou porte motorisés, leur état donne la couleur de l'ouverture quand il n'y a pas de
   contact.
 - Widget `cover` : état, barre de position, **Ouvrir / Stop / Fermer** (boutons masqués quand `supported_features` ne les
@@ -249,6 +252,10 @@ tout service non reconnu comme sûr) ouvrent toujours un dialogue de confirmatio
 le libellé du bouton. `confirm: true` le demande même pour un service sûr (boutons des pièces, bulles, ouvertures,
 meubles, widgets). Détails : [Sécurité](Security-FR).
 
+## Entités introuvables
+
+*Nouveau en 0.3.0.* Une entité du plan peut disparaître de Home Assistant (supprimée, renommée). *Nettoyer le plan* liste ces entités sous **Entités introuvables (N)**, avec l'endroit où chacune sert, et en remplace une partout en une seule étape d'annulation ([Nettoyer le plan](Clean-up-the-plan-FR#entités-introuvables)).
+
 ## Pré-remplissage des entités
 
 Quand vous ajoutez quelque chose dans l'éditeur, Maquette cherche les entités qui conviennent pour que vous ayez rarement
@@ -285,7 +292,7 @@ résultat, puis **Ajouter** ou **Remplacer la fiche** :
 | Élément | Widgets proposés |
 |---|---|
 | Borne de recharge | Courbe de puissance de charge avec énergie et coût, puis branchement, tension, température, alertes |
-| Tableau électrique | Jauge de puissance (max = puissance souscrite, sinon 6000), puissance apparente, tension, intensité, énergie et coût, tarif (prix et couleurs Tempo trouvés n'importe où dans Home Assistant) |
+| Tableau électrique | Jauge de puissance (max = puissance souscrite, sinon 6000), puissance apparente, tension, intensité, énergie et coût, tarif (le prix en cours plutôt que creux / pointe, et une couleur Tempo plutôt qu'un nombre de jours restants, trouvés n'importe où dans Home Assistant ; à égalité de vraisemblance, aucun n'est choisi) |
 | Chaudière, ou appareil avec une entité climate | Liste chauffage (climate, températures, puissance, énergie, alertes) |
 | Meuble TV | Lecteurs multimédias, puis consommation |
 | Autre meuble | Consommation (courbe de puissance, énergie, coût), sinon les entités de l'appareil |

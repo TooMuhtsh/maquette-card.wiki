@@ -46,7 +46,8 @@ summary:
 - `show: away` n'affiche la puce que quand personne n'est à la maison, `show: home` que quand quelqu'un y est. La présence
   vient du `presence` de la puce, sinon du `presence` de la carte (⚙ *Paramètres › Fonctions › Présence par défaut*),
   sinon de `zone.home` : un nombre > 0, ou `home` / `on`, signifie que quelqu'un est là.
-- Un toucher sur une puce `entity` ouvre son plus d'infos.
+- Un toucher sur une puce `entity` ouvre son plus d'infos. Un toucher sur une puce `openings`, `lights`, `shutters` ou `temperature` liste ce qu'elle compte (ouvertures ouvertes, lumières allumées, volets baissés, températures des pièces) ; touchez un élément pour zoomer dessus, puis il se comporte comme un toucher normal.
+- Avec plusieurs [étages](Floors-FR), ces puces et les alertes `type: openings` comptent toute la maison (une entité placée sur deux étages compte une fois). La liste est groupée par étage, et un toucher sur un élément d'un autre étage bascule sur cet étage. Un point sur le bouton d'un étage signale une alerte (rouge) ou une fenêtre ou porte ouverte (orange) à cet étage ; le bandeau d'alerte nomme l'étage d'un élément qui n'est pas à l'écran.
 - Dans l'éditeur, cliquez une puce, puis *Modifier* dans sa barre flottante (aperçu : la puce elle-même) ; **+ Puce** en ajoute une (chaque type intégré une fois, autant de
   puces d'entité que vous voulez), et glissez une puce à côté d'une autre, sous elle (empilée) ou sous toutes (nouvelle
   ligne).
