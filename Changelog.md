@@ -6,12 +6,17 @@ What changed in each version of Maquette. The full technical list is in [CHANGEL
 
 | Version | Date | Channel |
 |---|---|---|
+| [0.3.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.3.1) | 2026-10-14 | stable |
 | [0.3.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.3.0) | 2026-10-14 | stable |
 | [0.2.2](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.2) | 2026-10-13 | stable |
 | [0.2.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.1) | 2026-10-13 | stable |
 | [0.2.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0) | 2026-10-09 | stable |
 | [0.2.0-beta.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0-beta.1) | 2026-10-09 | beta, included in 0.2.0 |
 | [0.1.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.1.0) | 2026-10-08 | stable |
+
+## 0.3.1 — 2026-10-14
+
+- Fixed: saving failed (“Assignment to constant variable”) in a dashboard created from *Add dashboard › Maquette*.
 
 ## 0.3.0 — 2026-10-14
 

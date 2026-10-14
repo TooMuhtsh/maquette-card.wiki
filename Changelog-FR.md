@@ -6,12 +6,17 @@ Ce qui change à chaque version de Maquette. La liste technique complète est da
 
 | Version | Date | Canal |
 |---|---|---|
+| [0.3.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.3.1) | 14/10/2026 | stable |
 | [0.3.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.3.0) | 14/10/2026 | stable |
 | [0.2.2](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.2) | 13/10/2026 | stable |
 | [0.2.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.1) | 13/10/2026 | stable |
 | [0.2.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0) | 09/10/2026 | stable |
 | [0.2.0-beta.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0-beta.1) | 09/10/2026 | bêta, reprise dans la 0.2.0 |
 | [0.1.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.1.0) | 08/10/2026 | stable |
+
+## 0.3.1 — 14/10/2026
+
+- Corrigé : l'enregistrement échouait (« Assignment to constant variable ») dans un tableau de bord créé par *Ajouter un tableau de bord › Maquette*.
 
 ## 0.3.0 — 14/10/2026
 
