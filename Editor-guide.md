@@ -39,7 +39,7 @@ points, a wall without ends), a message says how many will be removed at the nex
 
 ## Toolbar
 
-On a desktop, from left to right:
+On a desktop the bar has two rows (*New in 0.3.0*). First row, from left to right: history, tools, grid and *Reframe*, then *Add*, *Exit*, *Apply* and *Save*. Second row, with their names: *Floors*, *Layers*, *Ambience*, *Clean up the plan*, *Export / import*, *Settings*, *Keyboard shortcuts*. On a narrower window, the grid, *Exit* and *Apply* keep only their icon.
 
 | Group | Button | Shortcut |
 |---|---|---|
@@ -53,8 +53,8 @@ On a desktop, from left to right:
 | | **Text** | T |
 | Grid | **Grid: 5 cm ▾**: grid step 1, 5, 10 or 25 cm (also the snapping and arrow-key step) | |
 | | **Reframe** (*Fit to view* in the ⋮ menu): the whole plan with the 5 m margin | |
-| Dialogs | **Manage floors** (see [Floors](Floors)) · **Layers** · **Ambience and animations** | |
-| Files | **Clean up the plan** (magic wand, see [Clean up the plan](Clean-up-the-plan)) · **Export / import the plan (YAML, JSON)** · **Settings** ⚙ · **Keyboard shortcuts** ⌨ | ? |
+| Dialogs (2nd row) | **Manage floors** (see [Floors](Floors)) · **Layers** · **Ambience and animations** | |
+| Files (2nd row) | **Clean up the plan** (magic wand, see [Clean up the plan](Clean-up-the-plan)) · **Export / import the plan (YAML, JSON)** · **Settings** ⚙ · **Keyboard shortcuts** ⌨ | ? |
 | End | **Add** | A |
 | | **Exit** · **Apply** (save and keep editing) · **Save** (save and leave; a dot = unsaved changes) | Ctrl+S = Apply |
 

@@ -41,7 +41,7 @@ enregistrement.
 
 ## Barre d'outils
 
-Sur ordinateur, de gauche à droite :
+Sur ordinateur, la barre tient sur deux lignes (*Nouveau en 0.3.0*). 1re ligne, de gauche à droite : historique, outils, grille et *Recadrer*, puis *Ajouter*, *Quitter*, *Appliquer* et *Enregistrer*. 2e ligne, avec leur nom : *Étages*, *Calques*, *Ambiance*, *Nettoyer le plan*, *Exporter / importer*, *Paramètres*, *Raccourcis clavier*. Dans une fenêtre plus étroite, la grille, *Quitter* et *Appliquer* ne gardent que leur icône.
 
 | Groupe | Bouton | Raccourci |
 |---|---|---|
@@ -55,8 +55,8 @@ Sur ordinateur, de gauche à droite :
 | | **Texte** | T |
 | Grille | **Grille : 5 cm ▾** : pas de 1, 5, 10 ou 25 cm (aussi le pas du magnétisme et des flèches) | |
 | | **Recadrer** : tout le plan avec la marge de 5 m | |
-| Fenêtres | **Gérer les étages** (voir [Étages](Floors-FR)) · **Calques** · **Ambiance et animations** | |
-| Fichiers | **Nettoyer le plan** (baguette magique, voir [Nettoyer le plan](Clean-up-the-plan-FR)) · **Exporter / importer le plan (YAML, JSON)** · **Paramètres** ⚙ · **Raccourcis clavier** ⌨ | ? |
+| Fenêtres (2e ligne) | **Gérer les étages** (voir [Étages](Floors-FR)) · **Calques** · **Ambiance et animations** | |
+| Fichiers (2e ligne) | **Nettoyer le plan** (baguette magique, voir [Nettoyer le plan](Clean-up-the-plan-FR)) · **Exporter / importer le plan (YAML, JSON)** · **Paramètres** ⚙ · **Raccourcis clavier** ⌨ | ? |
 | Fin | **Ajouter** | A |
 | | **Quitter** · **Appliquer** (enregistrer sans quitter) · **Enregistrer** (enregistrer et quitter ; un point = modifications non enregistrées) | Ctrl+S = Appliquer |
 
