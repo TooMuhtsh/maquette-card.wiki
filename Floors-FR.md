@@ -42,6 +42,11 @@ Un plan scanné ou une photo sous le dessin, par étage : *Calques › Image de 
 
 ![Un plan scanné sous le dessin](images/etages-fond.png)
 
+*Nouveau en 0.3.0 :* quand l'image est dessinée (en édition, ou en vue avec *Afficher aussi en vue*), le sol des pièces
+est translucide : **Sol des pièces** (`room_opacity`, 60 % par défaut) laisse voir l'image à travers les pièces, qui
+gardent la couleur de leur température. À 100 %, le sol est opaque. Ne masquez pas le calque *Pièces* pour voir l'image :
+le sol et la couleur des températures disparaîtraient aussi.
+
 > **Confidentialité.** Tout ce qui est dans `/local` et `/api/image/serve` est lisible sans connexion par quiconque peut
 > joindre votre Home Assistant, s'il est exposé sur Internet. N'y mettez pas un plan que vous ne voulez pas rendre public.
 

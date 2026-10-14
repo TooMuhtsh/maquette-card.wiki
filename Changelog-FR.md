@@ -18,6 +18,7 @@ Ce qui change à chaque version de Maquette. La liste technique complète est da
 - **Plus rapide** : l'éditeur est un fichier à part (`maquette-editeur.js`) chargé seulement quand vous l'ouvrez ; la carte fait environ un tiers de sa taille d'avant. L'installation manuelle demande les deux fichiers ([Installation](Installation-FR)).
 - **Plus légère au repos** : billes des flux à 10 pas par seconde, aube et crépuscule par paliers, pluie et neige sans SMIL, tout en pause quand la page est cachée. Nouveau réglage `effects` (`auto`, `full`, `light` ; `light` par défaut sur écran tactile).
 - **Bibliothèque de widgets** avec copies liées, et **partage** de modèles, widgets et objets en YAML ou en code compact, avec des espaces réservés pour vos entités ([Guide de l'éditeur](Editor-guide-FR#bibliothèque-de-widgets)).
+- **Image de fond** : le sol des pièces est translucide par-dessus (`room_opacity`, 0,6 par défaut), la teinte des températures reste ([Étages](Floors-FR#image-de-fond)).
 - **Entités introuvables** dans *Nettoyer le plan*, remplacées partout en un seul pas.
 - **Versions** rangées dans votre compte Home Assistant.
 - **Sécurité** : une entité `switch.*` demande s'il faut confirmer chaque appui, les éléments ignorés sont listés avant l'enregistrement, les coordonnées sont bornées à ± 1 km, toute commande importée d'un partage est confirmée.

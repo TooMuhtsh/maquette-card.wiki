@@ -42,6 +42,11 @@ A scanned plan or a photo under the drawing, per floor: *Layers › Background i
 
 ![A scanned plan under the drawing](images/etages-fond.png)
 
+*New in 0.3.0:* while the image is drawn (in the editor, or in the view with *Also show in view mode*), room floors are
+see-through: **Room floors** (`room_opacity`, 60 % by default) lets the image show through the rooms while they keep
+their temperature colours. 100 % gives opaque floors. Do not hide the *Rooms* layer to see the image: that also removes
+the floors and their temperature colours.
+
 > **Privacy.** Everything in `/local` and `/api/image/serve` is readable without signing in by anyone who can reach your
 > Home Assistant, if it is exposed on the Internet. Do not put there a plan you do not want to make public.
 
