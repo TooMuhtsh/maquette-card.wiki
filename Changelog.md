@@ -6,14 +6,14 @@ What changed in each version of Maquette. The full technical list is in [CHANGEL
 
 | Version | Date | Channel |
 |---|---|---|
-| [0.3.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.3.0) | DATE-0.3.0 | stable |
+| [0.3.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.3.0) | 2026-10-14 | stable |
 | [0.2.2](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.2) | 2026-10-13 | stable |
 | [0.2.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.1) | 2026-10-13 | stable |
 | [0.2.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0) | 2026-10-09 | stable |
 | [0.2.0-beta.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0-beta.1) | 2026-10-09 | beta, included in 0.2.0 |
 | [0.1.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.1.0) | 2026-10-08 | stable |
 
-## 0.3.0 — DATE-0.3.0
+## 0.3.0 — 2026-10-14
 
 - **Faster**: the editor is a separate file (`maquette-editeur.js`) loaded only when you open it; the card is about a third of its former size. A manual install needs both files ([Installation](Installation)).
 - **Lighter at rest**: flow dots at 10 steps per second, dawn and dusk in small steps, rain and snow without SMIL, everything paused while the page is hidden, about twenty times fewer DOM writes per update at rest. New `effects` setting (`auto`, `full`, `light`; `light` on touch screens by default).
