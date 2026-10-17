@@ -28,7 +28,7 @@ choisie d'après le mode sombre de votre thème Home Assistant, et change en dir
 
 | `ocean`, sombre | `sand`, clair |
 |---|---|
-| ![Thème Océan, sombre](images/theme-ocean-dark.png) | ![Thème Sable, clair](images/theme-sand-light.png) |
+| ![Thème Océan, sombre](images/theme-ocean-dark-fr.png) | ![Thème Sable, clair](images/theme-sand-light-fr.png) |
 
 ### `theme:` en YAML
 
