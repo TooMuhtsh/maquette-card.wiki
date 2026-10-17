@@ -22,6 +22,7 @@
 - [Light](Light) *(0.2.0)*
 - [Replay and showcase](Replay-and-showcase)
 - [Themes and languages](Themes-and-languages)
+- [Screenshots](Screenshots)
 
 **Practical**
 - [Recipes](Recipes)
@@ -39,7 +40,7 @@
 - [Dessiner le plan](Drawing-the-plan-FR) · [Meubles](Furniture-FR) · [Étages](Floors-FR)
 - [Entités](Entities-FR) · [Widgets](Widgets-FR)
 - [Utiliser la carte](Using-the-card-FR) · [Puces et alertes](Summary-chips-and-alerts-FR)
-- [Ambiance](Ambience-FR) · [Lumière](Light-FR) · [Revoir la journée](Replay-and-showcase-FR) · [Thèmes et langues](Themes-and-languages-FR)
+- [Ambiance](Ambience-FR) · [Lumière](Light-FR) · [Revoir la journée](Replay-and-showcase-FR) · [Thèmes et langues](Themes-and-languages-FR) · [Captures](Screenshots-FR)
 - [Recettes](Recipes-FR) · [Dépannage et FAQ](Troubleshooting-and-FAQ-FR)
 - [Sécurité](Security-FR) · [Vie privée et performances](Privacy-security-and-performance-FR)
 - [Référence](Reference-FR) · [Historique des versions](Changelog-FR)

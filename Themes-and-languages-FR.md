@@ -8,7 +8,7 @@
 retouchez quelques couleurs par-dessus, ou allez plus loin avec les variables CSS `--maquette-*` et votre propre CSS. Sans
 `theme:`, la carte utilise `ha` depuis la 0.4.0 : elle ressemble aux autres cartes de votre tableau de bord. `theme: material` garde le rendu d'avant la 0.4.0.
 
-![Les sept thèmes sur l'appartement de démo, chaque vignette partagée entre clair (en haut à gauche) et sombre (en bas à droite)](images/themes-pc.png)
+![Les sept thèmes sur les widgets de la démo, en clair (à gauche) et en sombre (à droite) ; night est toujours sombre](images/themes-pc.png)
 
 ### Thèmes intégrés
 

@@ -8,7 +8,7 @@
 few colors on top of it, or go further with the `--maquette-*` CSS variables and your own CSS. Without `theme:`, the card uses
 `ha` since 0.4.0: it looks like the other cards of your dashboard. `theme: material` keeps the look it had before 0.4.0.
 
-![The seven themes on the demo apartment, each tile split between light (top left) and dark (bottom right)](images/themes-pc.png)
+![The seven themes on the demo widgets, light (left) and dark (right); night is always dark](images/themes-pc.png)
 
 ### Built-in themes
 
