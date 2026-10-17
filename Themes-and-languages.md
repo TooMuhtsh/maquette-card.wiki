@@ -4,9 +4,9 @@
 
 ## Themes
 
-*New in 0.4.0.* Maquette comes with seven themes. Pick one in ⚙ *Settings › Appearance* or with `theme:`, touch up a
-few colors on top of it, or go further with the `--maquette-*` CSS variables and your own CSS. Without `theme:`, the card uses
-`ha` since 0.4.0: it looks like the other cards of your dashboard. `theme: material` keeps the look it had before 0.4.0.
+*New in 0.4.0.* Seven themes, chosen in ⚙ *Settings › Appearance* or with `theme:`. Touch up a few colors on top, or
+use the `--maquette-*` CSS variables and your own CSS. The default is `ha`: the card looks like the other cards of your
+dashboard. `theme: material` keeps the look from before 0.4.0.
 
 ![The seven themes on the demo widgets, light (left) and dark (right); night is always dark](images/themes-pc.png)
 
@@ -22,9 +22,8 @@ few colors on top of it, or go further with the `--maquette-*` CSS variables and
 | `forest` | Green | Follows Home Assistant |
 | `night` | Night blue | Always dark |
 
-`ocean`, `slate`, `sand`, `forest` and `night` are complete palettes, each with a light and a dark version (texts keep a
-contrast of at least 4.5:1 on their backgrounds). "Follows Home Assistant" means the light or dark version is chosen from
-the dark mode of your Home Assistant theme, and switches live.
+`ocean`, `slate`, `sand`, `forest` and `night` are complete palettes, light and dark (text contrast at least 4.5:1).
+"Follows Home Assistant": the light or dark version follows the dark mode of your Home Assistant theme, live.
 
 | `ocean`, dark | `sand`, light |
 |---|---|
@@ -39,7 +38,7 @@ type: custom:maquette-card
 theme: ocean
 ```
 
-or an object: `base` (a theme name, `material` if omitted) plus touch-ups, one per `theme:` key of the
+or an object: `base` (a theme name, `ha` if omitted) plus touch-ups, one per `theme:` key of the
 [variables table](#css-variables) (`accent`, `wall`, `room_fill`, `radius`, `font`…):
 
 ```yaml
@@ -50,13 +49,13 @@ theme:
   radius: 8
 ```
 
-Touch-ups apply to the light and the dark version alike. Values: a color (`#hex`, `rgb()`, `hsl()`, CSS name or
+Touch-ups apply to both light and dark. Values: a color (`#hex`, `rgb()`, `hsl()`, CSS name or
 `var(--…)`, like every color of the card), a length (`12`, `12px`, `0.5rem`, `50%`) or a font (`Inter, sans-serif`). An
 invalid value or an unknown key is removed with a warning in the browser console. Keys are in the
 [Reference](Reference#themes-and-custom-css).
 
-`theme:` is the card's own setting: it does not change the theme of your dashboard, and the dashboard theme does not
-replace it (with `material` and `ha`, the card still takes its base colors from it).
+`theme:` only affects the card, not your dashboard theme, and the dashboard theme does not replace it (`material` and
+`ha` still take their base colors from it).
 
 ### Material Design 3 on your Home Assistant theme
 
@@ -75,8 +74,8 @@ In a dark theme the night tint is boosted a little so that it stays visible. No 
 
 ### CSS variables
 
-Every part of the look has a public CSS variable `--maquette-*`. Its `theme:` key is the touch-up of the same name.
-The editor lists them all with their current value (see [below](#in-the-editor--settings--appearance)).
+Each part of the look has a public `--maquette-*` CSS variable; its `theme:` key is the touch-up of the same name. The
+editor lists them with their current value (see [below](#in-the-editor--settings--appearance)).
 
 | Variable | `theme:` key | Role | Type | Default |
 |---|---|---|---|---|
@@ -105,7 +104,7 @@ The editor lists them all with their current value (see [below](#in-the-editor--
 | `--maquette-radius` | `radius` | Card corner radius | length | `var(--ha-card-border-radius,16px)` |
 | `--maquette-font` | `font` | Text font | font | `var(--ha-font-family-body,Roboto,system-ui,sans-serif)` |
 
-This table is the one of the [Reference](Reference#css-variables), generated from the card's code.
+Same table as in the [Reference](Reference#css-variables), generated from the card's code.
 
 ### Order of priority
 
@@ -144,24 +143,22 @@ css: |
 
 ### Custom CSS (`css:`)
 
-`css:` is added last inside the card (its shadow DOM), after the theme, and in the editor preview too. It can set
-variables or style the card's own elements. To keep a shared or imported configuration safe, it is checked first and
-refused **as a whole** (nothing applied, one console warning `maquette-card : custom css refused (…)`) if:
+`css:` is added last inside the card (its shadow DOM), after the theme, editor preview included. It can set variables
+or style the card's elements. To keep shared or imported configurations safe, it is refused **as a whole** (nothing
+applied, console warning `maquette-card : custom css refused (…)`) if:
 
 - it is larger than 20 KiB;
 - it contains `@import`, `url()` other than a `data:image` (png, jpeg, gif, webp, avif, svg+xml), `image-set()` or
   `src()`, `expression()`, `javascript:` or `vbscript:`, `-moz-binding` or `behavior`, `</style`, or a backslash (CSS
   escapes could hide any of the above).
 
-Comments are ignored. The card's inner class names are not a public interface and may change between versions; the
-`--maquette-*` variables will not. Details: [Reference › Custom CSS rules](Reference#custom-css-rules).
+Comments are ignored. Inner class names may change between versions; the `--maquette-*` variables will not. Details: [Reference › Custom CSS rules](Reference#custom-css-rules).
 
 ### In the editor: ⚙ Settings › Appearance
 
-- **Theme**: one tile per theme, each showing its light and dark halves (one half for `night`, always dark).
-- **Adjustments**: Accent, Background, Walls, Room floors and Corner radius (0–32 px), on top of the chosen theme, in
-  light and dark. The plan previews while you drag, and the value is written when you let go. × returns one value to
-  the theme, **Reset** returns them all.
+- **Theme**: one tile per theme, half light and half dark (`night`: dark only).
+- **Adjustments**: Accent, Background, Walls, Room floors and Corner radius (0–32 px), in light and dark. The plan
+  previews while you drag; the value is written when you let go. × resets one value, **Reset** resets them all.
 - **Custom CSS**: the `css:` field. A refused CSS shows why (*CSS refused (…): nothing is applied.*) and is never
   previewed.
 - **`--maquette-*` variables**: every variable with its current value; a click inserts `variable: value;` at the
@@ -177,11 +174,9 @@ The interface (card, editor, demo) is in **English** and **French**.
 language: auto   # auto (default) | en | fr
 ```
 
-- `auto` follows the language of your Home Assistant profile: French for `fr*`, English for every other language.
-- Numbers and times use the Home Assistant language (`1,840 W`, `1 840 W`). Entity states are formatted by Home
-  Assistant, in your language.
-- Changing the language redraws the card live.
-- ⚙ *Settings › General › Card language*.
+- `auto` follows your Home Assistant profile language: French for `fr*`, English otherwise.
+- Numbers and times follow the Home Assistant language (`1,840 W`, `1 840 W`); entity states are formatted by Home
+  Assistant.
+- The change applies live. Editor: ⚙ *Settings › General › Card language*.
 
-Configuration keys are always English, whatever the language. Names, entity ids and texts you type are kept as they
-are.
+Configuration keys are always English. Names, entity ids and texts you type are kept as they are.

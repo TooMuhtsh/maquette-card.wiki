@@ -38,7 +38,7 @@ plan ; sur un écran étroit, ils s'empilent sous le plan. Le mode tablette les 
 | Clé | Signification |
 |---|---|
 | `type` | Type de widget (obligatoire) |
-| `title` | Titre de l'en-tête (`cover`, `lock`, `thermostat` : nom de l'entité par défaut) |
+| `title` | Titre de l'en-tête (`tile`, `gauge`, `cover`, `lock`, `thermostat` : nom de l'entité par défaut) |
 | `icon` | Icône de l'en-tête (une par défaut selon le type) |
 | `color` | Couleur d'accent (icône, courbe, barre de position ; l'arc d'une jauge sans `severity`) |
 | `rows` | Lignes supplémentaires sous `tile`, `gauge`, `tariff`, `ev`, `cover`, `lock` et `thermostat` |
@@ -78,8 +78,7 @@ Une grande valeur, avec une courbe d'historique facultative.
 
 ![tile](images/widget-tile-pc-dark.png)
 
-La courbe lit l'historique de Home Assistant (en cache 5 minutes). Un état non numérique est affiché formaté. Sans
-`title`, l'en-tête n'a pas de titre.
+La courbe lit l'historique de Home Assistant (en cache 5 minutes). Un état non numérique est affiché formaté.
 
 ### gauge
 
@@ -163,7 +162,7 @@ n'est envoyé.
 ![thermostat](images/widget-thermostat-pc-dark.png)
 
 Température actuelle, consigne avec − / + (`climate.set_temperature`, pas de l'appareil ou 0,5, entre `min_temp` et
-`max_temp`), action en cours (Chauffe, Refroidit, Inactif…) et mode avec préréglage. Les boutons sont inactifs quand
+`max_temp`), action en cours (Chauffe, Refroidit, Au repos…) et mode avec préréglage. Les boutons sont inactifs quand
 l'entité n'a pas une consigne unique (par exemple `heat_cool` avec une basse et une haute).
 
 ### climate
@@ -253,7 +252,7 @@ Véhicule électrique : anneau de batterie, état de charge, autonomie et sessio
 ![ev](images/widget-ev-pc-dark.png)
 
 État : « En charge · 2,28 kW », « Branchée », « Débranchée » ou « À l'arrêt ». L'anneau est vert pendant la charge, rouge
-sous 20 %. `power` est comparé en watts : avec un capteur en kW, réglez `threshold` en conséquence (par exemple `0.05`).
+sous 20 %. `power` est converti en watts selon son unité (W, kW ou MW ; sans unité = W) et comparé à `threshold` (W).
 
 ### divider
 
@@ -263,7 +262,7 @@ sous 20 %. `power` est comparé en watts : avec un capteur en kW, réglez `thres
 
 ## Widgets prêts à l'emploi
 
-*Ajouter un widget* propose 65 widgets prêts à l'emploi en 13 catégories, après les 10 types de base. Chacun est l'un des
+*Ajouter un widget* propose 65 widgets prêts à l'emploi en 13 catégories, après les types de base. Chacun est l'un des
 types ci-dessus avec des bornes et des couleurs raisonnables ; à l'insertion, ses champs d'entité sont remplis depuis
 votre Home Assistant (voir [Pré-remplissage des entités](Entities-FR#pré-remplissage-des-entités)). « dc » est la classe
 d'appareil ; les mots sont cherchés dans l'identifiant ou le nom de l'entité (en anglais ou en français).
@@ -310,7 +309,7 @@ d'appareil ; les mots sont cherchés dans l'identifiant ou le nom de l'entité (
 | Fuites d'eau | entities | | jusqu'à 6 binary_sensor dc moisture |
 | Vanne d'arrêt | cover | confirmée | une vanne (valve) |
 | Consommation d'eau | periods | m³, 2 décimales | sensor dc water (statistiques) |
-| Pression d'eau | gauge | 0–6 bar, rouge / 1,5 vert / 4 jaune | sensor dc pressure en bar, ou « eau » |
+| Pression d'eau | gauge | 0–6 bar, rouge / 1,5 vert / 4 jaune | sensor dc pressure en bar, ou dc pressure nommé « eau » |
 | Adoucisseur | entities | | « adoucisseur » / « softener » |
 
 **Énergie**
@@ -414,8 +413,12 @@ d'appareil ; les mots sont cherchés dans l'identifiant ou le nom de l'entité (
 
 ## Bibliothèque de widgets et copies liées
 
-*Nouveau en 0.3.0.* *Ajouter › Widgets › Bibliothèque de widgets* (ou *Bibliothèque* dans *Ajouter un widget*) ouvre tous les modèles de widgets dans une fenêtre : recherche, vrai aperçu à la taille d'un panneau PC ou d'un téléphone, réglages du widget et, sous chaque champ d'entité, *À choisir à chaque placement*. *Placer à gauche* / *Placer à droite* ajoutent une copie aux panneaux de la maison ou de la pièce choisie à côté. Détails : [Guide de l'éditeur › Bibliothèque de widgets](Editor-guide-FR#bibliothèque-de-widgets).
+*Nouveau en 0.3.0.* La *Bibliothèque de widgets* (*Ajouter › Widgets*, ou *Bibliothèque* dans *Ajouter un widget*)
+montre tous les modèles de widgets avec un vrai aperçu et leurs réglages ; *Placer à gauche* / *Placer à droite* ajoutent
+une copie aux panneaux de la maison ou d'une pièce. Une copie garde l'`id` du modèle dans `template` : *Mettre à jour*
+réapplique le modèle (la copie garde ses entités « à choisir à chaque placement »), *Détacher* la délie ; supprimer un
+modèle détache ses copies. Détails : [Guide de l'éditeur › Bibliothèque de widgets](Editor-guide-FR#bibliothèque-de-widgets).
 
-Une copie garde l'`id` du modèle dans `template`. Sa fenêtre affiche *Copie du modèle « … »* avec *Mettre à jour* (applique le modèle, garde les entités « à choisir » propres à la copie), *Ouvrir* et *Détacher* ; *Mettre à jour les N copies* dans la bibliothèque le fait pour tout le plan en une seule étape d'annulation. Supprimer un modèle détache ses copies, rien ne casse. Un type de widget inconnu de cette version est affiché comme tel et gardé tel quel.
+Un type de widget inconnu de cette version est affiché comme tel et gardé tel quel.
 
 Modèles, widgets et objets peuvent aussi se partager en YAML lisible ou en code compact (`MAQ1:`), sans vos entités : [Guide de l'éditeur › Partager](Editor-guide-FR#partager-et-importer-un-partage).

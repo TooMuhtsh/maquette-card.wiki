@@ -17,16 +17,17 @@ The resource is not loaded. Check *Settings › Dashboards › ⋮ › Resources
 
 ### The card looks old after an update
 The browser still has the previous file. Reload without cache; for a manual install, change the resource URL
-(`?v=2`). ⚙ Settings (top of the dialog) and the console banner show the version actually loaded.
+(`?v=2`). The loaded version is shown at the top of ⚙ Settings and in the console banner.
 
 ### "Editor not found" or "maquette-editeur.js does not match the card" *(0.3.0)*
-Since 0.3.0 the editor is a second file, `maquette-editeur.js`, loaded the first time you open it. HACS installs both. With a manual install, copy `maquette-editeur.js` into the same folder as `maquette-card.js` (only `maquette-card.js` is added as a resource), from the same release, then reload the page without cache. The card itself keeps working without it; only editing is unavailable.
+Since 0.3.0 the editor is a second file, `maquette-editeur.js`, loaded when you first open it. HACS installs both. For
+a manual install, copy it next to `maquette-card.js`, from the same release (only `maquette-card.js` is a resource),
+then reload without cache. Without it the card still works; only editing is unavailable.
 
 ### Which Home Assistant version?
 2023.9 or later, as declared to HACS (the card uses Home Assistant's state formatting, `hass.formatEntityState`). Valves
-(`valve.*` in a cover widget) need 2024.1, where the domain appeared. The card also relies
-on the entity, device and area registries and on Home Assistant's state formatting. Browsers: Chrome / Edge 111+,
-Safari 16.4+, Firefox 121+.
+(`valve.*` in a cover widget) need 2024.1, where the domain appeared. Browsers: Chrome / Edge 111+, Safari 16.4+,
+Firefox 121+.
 
 ### The "Maquette" dashboards are not in *Add dashboard*
 Older Home Assistant versions do not list custom dashboard strategies. Add the card to any dashboard instead (*Add
@@ -35,9 +36,8 @@ card › Maquette*), preferably in a view of type **Panel**.
 ## Editor
 
 ### I don't see the Edit plan button
-It is shown only to **administrators**, not in the card picker preview, not while the dashboard itself is in edit mode
-(click **Done**), and not when `editor: false` is set. To get it back, open the card in the code editor and remove
-`editor: false`.
+It is shown only to **administrators**, and never in the card picker preview, while the dashboard itself is in edit
+mode (click **Done**), or with `editor: false` (remove it in the card's code editor).
 
 ### "Plan changed elsewhere" when saving
 The dashboard card changed since you opened the editor (another browser, another tab, the YAML editor). Choose **Export
@@ -49,11 +49,15 @@ dashboard file.
 
 ### I lost my changes
 - Not saved: reopen the editor in the same browser, a draft is offered (**Resume**).
-- Saved, then regretted: *Export / import › Versions of this account* (the last five). *New in 0.3.0*: they are kept in your Home Assistant account, so they follow you from one device to another; each user has their own.
+- Saved, then regretted: *Export / import › Versions of this account* (the last five). *New in 0.3.0*: kept in your
+  Home Assistant account, so they follow you on every device; each user has their own.
 - After a clean-up: [Plans before clean-up](Clean-up-the-plan#undo-three-ways).
 
 ### "n elements without valid coordinates are ignored"
-Some rooms have fewer than three valid points, or some walls, openings, badges or texts have no valid coordinates (often after hand-editing the YAML), or lie more than 1 km (100,000 cm) from the origin. *New in 0.3.0*: when you save, the editor lists what the card ignores (items, invalid or unknown values, unknown keys: what, where, why) and you choose **Remove them** or **Keep them as they are** (copied unchanged, still ignored on display). Before, they were dropped silently.
+Rooms with fewer than three valid points, or walls, openings, badges or texts without valid coordinates (often after
+hand-editing the YAML) or more than 1 km (100,000 cm) from the origin. *New in 0.3.0*: when you save, the editor lists
+what the card ignores (items, invalid or unknown values, unknown keys: what, where, why); choose **Remove them** or
+**Keep them as they are** (kept unchanged, still ignored on display).
 
 ### My import is refused
 The text must be a Maquette plan (`type: custom:maquette-card`), with lists where lists are expected. Plans written with
@@ -61,8 +65,9 @@ the former French keys (`pieces`, `murs`…) from development versions are refus
 first ([CHANGELOG › Former French keys](https://github.com/TooMuhtsh/maquette-card/blob/main/CHANGELOG.md#former-french-keys)).
 
 ### Openings are not linked to my sensors when I draw them
-They are looked up in the room the opening borders: give the room its Home Assistant `area` (or name it like the area).
-Entities already on the plan are skipped. Use the suggestions of the opening's edit dialog (*Sensors* tab), or pick the entity by hand.
+They are looked up in the room the opening borders: give the room its Home Assistant `area` (or the area's name).
+Entities already on the plan are skipped. Use the suggestions in the opening's edit dialog (*Sensors* tab), or pick the
+entity by hand.
 
 ### Where is the side panel? *(0.2.0)*
 It is gone. Click an element: a small floating toolbar appears next to it; *Edit*, a double-click or Enter opens its
@@ -82,7 +87,9 @@ element goes to what lies underneath: select it from *Layers › Plan elements*.
 Use a **Panel** view; check `margin`; very large `furniture` or `texts` far from the rooms extend the frame.
 
 ### The zoom buttons have disappeared
-With a mouse, they appear when the pointer is over the plan. `interaction.lock_view: true` hides them, and so does `interaction.zoom_buttons: hidden`. On a phone they sit in the header by default (0.2.1), and in the editor too (*0.3.0*). On an empty plan they do not appear on hover.
+With a mouse, they fade out 5 s after the pointer leaves the plan and come back when it returns (*0.4.0*).
+`interaction.lock_view: true` or `interaction.zoom_buttons: hidden` hides them. On a phone they sit in the header by
+default (0.2.1), in the editor too (*0.3.0*). An empty plan has none.
 
 ### A room is not coloured
 It has no `temperature`, it is `outside: true` or a sub-area, or `temperature_tint: false` is set. Check that the sensor
@@ -96,8 +103,7 @@ Check the [active rule](Entities#the-active-rule): without `threshold`, only `on
 For a thermostat use `active_attribute: hvac_action`, for a plug `active: <power sensor>` with `threshold`.
 
 ### The weather doesn't show
-It is painted only on rooms with `outside: true`, never over indoor rooms. The editor's Ambience dialog warns when there
-are none.
+It is painted only on rooms with `outside: true`, never indoors. The editor warns when there are none.
 
 ### The ambience doesn't show in the editor
 It is drawn in the editor only while the *Ambience and animations* dialog is open.
@@ -117,13 +123,17 @@ Their direction comes from their `latitude` / `longitude` and the Home Assistant
 
 ### Animations are too much / do not play
 `animation_level: reduced` or `none`; the system "reduce motion" setting also stops loops. Animations pause when the
-card is off screen or the page is hidden.
+card is off screen or the page hidden.
 
 ### The window light has no blur, or the clouds do not move (wall tablet) *(0.3.0)*
-`effects: auto` (the default) switches to `light` on a touch screen: sun patches with sharp edges, a sky glow made of gradients, still clouds and fog. For the full look, set `effects: full` (⚙ Settings › Interaction › Animations › Effects). See [Ambience › Effects](Ambience#effects).
+`effects: auto` (the default) switches to `light` on a touch screen: sharp-edged sun patches, a gradient sky glow, still
+clouds and fog. For the full look: `effects: full` (⚙ Settings › Interaction › Animations › Effects). See
+[Ambience › Effects](Ambience#effects).
 
 ### The background image hides the rooms *(0.3.0)*
-Update to 0.3.0: room floors are see-through over the image (`background.room_opacity`, 0.6 by default; *Layers › Background image › Room floors*), and the temperature tint stays. Lower the value to see more of the image, `1` keeps opaque floors. Viewers only get the image with `show: always`.
+Since 0.3.0 room floors are see-through over the image (`background.room_opacity`, 0.6 by default; *Layers ›
+Background image › Room floors*); the temperature tint stays. Lower it to see more of the image; `1` = opaque floors.
+Outside the editor, the image only shows with `show: always`.
 
 ## Entities and widgets
 
@@ -147,7 +157,8 @@ entities (`day`, `week`, `month`, `year`).
 The `lock` widget never sends a code: operate it from its more-info.
 
 ### An entity is "not found" or never updates *(0.3.0)*
-*Clean up the plan* shows **Missing entities (N)** for entities of the plan that no longer exist in Home Assistant, with where each one is used, and replaces one everywhere in a single undo step. See [Clean up the plan](Clean-up-the-plan#missing-entities).
+*Clean up the plan* lists **Missing entities (N)**: plan entities that no longer exist in Home Assistant, where each
+is used, and a replacement applied everywhere in one undo step. See [Clean up the plan](Clean-up-the-plan#missing-entities).
 
 ### Unknown key warnings in the browser console
 `maquette-card : unknown key « … » (ignored)`: a typo or a key that does not exist. The [Reference](Reference) lists
@@ -170,7 +181,9 @@ No. It only reads your entities and calls the services described in [Entities](E
 Yes. The card makes no request outside your Home Assistant (see [Privacy](Privacy-security-and-performance)).
 
 ### Can I use a background image (a scanned plan)?
-Yes, since 0.2.0: *Layers › Background image*, per floor, with 2-point calibration. See [Floors › Background image](Floors#background-image). Trace the rooms over it; [Clean up the plan](Clean-up-the-plan) helps when the drawing is a bit off ("Round to 5 cm" is offered for traced plans).
+Yes, since 0.2.0: *Layers › Background image*, per floor, with 2-point calibration (see
+[Floors › Background image](Floors#background-image)). Trace the rooms over it; [Clean up the plan](Clean-up-the-plan)
+straightens the drawing afterwards (*Round to 5 cm* is offered for traced plans).
 
 ### Where are bugs and ideas reported?
 In the [issues](https://github.com/TooMuhtsh/maquette-card/issues) of the repository.

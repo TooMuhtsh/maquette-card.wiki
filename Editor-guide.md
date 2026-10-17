@@ -2,8 +2,8 @@
 
 # Editor guide
 
-The editor is built into the card. It edits a copy of the plan, shows it live, and writes it into the dashboard
-configuration when you **Save**.
+The editor is built into the card. It edits a copy of the plan, shows it live and writes it into the dashboard when
+you **Save**.
 
 - [Opening the editor](#opening-the-editor)
 - [Toolbar](#toolbar) · [Keyboard shortcuts](#keyboard-shortcuts)
@@ -26,16 +26,17 @@ configuration when you **Save**.
 The **Edit plan** button (ruler and pencil) sits at the top right of the card. It is shown only:
 
 - to Home Assistant **administrators**;
-- when `editor: false` is not set (⚙ *Settings › General › Edit button (pencil)*; to get a hidden button back, remove
+- unless `editor: false` is set (⚙ *Settings › General › Edit button (pencil)*; to get the button back, remove
   `editor: false` in the card's code editor);
-- outside the card picker and outside the dashboard's own edit mode.
+- outside the card picker and the dashboard's own edit mode.
 
 *New in 0.3.0.* The editor is a separate file, `maquette-editeur.js`, loaded the first time you open it (see
 [Installation](Installation)). If it is missing or from another version, the card keeps working and says so.
 
-When it opens, the drawing area is the plan plus a **margin** on every side (8 % of the plan, between 80 cm and 5 m, *new in 0.4.0*) (it grows when you draw near the edge).
-On a phone, the view is framed on the plan. If the plan contains elements without valid coordinates (a room without three
-points, a wall without ends), a message says how many will be removed at the next save.
+The drawing area is the plan plus a **margin** on every side (*new in 0.4.0*: 8 % of its longest side, between 80 cm and
+5 m); it grows when you draw near the edge. On a phone, the view is framed on the plan. Elements without valid
+coordinates (a room without three points, a wall without ends) are counted in a message: they will be removed at the
+next save.
 
 ## Toolbar
 
@@ -123,8 +124,10 @@ resize it (Shift keeps the proportions).
 - **Multiple selection** ([details](#multiple-selection)): counts, **Align** (left, centre, right, top, middle, bottom) with two or more badges, texts
   or furniture, **Distribute** horizontally or vertically with three or more, **Group**, **Duplicate**, **Delete**.
 - **Groups** (`groups`): the first click on a member selects the whole group, a second click the element alone.
-- **Duplicate** offsets the copy by 40 cm. **Copy** / **Paste** (Ctrl+C / Ctrl+V) work across floors of the same plan; there is no copy / paste between plans (use [templates](#my-templates) or
-  [export](#export-and-import)). *New in 0.2.1*: on phones and tablets, **Copy** is in the floating toolbar of the selection and **Paste** appears in the editor bar (or the ⋮ menu) once something is copied.
+- **Duplicate** offsets the copy by 40 cm. **Copy** / **Paste** (Ctrl+C / Ctrl+V) paste at the same position, on this
+  floor or another. The copy stays in the open page, not in the system clipboard: to reuse elements elsewhere, use
+  [templates](#my-templates) or [export](#export-and-import). *New in 0.2.1*: on phones and tablets, **Copy** is in the
+  floating toolbar and **Paste** in the editor bar (or the ⋮ menu) once something is copied.
 - **Delete** shows a message with **Undo**. Deleting a room keeps its furniture and sub-areas and offers to delete them
   too.
 - **Rotate** (furniture): ±15° and ±90° buttons, or the angle field.
@@ -164,7 +167,7 @@ it searches all tabs, ready-made widgets included, and lists name matches first.
 | **Devices** | Light (halo) · Plug / switch · Metered device (value and "active" from a power sensor) · Camera (blinks) · Motion sensor · Thermostat · Sensor (value) · TV / media · Any device |
 | **Openings** | **Create an opening** · Window + shutter + contact · Window + contact · Tilt and turn window · Door + shutter + contact · Door + contact · French window + shutter + contact · Sliding bay window · Interior door · Garage door · Gate |
 | **Furniture** | **Create furniture** · Sub-areas (Kitchen, Shower, Dining area, Lounge area, Office corner, Walk-in closet, Laundry room, Entrance, Sub-area) · 48 symbols in 8 categories, see [Furniture](Furniture) |
-| **Widgets** | The 10 basic types, the [**Widget library**](#widget-library) and **All widgets** (65 ready-made, see [Widgets](Widgets)); ← / → on a tile chooses the left or right panel |
+| **Widgets** | The basic types, the [**Widget library**](#widget-library) and **All widgets** (65 ready-made, see [Widgets](Widgets)); ← / → on a tile chooses the left or right panel |
 | **My templates** | Your saved badges, openings and widgets (custom furniture shows in its own category) |
 
 Devices ask for an entity (full picker, filtered by domain), then a click on the plan. Fields left empty are
@@ -221,8 +224,8 @@ Every dialog has **Hide in view** and **Bring to front / Send to back** (order i
 
 ### Multiple selection
 
-Select several elements (box, Ctrl+click, Ctrl+A): the floating toolbar acts on all of them (*Edit*, *Duplicate*, lock,
-*Delete*). *Edit* opens a dialog with the shared settings (**General**: **Align**, **Hide in view**, group name), the list of the
+Select several elements (box, Ctrl+click, Ctrl+A): the floating toolbar acts on all of them (*Edit*, *Duplicate*, *Copy*,
+lock, *Delete*). *Edit* opens a dialog with the shared settings (**General**: **Align**, **Hide in view**, group name), the list of the
 selection (**Selection**) and grouped actions (**Group**, lock, duplicate, delete), previewed together.
 
 ### Lock, named colors, badges in their room
@@ -313,7 +316,7 @@ openings and furniture.
 
 ## Widget library
 
-*New in 0.3.0.* **Add › Widgets › Widget library** (or *Library* in *Add a widget*, or ✎ on a widget template) opens every
+*New in 0.3.0.* **Add › Widgets › Widget library** (or *Library* in *Add widget*, or ✎ on a widget template) opens every
 widget template in one window: search, a real preview at PC panel or phone size, the widget's own settings and, under
 each entity field, *Ask each time it is placed*. **Place left** / **Place right** add a copy to the home or room panel;
 **New template**, **Duplicate**, **Delete** (copies are detached, nothing breaks).
@@ -321,7 +324,7 @@ each entity field, *Ask each time it is placed*. **Place left** / **Place right*
 ![The widget library: template list, real preview, settings, Place left / Place right](images/widget-library-pc-dark.png)
 
 A copy placed from a template is **linked** (`template`): its dialog shows *Copy of the “…” template* with **Update**
-(applies the template, keeps the copy's own entities), **Open** and **Detach**. **Update the N copies** in the library
+(applies the template, keeps the copy's "ask each time" entities), **Open** and **Detach**. **Update the N copies** in the library
 does it for the whole plan, after a confirmation, in one undo step.
 
 ## Share and import a share
@@ -378,13 +381,14 @@ weather, traces), **Light** ([light](Light), with a sample room previewed at any
 
 ## Settings
 
-⚙ **Settings** holds the card-wide options, in tabs: **General**, **Display**, **Features**, **Rooms and legend**,
-**People on the plan** (when people are shown), **Device badges**, **Interaction**, **Appearance** (*new in 0.4.0*, see [Themes](Themes-and-languages#themes)) and **About**. *Display* also holds *Named colors* and a link to the *Light* tab. Changes are previewed live and can
-be undone; a setting put back to its default is removed from the YAML; a number out of range is refused. The full list
-of fields and keys is in [Reference › Global settings](Reference#global-settings).
+⚙ **Settings** holds the card-wide options, in tabs: **General**, **Display**, **Appearance** (*new in 0.4.0*, see
+[Themes](Themes-and-languages#themes)), **Features**, **Rooms and legend**, **People on the plan** (when people are
+shown), **Device badges**, **Interaction** and **About**. *Display* also holds *Named colors* and a link to the *Light*
+tab. Changes are previewed live and can be undone; a setting put back to its default leaves the YAML; a number out of
+range is refused. All fields and keys: [Reference › Global settings](Reference#global-settings).
 
-Under the title: the installed version (*Maquette 0.3.0*) and two links, **Documentation** (the repository's README) and
-**Report an issue** (its issues). Give the version when you report a problem.
+Under the title: the installed version (e.g. *Maquette 0.4.0*), **Documentation** (the repository's README) and
+**Report an issue**. Give the version when you report a problem.
 
 ![Settings, General tab](images/settings-general-pc-dark.png)
 
@@ -392,13 +396,12 @@ Under the title: the installed version (*Maquette 0.3.0*) and two links, **Docum
 
 ## On a phone or tablet
 
-- The bar has two rows; less frequent buttons are in ⋮ **More tools**.
-- *New in 0.3.0.* The zoom buttons sit in the card header, like outside the editor, instead of covering the plan
-  (`interaction.zoom_buttons`: `map` keeps them on the plan).
-- Touch an element for its floating toolbar; its edit dialog and the other dialogs are full screen.
+- Less frequent buttons are in ⋮ **More tools** (see [Toolbar](#toolbar)).
+- *New in 0.3.0.* On a phone, the zoom buttons sit in the card header instead of covering the plan
+  (`interaction.zoom_buttons: map` keeps them on the plan).
+- Touch an element for its floating toolbar; dialogs and workshops are full screen.
 - Finish walls, fences and freeform rooms with **Done**. Pinch to zoom.
-- The Add widget dialog and the workshops are full screen; in *Create furniture* the preview stays at the top while
-  you scroll the form, and a long press removes a point.
+- In *Create furniture*, the preview stays at the top while you scroll the form; a long press removes a point.
 - Keyboard hints and the shortcuts button are hidden on touch-only screens.
 
 | Editor | More tools |

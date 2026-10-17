@@ -97,7 +97,8 @@ Default size in cm (width × depth). The colour is the default accent of a conne
 | | `pergola` | Pergola | 400 × 300 | louvres follow a linked `cover` |
 | | `shed` | Garden shed | 250 × 200 | two-sided roof, seen from above |
 
-*New in 0.2.1.* The **pergola** (posts and louvres) is bioclimatic when linked to a `cover`: the louvres narrow as it opens (`current_tilt_position`, otherwise `current_position`). The **garden shed** is drawn with its roof seen from above. Both are in the *Outdoor* category.
+*New in 0.2.1.* Linked to a `cover` (`entity`), the **pergola** is bioclimatic: its louvres narrow as it opens
+(`current_tilt_position`, else `current_position`).
 
 Round pieces have no mirror. An unknown `type` is drawn as a rectangle.
 
@@ -175,9 +176,9 @@ furniture:
 | `points` | `[[x, y], …]` in %, 2–24 points for a line, 3–24 for a polygon |
 | `style` | `filled` (default), `outline`, `dashed` |
 
-`color` must be `#rgb`…`#rrggbbaa`, a colour name or `var(--…)`. A connected custom piece keeps the accent and active
-look. Draw it with [Create furniture](Editor-guide#create-furniture): the workshop writes these values for you (rounded to
-two decimals so that 1 cm stays 1 cm on large pieces). Saved to *My templates*, a custom piece appears in its catalogue
-category (`category`, `keywords`).
+`color`: `#rgb`…`#rrggbbaa`, a colour name, `rgb()` / `hsl()`, `var(--…)` or a name from `palette`. A connected
+custom piece keeps the accent and active look. Draw it with [Create furniture](Editor-guide#create-furniture): the
+workshop writes these values for you (rounded to two decimals so that 1 cm stays 1 cm on large pieces). Saved to *My
+templates*, it appears in its catalogue category (`category`, `keywords`).
 
 ![Create furniture: selecting, dragging and resizing shapes in the preview](images/furniture-shapes.gif)

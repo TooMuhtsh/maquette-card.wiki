@@ -18,16 +18,16 @@ compagnon).
 
 ### La carte a l'air ancienne après une mise à jour
 Le navigateur a encore l'ancien fichier. Rechargez sans le cache ; pour une installation manuelle, changez l'URL de la
-ressource (`?v=2`). ⚙ Paramètres (en haut de la fenêtre) et la bannière de la console indiquent la version réellement
-chargée.
+ressource (`?v=2`). La version chargée est indiquée en haut de ⚙ Paramètres et dans la bannière de la console.
 
 ### « Éditeur introuvable » ou « maquette-editeur.js ne correspond pas à la carte » *(0.3.0)*
-Depuis la 0.3.0, l'éditeur est un second fichier, `maquette-editeur.js`, chargé à la première ouverture. HACS installe les deux. Avec une installation manuelle, copiez `maquette-editeur.js` dans le même dossier que `maquette-card.js` (seul `maquette-card.js` est ajouté comme ressource), de la même version, puis rechargez la page sans le cache. La carte elle-même fonctionne sans lui ; seule la modification est indisponible.
+Depuis la 0.3.0, l'éditeur est un second fichier, `maquette-editeur.js`, chargé à la première ouverture. HACS installe
+les deux. En installation manuelle, copiez-le à côté de `maquette-card.js`, de la même version (seul `maquette-card.js`
+est une ressource), puis rechargez sans le cache. Sans lui la carte fonctionne ; seule la modification est indisponible.
 
 ### Quelle version de Home Assistant ?
 2023.9 ou plus récente, comme déclaré à HACS (la carte utilise le formatage des états de Home Assistant,
-`hass.formatEntityState`). Les vannes (`valve.*` dans un widget `cover`) demandent la 2024.1, où ce domaine apparaît. La
-carte s'appuie aussi sur les registres des entités, appareils et pièces et sur le formatage des états de Home Assistant.
+`hass.formatEntityState`). Les vannes (`valve.*` dans un widget `cover`) demandent la 2024.1, où ce domaine apparaît.
 Navigateurs : Chrome / Edge 111+, Safari 16.4+, Firefox 121+.
 
 ### Les tableaux de bord « Maquette » ne sont pas dans *Ajouter un tableau de bord*
@@ -38,9 +38,9 @@ la carte à n'importe quel tableau de bord (*Ajouter une carte › Maquette*), d
 ## Éditeur
 
 ### Je ne vois pas le bouton Modifier le plan
-Il n'est affiché qu'aux **administrateurs**, pas dans l'aperçu du sélecteur de cartes, pas pendant que le tableau de bord
-lui-même est en mode édition (cliquez sur **Terminé**), et pas quand `editor: false` est réglé. Pour le retrouver, ouvrez
-la carte dans l'éditeur de code et retirez `editor: false`.
+Il n'est affiché qu'aux **administrateurs**, et jamais dans l'aperçu du sélecteur de cartes, pendant que le tableau de
+bord lui-même est en mode édition (cliquez sur **Terminé**), ni avec `editor: false` (à retirer dans l'éditeur de code
+de la carte).
 
 ### « Plan modifié ailleurs » à l'enregistrement
 La carte du tableau de bord a changé depuis l'ouverture de l'éditeur (autre navigateur, autre onglet, éditeur YAML).
@@ -52,11 +52,17 @@ YAML et collez-le dans le fichier de votre tableau de bord.
 
 ### J'ai perdu mes modifications
 - Pas enregistrées : rouvrez l'éditeur dans le même navigateur, un brouillon est proposé (**Reprendre**).
-- Enregistrées, puis regrettées : *Exporter / importer › Versions de ce compte* (les cinq dernières). *Nouveau en 0.3.0* : elles sont gardées dans votre compte Home Assistant, donc elles vous suivent d'un appareil à l'autre ; chaque utilisateur a les siennes.
+- Enregistrées, puis regrettées : *Exporter / importer › Versions de ce compte* (les cinq dernières). *Nouveau en
+  0.3.0* : gardées dans votre compte Home Assistant, elles vous suivent sur tous vos appareils ; chaque utilisateur a les
+  siennes.
 - Après un nettoyage : [Plans d'avant nettoyage](Clean-up-the-plan-FR#annuler-de-trois-façons).
 
 ### « n éléments sans coordonnées valides sont ignorés »
-Des pièces ont moins de trois points valides, ou des murs, ouvertures, pastilles ou textes n'ont pas de coordonnées valides (souvent après une modification du YAML à la main), ou sont à plus de 1 km (100 000 cm) de l'origine. *Nouveau en 0.3.0* : à l'enregistrement, l'éditeur liste ce que la carte ignore (éléments, valeurs invalides ou inconnues, clés inconnues : quoi, où, pourquoi) et vous choisissez **Les retirer** ou **Les garder tels quels** (copiés sans changement, toujours ignorés à l'affichage). Avant, ils étaient retirés sans rien dire.
+Des pièces de moins de trois points valides, ou des murs, ouvertures, pastilles ou textes sans coordonnées valides
+(souvent après une modification du YAML à la main) ou à plus de 1 km (100 000 cm) de l'origine. *Nouveau en 0.3.0* : à
+l'enregistrement, l'éditeur liste ce que la carte ignore (éléments, valeurs invalides ou inconnues, clés inconnues :
+quoi, où, pourquoi) ; choisissez **Les retirer** ou **Les garder tels quels** (gardés sans changement, toujours ignorés
+à l'affichage).
 
 ### Mon import est refusé
 Le texte doit être un plan Maquette (`type: custom:maquette-card`), avec des listes là où des listes sont attendues. Les
@@ -65,8 +71,8 @@ convertissez-les d'abord vers les clés anglaises
 ([CHANGELOG › Former French keys](https://github.com/TooMuhtsh/maquette-card/blob/main/CHANGELOG.md#former-french-keys)).
 
 ### Les ouvertures ne sont pas reliées à mes capteurs quand je les trace
-Ils sont cherchés dans la pièce que l'ouverture borde : donnez à la pièce son `area` Home Assistant (ou nommez-la comme la
-pièce Home Assistant). Les entités déjà sur le plan sont écartées. Utilisez les suggestions de la fenêtre d'édition de
+Ils sont cherchés dans la pièce que l'ouverture borde : donnez à la pièce son `area` Home Assistant (ou le nom de cette
+pièce). Les entités déjà sur le plan sont écartées. Utilisez les suggestions de la fenêtre d'édition de
 l'ouverture (onglet *Capteurs*), ou choisissez l'entité à la main.
 
 ### Où est passé le panneau latéral ? *(0.2.0)*
@@ -88,7 +94,9 @@ Utilisez une vue **Panneau** ; vérifiez `margin` ; de très grands `furniture` 
 le cadre.
 
 ### Les boutons de zoom ont disparu
-À la souris, ils apparaissent quand le pointeur survole le plan. `interaction.lock_view: true` les masque, `interaction.zoom_buttons: hidden` aussi. Sur téléphone ils sont par défaut dans l'en-tête (0.2.1), et aussi dans l'éditeur (*0.3.0*). Sur un plan vide, ils n'apparaissent pas au survol.
+À la souris, ils s'estompent 5 s après que le pointeur a quitté le plan et reviennent quand il y revient (*0.4.0*).
+`interaction.lock_view: true` ou `interaction.zoom_buttons: hidden` les masque. Sur téléphone ils sont par défaut dans
+l'en-tête (0.2.1), dans l'éditeur aussi (*0.3.0*). Un plan vide n'en a pas.
 
 ### Une pièce n'est pas colorée
 Elle n'a pas de `temperature`, elle est `outside: true` ou c'est une sous-zone, ou `temperature_tint: false` est réglé.
@@ -103,8 +111,8 @@ Vérifiez la [règle de l'état actif](Entities-FR#règle-de-létat-actif) : san
 puissance>` avec `threshold`.
 
 ### La météo ne s'affiche pas
-Elle n'est peinte que sur les pièces avec `outside: true`, jamais sur les pièces intérieures. La fenêtre Ambiance de
-l'éditeur prévient quand il n'y en a aucune.
+Elle n'est peinte que sur les pièces avec `outside: true`, jamais à l'intérieur. L'éditeur prévient quand il n'y en a
+aucune.
 
 ### L'ambiance ne s'affiche pas dans l'éditeur
 Elle n'est dessinée dans l'éditeur que tant que la fenêtre *Ambiance et animations* est ouverte.
@@ -127,10 +135,14 @@ Leur direction vient de leurs `latitude` / `longitude` et de la position de la m
 animations se mettent en pause quand la carte est hors de l'écran ou la page cachée.
 
 ### La lumière des fenêtres n'est pas floue, ou les nuages ne bougent pas (tablette murale) *(0.3.0)*
-`effects: auto` (le défaut) passe à `light` sur un écran tactile : taches de soleil au bord net, lueur du ciel faite de dégradés, nuages et brouillard immobiles. Pour le rendu complet, mettez `effects: full` (⚙ Paramètres › Interaction › Animations › Effets). Voir [Ambiance › Effets](Ambience-FR#effets).
+`effects: auto` (le défaut) passe à `light` sur un écran tactile : taches de soleil au bord net, lueur du ciel en
+dégradés, nuages et brouillard immobiles. Pour le rendu complet : `effects: full` (⚙ Paramètres › Interaction ›
+Animations › Effets). Voir [Ambiance › Effets](Ambience-FR#effets).
 
 ### L'image de fond cache les pièces *(0.3.0)*
-Passez à la 0.3.0 : le sol des pièces est translucide au-dessus de l'image (`background.room_opacity`, 0,6 par défaut ; *Calques › Image de fond › Sol des pièces*), et la teinte des températures reste. Baissez la valeur pour mieux voir l'image, `1` garde des sols opaques. Les visiteurs n'ont l'image qu'avec `show: always`.
+Depuis la 0.3.0, le sol des pièces est translucide au-dessus de l'image (`background.room_opacity`, 0,6 par défaut ;
+*Calques › Image de fond › Sol des pièces*) ; la teinte des températures reste. Baissez la valeur pour mieux voir
+l'image ; `1` = sols opaques. Hors de l'éditeur, l'image ne s'affiche qu'avec `show: always`.
 
 ## Entités et widgets
 
@@ -154,7 +166,9 @@ utilisez quatre entités (`day`, `week`, `month`, `year`).
 Le widget `lock` n'envoie jamais de code : commandez-la depuis son plus d'infos.
 
 ### Une entité est « introuvable » ou ne se met jamais à jour *(0.3.0)*
-*Nettoyer le plan* affiche **Entités introuvables (N)** pour les entités du plan qui n'existent plus dans Home Assistant, avec l'endroit où chacune sert, et en remplace une partout en une seule étape d'annulation. Voir [Nettoyer le plan](Clean-up-the-plan-FR#entités-introuvables).
+*Nettoyer le plan* liste les **Entités introuvables (N)** : entités du plan qui n'existent plus dans Home Assistant, où
+chacune sert, et un remplacement appliqué partout en une étape d'annulation. Voir
+[Nettoyer le plan](Clean-up-the-plan-FR#entités-introuvables).
 
 ### Avertissements de clé inconnue dans la console du navigateur
 `maquette-card : unknown key « … » (ignored)` : une faute de frappe ou une clé qui n'existe pas. La
@@ -180,7 +194,9 @@ Oui. La carte ne fait aucune requête en dehors de votre Home Assistant (voir
 [Vie privée](Privacy-security-and-performance-FR)).
 
 ### Puis-je utiliser une image de fond (un plan scanné) ?
-Oui, depuis la 0.2.0 : *Calques › Image de fond*, par étage, avec calibrage en 2 points. Voir [Étages › Image de fond](Floors-FR#image-de-fond). Tracez les pièces par-dessus ; [Nettoyer le plan](Clean-up-the-plan-FR) aide quand le dessin est un peu de travers (« Arrondir à 5 cm » est proposé pour les plans décalqués).
+Oui, depuis la 0.2.0 : *Calques › Image de fond*, par étage, avec calibrage en 2 points (voir
+[Étages › Image de fond](Floors-FR#image-de-fond)). Tracez les pièces par-dessus ; [Nettoyer le plan](Clean-up-the-plan-FR)
+redresse ensuite le dessin (*Arrondir à 5 cm* est proposé pour les plans décalqués).
 
 ### Où signaler les bugs et les idées ?
 Dans les [issues](https://github.com/TooMuhtsh/maquette-card/issues) du dépôt.

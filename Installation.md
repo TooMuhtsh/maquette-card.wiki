@@ -28,8 +28,7 @@ HACS adds the dashboard resource for you and downloads both files. Updates then 
 ## Manual installation
 
 1. Download `maquette-card.js` **and** `maquette-editeur.js` from the assets of the
-   [latest release](https://github.com/TooMuhtsh/maquette-card/releases/latest) (GitHub › *Releases*). Since 0.3.0 the
-   editor is a separate file that the card loads by itself the first time you open the editor.
+   [latest release](https://github.com/TooMuhtsh/maquette-card/releases/latest) (GitHub › *Releases*).
 2. Copy both to `/config/www/`, side by side (the `www` folder of your configuration; create it if needed, then restart
    Home Assistant once so that `/local/` is served).
 3. **Settings › Dashboards › ⋮ › Resources › Add resource**:

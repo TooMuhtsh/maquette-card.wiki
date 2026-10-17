@@ -68,7 +68,7 @@ alerts:
     entities: [binary_sensor.smoke_kitchen, binary_sensor.smoke_hall]   # une seule active suffit
     level: critical             # critical (rouge, défaut) | warning (ambre) | info (accent, sans pulsation)
     icon: mdi:smoke-detector
-  - name: Ouverture et personne à la maison
+  - name: Ouverture, maison vide
     type: openings              # toutes les ouvertures du plan (contact, sinon entity)
     when_away: true             # seulement quand personne n'est là
   - {name: Congélateur trop chaud, entity: sensor.freezer_temperature, above: -12, level: warning}

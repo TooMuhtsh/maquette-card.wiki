@@ -29,14 +29,17 @@ volet baissé).
 ## Zoom et déplacement
 
 - Boutons en bas à droite du plan : **Zoomer**, **Dézoomer**, **Toute la maison** (retour au plan entier), et **Revoir la
-  journée** quand le [replay](Replay-and-showcase-FR) est activé. À la souris, ils apparaissent quand le pointeur survole
-  le plan. *Nouveau en 0.4.0 :* ils s'estompent 5 s après que le pointeur a quitté le plan et reviennent quand il y
-  revient, au clavier ou d'un appui (un appui sur un bouton estompé ne fait que le faire revenir). **Zoomer** et
-  **Dézoomer** gardent leur place ; **Toute la maison** apparaît au-dessus d'eux.
+  journée** quand le [replay](Replay-and-showcase-FR) est activé. *Nouveau en 0.4.0 :* à la souris, ils s'estompent 5 s
+  après que le pointeur a quitté le plan et reviennent quand il y revient, au clavier ou d'un appui (un appui sur un
+  bouton estompé ne fait que le faire revenir). **Zoomer** et **Dézoomer** gardent leur place ; **Toute la maison**
+  apparaît au-dessus d'eux.
 - Ctrl+molette ou pincement sur le pavé tactile d'un ordinateur, pincement à deux doigts au téléphone ; glissez pour vous
   déplacer une fois zoomé.
 - `interaction.lock_view: true` désactive déplacement et zoom et masque les boutons (les touchers fonctionnent toujours).
-- *Nouveau en 0.2.1.* `interaction.zoom_buttons` choisit l'emplacement des boutons : `map` (sur le plan), `header` (dans l'en-tête, hors du plan), `hidden`, ou `auto` (défaut : dans l'en-tête sur un téléphone pour qu'ils ne cachent plus le plan, sur le plan sinon). Contrairement à `lock_view`, les masquer garde le pincement, le glissement et le toucher des pièces. Éditeur : ⚙ *Paramètres › Interaction*. *Nouveau en 0.3.0 :* dans l'éditeur les boutons ne sont jamais cachés : ils sont dans l'en-tête sur téléphone (ou avec `header`), sur le plan sinon.
+- *Nouveau en 0.2.1.* `interaction.zoom_buttons` : `map` (sur le plan), `header` (hors du plan), `hidden`, ou `auto`
+  (défaut : en-tête sur téléphone, plan sinon). Contrairement à `lock_view`, les masquer garde le pincement, le
+  glissement et le toucher des pièces. Éditeur : ⚙ *Paramètres › Interaction*. *Nouveau en 0.3.0 :* l'éditeur ne les
+  cache jamais : en-tête sur téléphone (ou avec `header`), plan sinon.
 
 ## Vue de pièce
 
@@ -153,12 +156,15 @@ effects: auto           # auto (light sur écran tactile) | full | light
 - `room_tap: more_info` ouvre le plus d'infos de l'entité `tap` de la pièce (sinon de sa `temperature`) ; `none` ne fait
   rien.
 - `reset_after` ferme la vue de pièce et les fiches, remet le zoom et ramène un replay en pause au direct (jamais pendant
-  l'édition ni pendant la lecture d'un replay). L'éditeur accepte jusqu'à 3600 s.
+  l'édition ni pendant la lecture d'un replay). L'éditeur accepte jusqu'à 86 400 s (24 h).
 - **Mode tablette murale** (`tablet: true`) : les puces du résumé et les panneaux latéraux sont masqués, le plan remplit la
   carte, en pleine page et centré. Avec `title: ""`, il n'y a pas d'en-tête (le bouton Modifier le plan rejoint les
   boutons de zoom). `tablet.summary` / `tablet.panels` font revenir les puces / panneaux ; `burn_in` (activé par défaut)
   décale toute la carte d'un pixel toutes les trois minutes, dans un rayon de 2 px, pour protéger l'écran.
-- Le [niveau d'animation](Ambience-FR#niveau-danimation) limite les mouvements. *Nouveau en 0.3.0 :* `effects` (⚙ *Paramètres › Interaction › Animations › Effets*) décide de ce qui est dessiné : `light` montre la lumière des fenêtres sans flou et garde nuages et brouillard immobiles ; `auto` choisit `light` sur écran tactile (téléphone, tablette) et `full` sinon. Il est indépendant de `animation_level`.
+- Le [niveau d'animation](Ambience-FR#niveau-danimation) limite les mouvements. *Nouveau en 0.3.0 :* `effects`
+  (⚙ *Paramètres › Interaction › Animations › Effets*) règle ce qui est dessiné : `light` = lumière des fenêtres sans
+  flou, nuages et brouillard immobiles ; `auto` = `light` sur écran tactile, `full` sinon. Indépendant de
+  `animation_level`.
 
 Conseillé pour une tablette murale :
 

@@ -40,7 +40,7 @@ On an empty plan the card offers three ways to start:
 
 ## 3. Draw the rooms
 
-1. Press **R** (or the *Rectangular room with walls* tool) and click two opposite corners. The room and its four walls
+1. Press **R** (or the *Rectangular room with its walls* tool) and click two opposite corners. The room and its four walls
    are created; walls shared with a neighbour are not duplicated.
 2. The new room is selected, with its floating toolbar: **Edit** (or double-click) opens its edit dialog; type its
    **Name**, then its exact **Width (cm)** and **Height (cm)**.
@@ -76,7 +76,7 @@ An open contact turns the opening red; a shutter is drawn outside, darker as it 
 
 ## 6. Add widgets next to the plan
 
-Below the left and right columns, **Add widget** opens the widget catalogue: 10 basic types and 65 ready-made widgets
+Below the left and right columns, **Add widget** opens the widget catalogue: the basic types and 65 ready-made widgets
 (CO₂ gauge, water leaks, lock, solar production…), filled from your entities. See [Widgets](Widgets).
 
 ## 7. Save
@@ -133,8 +133,8 @@ Coordinates are in **centimetres**, `x` to the right and `y` **downwards**.
 
 ## The demo
 
-The demo is a small simulated apartment (living room, bedroom, office, bathroom, entrance, balcony) where everything works: lights, shutters, weather, people,
-alerts, replay, cards. Nothing is sent to your home: services and history only reach the simulation.
+The demo is a small simulated home on two floors (living room, bedroom, office, bathroom, balcony downstairs; guest
+bedroom, workshop, shower room upstairs) where everything works: lights, shutters, weather, people, alerts, replay, cards. Nothing is sent to your home: services and history only reach the simulation.
 
 - Card picker: **Maquette — demo**, or `demo: true` on a Maquette card.
 - Dashboards: *Add dashboard › Maquette — demo*.
@@ -146,7 +146,7 @@ title: Demo
 language: en
 ```
 
-With `demo: true`, only `title` and `language` of the configuration are used. The demo has no editor.
+With `demo: true`, only `title`, `language`, `theme` and `css` of the configuration are used. The demo has no editor.
 
 The same demo also runs in a browser, without Home Assistant: [online demo](https://toomuhtsh.github.io/maquette-card/) (English or French,
 from your browser language).

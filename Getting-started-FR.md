@@ -79,7 +79,7 @@ Un contact ouvert rend l'ouverture rouge ; un volet est dessiné à l'extérieur
 
 ## 6. Ajouter des widgets à côté du plan
 
-Sous les colonnes gauche et droite, **Ajouter un widget** ouvre le catalogue des widgets : 10 types de base et 65 widgets
+Sous les colonnes gauche et droite, **Ajouter un widget** ouvre le catalogue des widgets : les types de base et 65 widgets
 prêts à l'emploi (jauge de CO₂, fuites d'eau, serrure, production solaire…), remplis avec vos entités. Voir
 [Widgets](Widgets-FR).
 
@@ -138,8 +138,8 @@ Les coordonnées sont en **centimètres**, `x` vers la droite et `y` **vers le b
 
 ## La démo
 
-La démo est un petit appartement simulé (séjour, chambre, bureau, salle de bain, entrée, balcon) où tout fonctionne :
-lumières, volets, météo, personnes, alertes, replay, fiches. Rien n'est envoyé à la maison : services et historique ne
+La démo est un petit logement simulé sur deux étages (séjour, chambre, bureau, salle de bain, balcon en bas ; chambre
+d'amis, atelier, salle d'eau en haut) où tout fonctionne : lumières, volets, météo, personnes, alertes, replay, fiches. Rien n'est envoyé à la maison : services et historique ne
 touchent que la simulation.
 
 - Sélecteur de cartes : **Maquette — démo**, ou `demo: true` sur une carte Maquette.
@@ -152,7 +152,7 @@ title: Démo
 language: fr
 ```
 
-Avec `demo: true`, seuls `title` et `language` de la configuration sont utilisés. La démo n'a pas d'éditeur.
+Avec `demo: true`, seuls `title`, `language`, `theme` et `css` de la configuration sont utilisés. La démo n'a pas d'éditeur.
 
 La même démo tourne aussi dans un navigateur, sans Home Assistant : [démo en ligne](https://toomuhtsh.github.io/maquette-card/) (en français ou en
 anglais, selon la langue du navigateur).

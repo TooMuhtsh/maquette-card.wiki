@@ -2,9 +2,8 @@
 
 # Entités
 
-Comment Maquette lit et affiche vos entités Home Assistant, domaine par domaine, ce que fait un toucher, et quels services
-elle peut appeler. Presque toute entité peut servir presque partout ; certains domaines ont un traitement particulier,
-décrit ici.
+Comment Maquette lit et affiche vos entités Home Assistant, ce que fait un toucher et quels services elle peut appeler.
+Presque toute entité sert presque partout ; les domaines traités à part sont décrits ici.
 
 - [Où vont les entités](#où-vont-les-entités)
 - [Pastilles](#pastilles) : les icônes rondes des appareils sur le plan
@@ -61,8 +60,11 @@ badges:
   neutres.
 - **Icône** : `icon`, sinon `mdi:circle`. L'éditeur écrit une icône d'après l'entité (sa propre icône, sa classe
   d'appareil, son domaine).
-- **Halo** : une lueur ambrée de rayon `halo` (cm) tant que la pastille est active, limitée à la pièce nommée dans `room` et aux pièces ouvertes sur elle (bord commun sans mur ni ouverture). *Nouveau en 0.2.1* : `room: false` donne un halo libre, jamais coupé ; l'éditeur propose *Automatique (pièce où elle est posée)* et *Aucune : halo libre* sous *Halo limité à une pièce*.
-  La couleur et la luminosité de la lampe ne sont pas utilisées ; n'importe quel domaine peut avoir un halo.
+- **Halo** : une lueur ambrée de rayon `halo` (cm) tant que la pastille est active, limitée à la pièce nommée dans `room`
+  et aux pièces ouvertes sur elle (bord commun sans mur ni ouverture). Tout domaine peut en avoir un. *Nouveau en 0.2.1* :
+  `room: false` donne un halo libre, jamais coupé (éditeur : *Halo limité à la pièce* › *Automatique (pièce où il est
+  posé)* / *Aucune : halo libre*). Avec la [lumière](Light-FR) de l'ambiance, le halo d'une `light.*` prend la couleur et
+  la luminosité de la lampe et, sans `room`, reste dans la pièce où il est posé.
 - **`alert: true`** : la pastille utilise l'animation *alerte* tant qu'elle est active (pulsation par défaut).
 - **Indisponible** : estompée (voir `badge_style` plus bas).
 - Les pastilles gardent la même taille à l'écran quel que soit le zoom.
@@ -116,12 +118,15 @@ thermostat, ou un capteur binaire template dans Home Assistant pour le reste.
 
 - Interrupteur dans les widgets `entities` et dans la vue de pièce (`homeassistant.toggle`), et interrupteur marche /
   arrêt dans l'en-tête d'une fiche. Dans une fiche, les lignes des listes montrent des valeurs, pas des interrupteurs.
-- `protected: true` retire l'interrupteur « arrêt » de la fiche de l'élément (frigo, congélateur…) ; un bouton
-  **Rallumer** apparaît quand il est éteint. Les interrupteurs de la vue de pièce et des panneaux latéraux ne suivent pas
-  `protected`.
-- *Nouveau en 0.3.0* : dans l'éditeur, donner une entité `switch.*` à une pastille, un meuble, une ouverture, un bouton de pièce ou un widget demande « Confirmer chaque appui ? » (Oui / Non, dans une notification) et écrit `confirm`. *Oui* est présélectionné quand l'interrupteur ressemble à un accès (porte, portail, garage, serrure… dans son id, son nom, son icône ou son appareil), car un interrupteur peut commander un portail. Les interrupteurs déjà dans un plan ne changent pas.
-- Une prise avec un capteur de puissance : `value` + `active` sur la puissance, `threshold: 5` (l'*Appareil mesuré* de
-  l'éditeur).
+- `protected: true` (frigo, congélateur…) : la fiche de l'élément n'a pas d'interrupteur « arrêt », seulement
+  **Rallumer** quand il est éteint ; dans la vue de pièce, son interrupteur ne peut que l'allumer. Les interrupteurs des
+  panneaux latéraux ignorent `protected`.
+- *Nouveau en 0.3.0* : dans l'éditeur, donner une entité `switch.*` à une pastille, un meuble, une ouverture, un bouton
+  de pièce ou un widget demande « Confirmer chaque appui ? » (Oui / Non, dans une notification) et écrit `confirm`. *Oui*
+  est présélectionné quand l'interrupteur ressemble à un accès (porte, portail, garage, serrure… dans son id, son nom, son
+  icône ou son appareil). Les interrupteurs déjà dans un plan ne changent pas.
+- Une prise avec un capteur de puissance : `value` + `active` sur la puissance et un `threshold` en W (l'*Appareil
+  mesuré* de l'éditeur écrit 20, *Remplir depuis l'appareil* 5).
 
 ### cover (volets, stores, portails, portes de garage)
 
@@ -138,8 +143,7 @@ thermostat, ou un capteur binaire template dans Home Assistant pour le reste.
 ### valve
 
 Widget `cover` avec `valve.open_valve` / `stop_valve` / `close_valve` ; l'ouverture est toujours confirmée. Demande
-Home Assistant 2024.1. Widget prêt à l'emploi
-*Vanne d'arrêt* (Eau).
+Home Assistant 2024.1. Widget prêt à l'emploi *Vanne d'arrêt* (Eau).
 
 ### lock
 
@@ -239,6 +243,7 @@ La liste complète :
 | Service | Quand |
 |---|---|
 | `homeassistant.toggle` | Interrupteurs des widgets `entities` et des `rows` dans les panneaux latéraux, lignes d'appareils et d'automatisations de la vue de pièce |
+| `homeassistant.turn_on` | Interrupteur d'une pastille `protected` dans la vue de pièce |
 | `light` / `switch` / `fan` / `input_boolean` / `humidifier` `.turn_on` / `.turn_off` | Interrupteur marche / arrêt de l'en-tête d'une fiche, sur l'entité de l'élément ; jamais « arrêt » si `protected` |
 | `scene.turn_on`, `script.turn_on`, `button.press`, `input_button.press` | Boutons **Activer** des listes des panneaux latéraux ; boutons de scènes de la vue de pièce |
 | `cover.open_cover` / `stop_cover` / `close_cover`, `valve.open_valve` / `stop_valve` / `close_valve` | Widgets `cover` (seulement pour une entité configurée dans un tel widget) |
@@ -246,10 +251,11 @@ La liste complète :
 | `climate.set_temperature` | Widgets `thermostat` |
 | `light.turn_on` / `turn_off`, `cover.open_cover` / `close_cover` | Boutons automatiques de la vue de pièce |
 | **n'importe quel** `domaine.service` | Boutons `actions` d'une pièce : le service, les `data` et la cible écrits dans la configuration par un administrateur |
+| `update.install` | Bouton **Mettre à jour** de la fenêtre de nouvelle version et de l'*À propos* de l'éditeur (administrateurs, installation par HACS) |
 
 Les services sensibles (déverrouiller, ouvrir une porte de garage, un portail ou une vanne, désarmer, lancer un script,
 tout service non reconnu comme sûr) ouvrent toujours un dialogue de confirmation qui nomme le vrai service, quel que soit
-le libellé du bouton. `confirm: true` le demande même pour un service sûr (boutons des pièces, bulles, ouvertures,
+le libellé du bouton. `confirm: true` le demande même pour un service sûr (boutons des pièces, pastilles, ouvertures,
 meubles, widgets). Détails : [Sécurité](Security-FR).
 
 ## Entités introuvables
@@ -285,9 +291,9 @@ Une ouverture sélectionnée affiche aussi des **suggestions** : « Contact libr
 
 ## Remplir depuis l'appareil
 
-Dans l'onglet *Fiche* de la fenêtre d'édition d'un meuble, d'une ouverture ou d'une pastille, **Remplir depuis l'appareil** construit
-une fiche avec les entités du même appareil Home Assistant (entités masquées et de configuration écartées), montre le vrai
-résultat, puis **Ajouter** ou **Remplacer la fiche** :
+Dans l'onglet *Fiche* d'un meuble, d'une ouverture ou d'une pastille, **Remplir depuis l'appareil** construit une fiche
+avec les entités du même appareil Home Assistant (entités masquées et de configuration écartées), montre le résultat, puis
+**Ajouter** ou **Remplacer la fiche** :
 
 | Élément | Widgets proposés |
 |---|---|

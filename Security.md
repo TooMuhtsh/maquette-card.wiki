@@ -29,7 +29,7 @@ The title is the action: *Unlock?*, *Open the door?*, *Turn on?*, *Turn off?*, *
 |---|---|
 | `turn_on`, `turn_off`, `toggle` of lights, switches, fans, input booleans, humidifiers, media players, climates, remotes, automations; settings of fans, humidifiers, climates, water heaters and media players | `lock.unlock`, `lock.open` |
 | `scene.turn_on`; values of `input_number`, `number`, `input_select`, `select` | `alarm_control_panel.alarm_disarm`, `alarm_trigger` |
-| `cover.close_cover`, `stop_cover`; `valve.close_valve`, `stop_valve` | Opening a cover, unless every target is a shutter, blind, curtain, awning or window (`device_class`): garage doors, gates, doors and covers without a class are confirmed |
+| `cover.close_cover`, `stop_cover`; `valve.close_valve`, `stop_valve` | Opening a cover, unless every target is a shade, shutter, blind, curtain, awning or window (`device_class`): garage doors, gates, doors and covers without a class are confirmed |
 | `lock.lock`; `alarm_control_panel.alarm_arm_*` | `valve.open_valve`, `set_valve_position`, `toggle` |
 | `homeassistant.turn_on` / `turn_off` / `toggle` when every target is in a safe domain | `script.*`, `button.press`, `input_button.press`, `automation.trigger`, `homeassistant.restart` / `stop`, `shell_command`, `rest_command`, `notify`… and **any service not listed as safe** |
 
@@ -93,8 +93,8 @@ furniture, and on list and thermostat widgets; **Confirm before acting** on cove
 
 *New in 0.3.0.* A **share** (templates, widgets and objects from another plan, see
 [Editor guide › Share](Editor-guide#share-and-import-a-share)) goes through the same checks, then shows what is
-imported, the commands it holds (sensitive ones marked), what was ignored (unknown kind or widget type, unknown or
-invalid settings) and one row per placeholder to match with your entities. Every imported command gets `confirm: true`;
+imported, its commands (sensitive ones marked), what was ignored (unknown kind or widget type, unknown or invalid
+settings) and one row per placeholder to match with your entities. Every imported command gets `confirm: true`;
 template ids are regenerated and links to templates removed. Limits: 1 MB, 200 elements, and a cap on the decompressed
 size of a compact code (`MAQ1:`). A share never replaces the plan.
 
@@ -106,8 +106,8 @@ YAML is read without its extended types. Drafts and copies kept in the browser a
 - **Run code.** Every value is checked before it is drawn: coordinates and numbers must be finite numbers, enumerated
   values must be known, texts are always shown as text. An invalid value is removed, with one warning in the browser
   console (`maquette-card : invalid value(s) removed: …`).
-- **Place things out of reach.** *New in 0.3.0.* Coordinates are bounded to ± 100,000 cm (1 km): an element placed
-  further away (e.g. `1e12`) is ignored, with a console warning, instead of breaking the framing and the editor.
+- **Place things out of reach.** *New in 0.3.0.* Coordinates are bounded to ± 100,000 cm (1 km): an element further
+  away (e.g. `1e12`) is ignored, with a console warning, instead of breaking the framing and the editor.
 - **Use a strange colour.** Colours accept `#rgb` to `#rrggbbaa`, `rgb()` / `hsl()` with numbers, a CSS colour name
   (`red`, `teal`…) or a theme variable (`var(--primary-color)`). Anything else is removed, so a colour can never load an
   image or restyle the page.

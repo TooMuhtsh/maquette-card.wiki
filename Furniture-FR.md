@@ -97,7 +97,8 @@ Taille par défaut en cm (largeur × profondeur). La couleur est l'accent par d�
 | | `pergola` | Pergola | 400 × 300 | lames suivant un `cover` lié |
 | | `shed` | Abri de jardin / cabanon | 250 × 200 | toit à deux pans, vu de dessus |
 
-*Nouveau en 0.2.1.* La **pergola** (poteaux et lames) devient bioclimatique quand elle est liée à un `cover` : les lames s'affinent en s'ouvrant (`current_tilt_position`, sinon `current_position`). L'**abri de jardin** est dessiné avec son toit vu de dessus. Les deux sont dans la catégorie *Extérieur*.
+*Nouveau en 0.2.1.* Liée à un `cover` (`entity`), la **pergola** devient bioclimatique : ses lames s'affinent en
+s'ouvrant (`current_tilt_position`, sinon `current_position`).
 
 Les meubles ronds n'ont pas de miroir. Un `type` inconnu est dessiné comme un rectangle.
 
@@ -174,9 +175,9 @@ furniture:
 | `points` | `[[x, y], …]` en %, 2 à 24 points pour un trait, 3 à 24 pour un polygone |
 | `style` | `filled` (plein, défaut), `outline` (contour), `dashed` (pointillé) |
 
-`color` doit être `#rgb`…`#rrggbbaa`, un nom de couleur ou `var(--…)`. Un meuble personnalisé connecté garde l'accent et
-l'aspect actif. Dessinez-le avec [Créer un meuble](Editor-guide-FR#créer-un-meuble) : l'atelier écrit ces valeurs pour
-vous (arrondies à deux décimales pour qu'1 cm reste 1 cm sur les grands meubles). Enregistré dans *Mes modèles*, un meuble
-personnalisé apparaît dans sa catégorie du catalogue (`category`, `keywords`).
+`color` : `#rgb`…`#rrggbbaa`, un nom de couleur, `rgb()` / `hsl()`, `var(--…)` ou un nom de `palette`. Un meuble
+personnalisé connecté garde l'accent et l'aspect actif. Dessinez-le avec [Créer un meuble](Editor-guide-FR#créer-un-meuble) :
+l'atelier écrit ces valeurs pour vous (arrondies à deux décimales pour qu'1 cm reste 1 cm sur les grands meubles).
+Enregistré dans *Mes modèles*, il apparaît dans sa catégorie du catalogue (`category`, `keywords`).
 
 ![Créer un meuble : sélectionner, glisser et redimensionner les formes dans l'aperçu](images/furniture-shapes.gif)

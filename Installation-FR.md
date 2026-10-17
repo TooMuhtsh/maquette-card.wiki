@@ -30,8 +30,7 @@ HACS ajoute la ressource du tableau de bord et télécharge les deux fichiers. L
 ## Installation manuelle
 
 1. Télécharger `maquette-card.js` **et** `maquette-editeur.js` dans les fichiers de la
-   [dernière version](https://github.com/TooMuhtsh/maquette-card/releases/latest) du dépôt (GitHub › *Releases*). Depuis
-   la 0.3.0, l'éditeur est un fichier à part que la carte charge d'elle-même à la première ouverture de l'éditeur.
+   [dernière version](https://github.com/TooMuhtsh/maquette-card/releases/latest) du dépôt (GitHub › *Releases*).
 2. Les copier tous les deux dans `/config/www/`, côte à côte (le dossier `www` de la configuration ; le créer au besoin, puis
    redémarrer Home Assistant une fois pour que `/local/` soit servi).
 3. **Paramètres › Tableaux de bord › ⋮ › Ressources › Ajouter une ressource** :

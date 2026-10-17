@@ -4,9 +4,9 @@
 
 ## Thèmes
 
-*Nouveau en 0.4.0.* Maquette propose sept thèmes. Choisissez-en un dans ⚙ *Paramètres › Apparence* ou avec `theme:`,
-retouchez quelques couleurs par-dessus, ou allez plus loin avec les variables CSS `--maquette-*` et votre propre CSS. Sans
-`theme:`, la carte utilise `ha` depuis la 0.4.0 : elle ressemble aux autres cartes de votre tableau de bord. `theme: material` garde le rendu d'avant la 0.4.0.
+*Nouveau en 0.4.0.* Sept thèmes, au choix dans ⚙ *Paramètres › Apparence* ou avec `theme:`. Retouchez quelques
+couleurs par-dessus, ou utilisez les variables CSS `--maquette-*` et votre propre CSS. Par défaut, `ha` : la carte
+ressemble aux autres cartes de votre tableau de bord. `theme: material` garde le rendu d'avant la 0.4.0.
 
 ![Les sept thèmes sur les widgets de la démo, en clair (à gauche) et en sombre (à droite) ; night est toujours sombre](images/themes-pc.png)
 
@@ -22,9 +22,9 @@ retouchez quelques couleurs par-dessus, ou allez plus loin avec les variables CS
 | `forest` (Forêt) | Vert | Suit Home Assistant |
 | `night` (Nuit) | Bleu nuit | Toujours sombre |
 
-`ocean`, `slate`, `sand`, `forest` et `night` sont des palettes complètes, chacune en version claire et sombre (les
-textes gardent un contraste d'au moins 4,5:1 sur leurs fonds). « Suit Home Assistant » : la version claire ou sombre est
-choisie d'après le mode sombre de votre thème Home Assistant, et change en direct.
+`ocean`, `slate`, `sand`, `forest` et `night` sont des palettes complètes, claires et sombres (contraste des textes
+d'au moins 4,5:1). « Suit Home Assistant » : la version claire ou sombre suit le mode sombre de votre thème Home
+Assistant, en direct.
 
 | `ocean`, sombre | `sand`, clair |
 |---|---|
@@ -39,7 +39,7 @@ type: custom:maquette-card
 theme: ocean
 ```
 
-ou un objet : `base` (un nom de thème, `material` s'il manque) et des retouches, une par clé `theme:` de la
+ou un objet : `base` (un nom de thème, `ha` s'il manque) et des retouches, une par clé `theme:` de la
 [table des variables](#variables-css) (`accent`, `wall`, `room_fill`, `radius`, `font`…) :
 
 ```yaml
@@ -50,13 +50,13 @@ theme:
   radius: 8
 ```
 
-Les retouches s'appliquent aussi bien à la version claire qu'à la sombre. Valeurs : une couleur (`#hex`, `rgb()`,
+Les retouches valent en clair comme en sombre. Valeurs : une couleur (`#hex`, `rgb()`,
 `hsl()`, nom CSS ou `var(--…)`, comme toutes les couleurs de la carte), une longueur (`12`, `12px`, `0.5rem`, `50%`) ou
 une police (`Inter, sans-serif`). Une valeur invalide ou une clé inconnue est retirée avec un avertissement dans la
 console du navigateur. Les clés sont dans la [Référence](Reference-FR#thèmes-et-css-personnalisé).
 
-`theme:` est un réglage propre à la carte : il ne change pas le thème de votre tableau de bord, et le thème du tableau
-de bord ne le remplace pas (avec `material` et `ha`, la carte y prend toujours ses couleurs de base).
+`theme:` ne touche que la carte, pas le thème de votre tableau de bord, et ce dernier ne le remplace pas (`material`
+et `ha` y prennent toujours leurs couleurs de base).
 
 ### Material Design 3 sur votre thème Home Assistant
 
@@ -75,8 +75,8 @@ Sur un thème sombre, la teinte de nuit est un peu renforcée pour rester visibl
 
 ### Variables CSS
 
-Chaque élément du rendu a une variable CSS publique `--maquette-*`. Sa clé `theme:` est la retouche du même nom.
-L'éditeur les liste toutes avec leur valeur actuelle (voir [plus bas](#dans-léditeur---paramètres--apparence)).
+Chaque élément du rendu a une variable CSS publique `--maquette-*` ; sa clé `theme:` est la retouche du même nom.
+L'éditeur les liste avec leur valeur actuelle (voir [plus bas](#dans-léditeur---paramètres--apparence)).
 
 | Variable | Clé `theme:` | Rôle | Type | Défaut |
 |---|---|---|---|---|
@@ -105,7 +105,7 @@ L'éditeur les liste toutes avec leur valeur actuelle (voir [plus bas](#dans-lé
 | `--maquette-radius` | `radius` | Rayon des coins de la carte | longueur | `var(--ha-card-border-radius,16px)` |
 | `--maquette-font` | `font` | Police des textes | police | `var(--ha-font-family-body,Roboto,system-ui,sans-serif)` |
 
-Cette table est celle de la [Référence](Reference-FR#variables-css), générée depuis le code de la carte.
+Même table que dans la [Référence](Reference-FR#variables-css), générée depuis le code de la carte.
 
 ### Ordre de priorité
 
@@ -145,27 +145,25 @@ css: |
 
 ### CSS personnalisé (`css:`)
 
-`css:` est ajouté en dernier dans la carte (son shadow DOM), après le thème, et aussi dans l'aperçu de l'éditeur. Il peut
+`css:` est ajouté en dernier dans la carte (son shadow DOM), après le thème, aperçu de l'éditeur compris. Il peut
 définir des variables ou habiller les éléments de la carte. Pour qu'une configuration partagée ou importée reste sûre, il
-est d'abord contrôlé et refusé **en entier** (rien n'est appliqué, un avertissement `maquette-card : custom css refused (…)`
-dans la console) :
+est refusé **en entier** (rien n'est appliqué, avertissement `maquette-card : custom css refused (…)` dans la console) :
 
 - s'il dépasse 20 Kio ;
 - s'il contient `@import`, `url()` autre qu'une `data:image` (png, jpeg, gif, webp, avif, svg+xml), `image-set()` ou
   `src()`, `expression()`, `javascript:` ou `vbscript:`, `-moz-binding` ou `behavior`, `</style`, ou une barre oblique
   inverse (un échappement CSS pourrait déguiser l'un des précédents).
 
-Les commentaires sont ignorés. Les noms de classes internes de la carte ne sont pas une interface publique et peuvent
-changer d'une version à l'autre ; les variables `--maquette-*`, non. Détails :
+Les commentaires sont ignorés. Les noms de classes internes peuvent changer d'une version à l'autre ; les variables
+`--maquette-*`, non. Détails :
 [Référence › Règles du CSS personnalisé](Reference-FR#règles-du-css-personnalisé).
 
 ### Dans l'éditeur : ⚙ Paramètres › Apparence
 
-- **Thème** : une vignette par thème, avec sa moitié claire et sa moitié sombre (une seule moitié pour `night`, toujours
-  sombre).
-- **Retouches** : Accent, Fond, Murs, Sol des pièces et Rayon des coins (0 à 32 px), par-dessus le thème choisi, en clair
-  comme en sombre. Le plan suit pendant que vous glissez, la valeur est écrite quand vous relâchez. × rend une valeur au
-  thème, **Réinitialiser** les rend toutes.
+- **Thème** : une vignette par thème, moitié claire et moitié sombre (`night` : sombre seulement).
+- **Retouches** : Accent, Fond, Murs, Sol des pièces et Rayon des coins (0 à 32 px), en clair comme en sombre. Le plan
+  suit pendant que vous glissez ; la valeur est écrite quand vous relâchez. × rend une valeur au thème,
+  **Réinitialiser** les rend toutes.
 - **CSS personnalisé** : le champ `css:`. Un CSS refusé affiche pourquoi (*CSS refusé (…) : rien n'est appliqué.*) et
   n'est jamais prévisualisé.
 - **Variables `--maquette-*`** : toutes les variables avec leur valeur actuelle ; un clic insère `variable: valeur;` au
@@ -181,13 +179,10 @@ L'interface (carte, éditeur, démo) existe en **anglais** et en **français**.
 language: auto   # auto (défaut) | en | fr
 ```
 
-- `auto` suit la langue de votre profil Home Assistant : français pour `fr*`, anglais pour toutes les autres langues.
-- Nombres et heures suivent la langue de Home Assistant (`1,840 W`, `1 840 W`). Les états des entités sont formatés par
-  Home Assistant, dans votre langue.
-- Changer de langue redessine la carte en direct.
-- ⚙ *Paramètres › Général › Langue de la carte*.
+- `auto` suit la langue de votre profil Home Assistant : français pour `fr*`, anglais sinon.
+- Nombres et heures suivent la langue de Home Assistant (`1,840 W`, `1 840 W`) ; les états des entités sont formatés
+  par Home Assistant.
+- Le changement s'applique en direct. Éditeur : ⚙ *Paramètres › Général › Langue de la carte*.
 
-Les clés de configuration sont toujours en anglais, quelle que soit la langue. Les noms, identifiants d'entités et textes
-que vous tapez sont gardés tels quels.
-
-Les captures de ce wiki sont en anglais ; en français, l'interface est la même avec les libellés traduits.
+Les clés de configuration sont toujours en anglais. Les noms, identifiants d'entités et textes que vous tapez sont
+gardés tels quels. Les captures de ce wiki sont en anglais ; l'interface française est la même, traduite.

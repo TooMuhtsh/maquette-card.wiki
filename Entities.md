@@ -2,8 +2,8 @@
 
 # Entities
 
-How Maquette reads and shows your Home Assistant entities, domain by domain, what a tap does, and which services it can
-call. Any entity can be used almost anywhere; some domains get a special treatment, listed here.
+How Maquette reads and shows your Home Assistant entities, what a tap does and which services it can call. Almost any
+entity works almost anywhere; the domains with a special treatment are listed here.
 
 - [Where entities go](#where-entities-go)
 - [Badges](#badges): the round device icons on the plan
@@ -59,8 +59,11 @@ badges:
   on a light colour (guessed from `color` if omitted). Inactive badges stay neutral.
 - **Icon**: `icon`, else `mdi:circle`. The editor writes an icon from the entity (its own icon, its device class, its
   domain).
-- **Halo**: an amber glow of radius `halo` (cm) while the badge is active, clipped to the room named in `room` and the rooms open onto it (shared edge with no wall or opening). *New in 0.2.1*: `room: false` gives a free halo, never clipped; the editor offers *Automatic (room it sits in)* and *None: free halo* under *Halo limited to a room*. The
-  light's colour and brightness are not used; any domain can have a halo.
+- **Halo**: an amber glow of radius `halo` (cm) while the badge is active, clipped to the room named in `room` and the
+  rooms open onto it (shared edge with no wall or opening). Any domain can have one. *New in 0.2.1*: `room: false` gives a
+  free halo, never clipped (editor: *Halo limited to room* › *Automatic (room it sits in)* / *None: free halo*). With the
+  [light](Light) of the ambience on, a `light.*` halo takes the lamp's colour and brightness and, without `room`, stays in
+  the room it sits in.
 - **`alert: true`**: the badge uses the *alert* animation while active (pulse by default).
 - **Unavailable**: faded (see `badge_style` below).
 - Badges keep the same size on screen whatever the zoom.
@@ -113,10 +116,13 @@ binary sensor in Home Assistant for anything else.
 
 - Toggle in `entities` widgets and in the room view (`homeassistant.toggle`), and an on / off switch in a card header.
   Inside a card, list rows show values, not toggles.
-- `protected: true` removes the "off" switch from the element's card (fridge, freezer…); a **Turn back on** button
-  appears when it is off. Room view and side-panel toggles do not follow `protected`.
-- *New in 0.3.0*: in the editor, giving a badge, a piece of furniture, an opening, a room button or a widget a `switch.*` entity asks "Confirm every tap?" (Yes / No, in a notification) and writes `confirm`. *Yes* is preselected when the switch looks like an access (door, gate, garage, lock… in its id, name, icon or device), since a switch can drive a gate. Switches already in a plan are unchanged.
-- A plug with a power sensor: `value` + `active` on the power, `threshold: 5` (the editor's *Metered device*).
+- `protected: true` (fridge, freezer…): the element's card has no "off" switch, only **Turn back on** when it is off; in
+  the room view its toggle can only turn it on. Side-panel toggles ignore `protected`.
+- *New in 0.3.0*: giving a `switch.*` entity to a badge, furniture, opening, room button or widget in the editor asks
+  "Confirm every tap?" (Yes / No, in a notification) and writes `confirm`. *Yes* is preselected when the switch looks like
+  an access (door, gate, garage, lock… in its id, name, icon or device). Switches already in a plan are unchanged.
+- A plug with a power sensor: `value` + `active` on the power and a `threshold` in W (the editor's *Metered device*
+  writes 20, *Fill from device* 5).
 
 ### cover (shutters, blinds, gates, garage doors)
 
@@ -131,8 +137,7 @@ binary sensor in Home Assistant for anything else.
 ### valve
 
 `cover` widget with `valve.open_valve` / `stop_valve` / `close_valve`; opening is always confirmed. Needs Home
-Assistant 2024.1. Ready-made widget
-*Shut-off valve* (Water).
+Assistant 2024.1. Ready-made widget *Shut-off valve* (Water).
 
 ### lock
 
@@ -227,6 +232,7 @@ Nothing is called without a tap; reading history, statistics and related items i
 | Service | When |
 |---|---|
 | `homeassistant.toggle` | Toggles of `entities` widgets and `rows` in side panels, device and automation rows of the room view |
+| `homeassistant.turn_on` | Room-view toggle of a `protected` badge |
 | `light` / `switch` / `fan` / `input_boolean` / `humidifier` `.turn_on` / `.turn_off` | On / off switch of a card header, on the element's own entity; never "off" when `protected` |
 | `scene.turn_on`, `script.turn_on`, `button.press`, `input_button.press` | **Activate** buttons in side-panel lists; scene buttons of the room view |
 | `cover.open_cover` / `stop_cover` / `close_cover`, `valve.open_valve` / `stop_valve` / `close_valve` | `cover` widgets (only for an entity configured in such a widget) |
@@ -234,6 +240,7 @@ Nothing is called without a tap; reading history, statistics and related items i
 | `climate.set_temperature` | `thermostat` widgets |
 | `light.turn_on` / `turn_off`, `cover.open_cover` / `close_cover` | Automatic buttons of the room view |
 | **any** `domain.service` | Room `actions` buttons: the service, `data` and target written in the configuration by an administrator |
+| `update.install` | **Update** button of the new-version window and of the editor's About (administrators, installs through HACS) |
 
 Sensitive services (unlock, open a garage door, a gate or a valve, disarm, run a script, any service not known as safe)
 always open a confirmation dialog that names the real service, whatever the button says. `confirm: true` asks for it
@@ -269,9 +276,8 @@ from the contact: Door" › **Apply**.
 
 ## Fill from device
 
-In the *Card* tab of the edit dialog of a furniture, opening or badge, **Fill from device** builds a card from the entities sharing
-the same Home Assistant device (hidden and configuration entities left out), shows the real result, then **Add** or
-**Replace card**:
+In the *Card* tab of a furniture, opening or badge, **Fill from device** builds a card from the entities of the same
+Home Assistant device (hidden and configuration entities left out), shows the result, then **Add** or **Replace card**:
 
 | Element | Proposed widgets |
 |---|---|

@@ -27,13 +27,15 @@ the plan between its left and right [panels](#side-panels), and the legend (temp
 ## Zoom and pan
 
 - Buttons at the bottom right of the plan: **Zoom in**, **Zoom out**, **Whole home** (back to the full plan), and
-  **Replay the day** when [replay](Replay-and-showcase) is on. With a mouse they appear when the pointer is over the
-  plan. *New in 0.4.0:* they fade out 5 s after the pointer leaves the plan and come back when it returns, with the
-  keyboard or on a tap (a tap on a faded button only brings it back). **Zoom in** and **Zoom out** keep fixed places;
-  **Whole home** appears above them.
+  **Replay the day** when [replay](Replay-and-showcase) is on. *New in 0.4.0:* with a mouse, they fade out 5 s after
+  the pointer leaves the plan and come back when it returns, with the keyboard or on a tap (a tap on a faded button
+  only brings it back). **Zoom in** and **Zoom out** keep fixed places; **Whole home** appears above them.
 - Ctrl+wheel or a touchpad pinch on a computer, a two-finger pinch on a phone; drag to pan once zoomed.
 - `interaction.lock_view: true` disables panning and zooming and hides the buttons (taps still work).
-- *New in 0.2.1.* `interaction.zoom_buttons` decides where the buttons sit: `map` (on the plan), `header` (in the header, off the plan), `hidden`, or `auto` (default: in the header on a phone so they no longer cover the plan, on the plan otherwise). Unlike `lock_view`, hiding them keeps pinching, dragging and room taps. Editor: ⚙ *Settings › Interaction*. *New in 0.3.0:* in the editor the buttons are never hidden: they sit in the header on a phone (or with `header`), on the plan otherwise.
+- *New in 0.2.1.* `interaction.zoom_buttons`: `map` (on the plan), `header` (off the plan), `hidden`, or `auto`
+  (default: header on a phone, plan otherwise). Unlike `lock_view`, hiding them keeps pinching, dragging and room taps.
+  Editor: ⚙ *Settings › Interaction*. *New in 0.3.0:* the editor never hides them: header on a phone (or with
+  `header`), plan otherwise.
 
 ## Room view
 
@@ -143,12 +145,14 @@ effects: auto           # auto (light on touch screens) | full | light
 
 - `room_tap: more_info` opens the more-info of the room's `tap` entity (else its `temperature`); `none` does nothing.
 - `reset_after` closes the room view and cards, resets the zoom and brings a paused replay back to live (never while
-  editing or while a replay plays). The editor allows up to 3600 s.
+  editing or while a replay plays). The editor allows up to 86,400 s (24 h).
 - **Wall tablet mode** (`tablet: true`): the summary chips and side panels are hidden, the plan fills the card, full page
   and centred. With `title: ""` there is no header (the Edit plan button joins the zoom buttons). `tablet.summary` /
   `tablet.panels` bring the chips / panels back; `burn_in` (on by default) moves the whole card by one pixel every
   three minutes, within 2 px, to protect the screen.
-- [Animation level](Ambience#animation-level) limits the motion. *New in 0.3.0:* `effects` (⚙ *Settings › Interaction › Animations › Effects*) decides how much is drawn: `light` shows window light without blur and keeps clouds and fog still; `auto` picks `light` on a touch screen (phone, tablet) and `full` otherwise. It is independent of `animation_level`.
+- [Animation level](Ambience#animation-level) limits the motion. *New in 0.3.0:* `effects` (⚙ *Settings › Interaction ›
+  Animations › Effects*) sets how much is drawn: `light` = window light without blur, still clouds and fog; `auto` =
+  `light` on a touch screen, `full` otherwise. Independent of `animation_level`.
 
 Recommended for a wall tablet:
 

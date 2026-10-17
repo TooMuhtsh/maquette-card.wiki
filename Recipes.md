@@ -2,8 +2,8 @@
 
 # Recipes
 
-Concrete setups, each with the YAML the editor writes and the editor path. Entity ids are examples: replace them with
-yours. Every snippet is a fragment of the card configuration (merge it with your own lists).
+Concrete setups: the YAML and the editor path. Entity ids are examples. Each snippet is a fragment of the card
+configuration: merge it with your own lists.
 
 - [Door, shutter and contact](#door-shutter-and-contact)
 - [Bay window with two leaves](#bay-window-with-two-leaves)
@@ -61,7 +61,7 @@ openings:
 
 ## Water leak detector
 
-A badge that blinks when wet, a full-plan alert, and a list of all leak sensors in a side panel.
+A badge that pulses when wet, a full-plan alert, and a list of all leak sensors in a side panel.
 
 ```yaml
 badges:
@@ -69,7 +69,7 @@ badges:
     pos: [120, 60]
     icon: mdi:water-alert
     color: "#d93025"
-    alert: true                 # blinks while wet
+    alert: true                 # pulses while wet (alert animation)
 alerts:
   - name: Water leak
     entities: [binary_sensor.kitchen_leak, binary_sensor.bathroom_leak]
@@ -80,8 +80,8 @@ panels:
     - {type: entities, title: Water leaks, icon: mdi:water-alert, entities: [binary_sensor.kitchen_leak, binary_sensor.bathroom_leak]}
 ```
 
-Editor: *Add › Devices › Sensor*; *Ambience and animations › Full-plan alerts › Alert on entities*; *Add widget ›
-Water › Water leaks* (all your `moisture` sensors are filled in). A leak sensor that is `on` shows in red in the list.
+Editor: *Add › Devices › Any device*; *Ambience and animations › Full-plan alerts › Alert on entities*; *Add widget ›
+Water › Water leaks* (your `moisture` sensors are filled in). A leak sensor that is `on` shows in red in the list.
 
 ## CO2 in every room
 
@@ -199,7 +199,8 @@ panels:
 ```
 
 A longer `duration` (120 min) suits the inertia of a heated floor. The thermostat widget changes the set point only
-(`climate.set_temperature`); modes stay in Home Assistant. *New in 0.3.0*: a piece of furniture or a badge on a `climate` with no `attribute` or `value` shows the target temperature (or the low – high range) by itself.
+(`climate.set_temperature`); modes stay in Home Assistant. *New in 0.3.0*: a badge or furniture on a `climate` with no
+`attribute` or `value` shows the target temperature (or the low – high range) by itself.
 
 ## Gate and garage door with confirmation
 
@@ -245,7 +246,7 @@ ambience:
   energy: {threshold: 20}
 ```
 
-Editor: *Fill from device* (*Card* tab of the panel's edit dialog) builds this card from the meter's entities.
+Editor: **Fill from device** (*Card* tab of the panel) builds a similar card from the meter's entities.
 
 ## Fridge that must never be switched off
 
@@ -310,8 +311,8 @@ rooms:
       - {name: All off, icon: mdi:power, action: homeassistant.turn_off, target: room, confirm: true}
 ```
 
-`target: room` uses the room's area (all its entities of the service's domain without an area). These buttons call
-exactly what is written: add `confirm: true` to anything that should not happen by mistake.
+`target: room` targets the room's `area`; without one, the room's entities of the service's domain. These buttons call
+exactly what is written: add `confirm: true` to anything that must not happen by mistake.
 
 ## Bioclimatic pergola
 
@@ -331,17 +332,23 @@ Editor: *Add › Furniture › Outdoor › Pergola*, then *Connected › Entity*
 
 *New in 0.3.0.* Build the widget once as a template, then place copies that stay linked to it.
 
-1. *Add › Widgets › Widget library › New template*; set it up, tick *Ask each time it is placed* under the entity fields that change from room to room (for example the CO₂ sensor).
-2. In the library, *Place left* or *Place right* adds a copy to the panels of the home or of the room chosen in the list next to them: the copy asks for its own entity.
-3. Later, change the template and press **Update the N copies**: every copy follows, and keeps its own entities. A copy opened on its own shows *Copy of the “…” template* with *Update*, *Open* and *Detach*.
+1. *Add › Widgets › Widget library › New template*; tick *Ask each time it is placed* under the entity fields that
+   change from room to room (for example the CO₂ sensor).
+2. In the library, *Place left* or *Place right* adds a copy to the panels of the home or of the room chosen next to
+   them; the copy asks for its own entity.
+3. Change the template, then **Update the N copies**: every copy follows and keeps its own entities. An opened copy shows
+   *Copy of the “…” template* with *Update*, *Open* and *Detach*.
 
 ## Share a widget
 
 *New in 0.3.0.* Send a widget, a template or a piece of furniture to someone else without your entities.
 
 1. Select it, then *Share* in the floating bar (or *Share…* in *Export / import the plan*).
-2. Choose the *compact code* (`MAQ1:…`) for a messaging app, or the YAML. Your entities are replaced by placeholders; *Keep my entities* shares them as they are.
-3. The other person pastes it in *Export / import the plan*, matches each placeholder with an entity (*Fill from a device* proposes a whole device), then adds it to their templates or places it on the plan. Commands in a share always ask for confirmation.
+2. Choose the *Compact code* (`MAQ1:…`) for a messaging app, or the YAML. Your entities become placeholders; *Keep my
+   entities* shares them as they are.
+3. The other person pastes it in *Export / import the plan*, picks an entity for each placeholder (*Fill from a device*
+   proposes a whole device), then adds it to their templates or places it on the plan. Imported commands always ask for
+   confirmation.
 
 ## Wall tablet
 

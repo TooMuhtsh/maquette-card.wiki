@@ -17,7 +17,9 @@ What Maquette stores, what it sends, what it can do in your home, and what it co
 | `maquette-brouillon:<id>` | The unsaved editor draft (the whole plan) | While editing, removed when it equals the saved plan |
 | `maquette-versions:<id>` | Fallback copy of the last 5 saved versions and the last 3 plans before clean-up (since 0.3.0 they live in your Home Assistant account, see below) | After a save or a clean-up |
 | `maquette-calques:<id>` | Layers a viewer hid with the Layers button | When used |
-| `maquette-rouvrir:<id>` (sessionStorage) | Selection and grid, to reopen the editor after a save | 30 seconds |
+| `maquette-etage:<id>` | Last floor shown | When the floor changes |
+| `maquette-version-vue`, `maquette-version-ignoree` | Last version whose *What's new* was shown; version postponed with *Later* (*new in 0.4.0*) | Administrators |
+| `maquette-rouvrir:<id>` (sessionStorage) | Selection, grid and floor, to reopen the editor after a save | 30 seconds |
 
 - *Since 0.3.0*, the saved versions are also stored in **your Home Assistant user data** (`frontend/set_user_data`, key
   `maquette-versions:<id>`, compressed, 1 MB per card): only your own account reads them, on every device, and nothing
@@ -38,6 +40,7 @@ example on a shared or wall-mounted device). Do not put secrets such as codes in
 | `search/related` | Automations, scenes and scripts of a room |
 | `lovelace/config`, `lovelace/config/save` | Editor save |
 | `frontend/get_user_data`, `frontend/set_user_data` | Saved versions of your account (*new in 0.3.0*) |
+| `update/release_notes` | Notes of a new version, from the HACS update entity (administrators, *new in 0.4.0*) |
 | `/static/mdi/iconList.json` (from Home Assistant) | Icon search in the editor |
 
 - A person's avatar is loaded from its `entity_picture` only when Home Assistant serves it (a path starting with `/`);
@@ -49,7 +52,8 @@ example on a shared or wall-mounted device). Do not put secrets such as codes in
 Nothing happens without a tap. The services it can call are listed in
 [Entities › Services Maquette can call](Entities#services-maquette-can-call): toggles, the buttons of `cover`, `lock`
 and `thermostat` widgets, *Activate* buttons for scenes, scripts and buttons, and room `actions` (any `domain.service`
-written by an administrator).
+written by an administrator). *Since 0.4.0*, an administrator can also start the HACS update (`update.install`) from the
+new version window or ⚙ *Settings › About*.
 
 Sensitive services (unlock, open a garage door, disarm, run a script, any service not known as safe) always open a
 confirmation dialog naming the real service and entities; `confirm: true` confirms the others too. See
@@ -70,7 +74,7 @@ removed as invalid; a plan can never run code nor load anything from another sit
 
 ## Performance
 
-- *Since 0.3.0*, two files: `maquette-card.js` (about 300 KB minified: the card, both languages, the demo), loaded with
+- *Since 0.3.0*, two files: `maquette-card.js` (about 340 KB minified: the card, both languages, the demo), loaded with
   the dashboard, and `maquette-editeur.js` (the editor, the clean-up engine, the YAML reader), loaded only the first time
   someone opens the editor. People who never edit never download it.
 - At rest the plan barely uses the CPU: energy flow dots move at 10 steps per second, dawn and dusk fade in small steps,
@@ -79,8 +83,7 @@ removed as invalid; a plan can never run code nor load anything from another sit
 - `effects: light` (default on touch screens with `effects: auto`) draws the window light without blur and keeps clouds
   and fog still; force `effects: full` on a powerful wall tablet if you prefer the full rendering.
 - The plan is drawn once, then each Home Assistant update only changes what depends on the entities of the plan.
-- Animations are CSS and SVG, and pause while the card is off screen or the page is hidden; weather and energy flows are redrawn only when
-  their entity changes.
+- Weather and energy flows are redrawn only when their entity changes.
 - History is read on demand: charts and trends per entity (cached 5 minutes), statistics (cached 5 minutes), and the
   replay (every entity of the plan over 1–72 hours, loaded when you open it). On a slow server, keep `replay.hours` low.
 - On a low-power wall tablet: `animation_level: reduced`, and `show_furniture: false` if you do not need the furniture.

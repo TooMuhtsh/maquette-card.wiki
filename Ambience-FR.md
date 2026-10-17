@@ -3,10 +3,9 @@
 # Ambiance
 
 Des calques facultatifs qui rendent le plan vivant : le jour et la nuit, la vraie météo, les traces de ce qui vient de
-changer, les flux d'énergie, les personnes et, *nouveau en 0.2.0*, la [lumière](Light-FR) (soleil, ciel, lune et lampes).
-Discrets par défaut, dessinés sous les pastilles, jamais dans l'éditeur (sauf en aperçu en direct tant que la fenêtre
-*Ambiance et animations* est ouverte). Tout vient de Home Assistant : aucun
-service extérieur.
+changer, les flux d'énergie, les personnes et la [lumière](Light-FR) (soleil, ciel, lune et lampes). Discrets par défaut,
+dessinés sous les pastilles, absents de l'éditeur (sauf en aperçu en direct tant que la fenêtre *Ambiance et animations*
+est ouverte). Tout vient de Home Assistant : aucun service extérieur.
 
 - [L'activer](#lactiver) · [Intensité et nord](#intensité-et-nord)
 - [Jour et nuit](#jour-et-nuit) · [Lumière](Light-FR) · [Météo](#météo) · [Traces](#traces) · [Flux d'énergie](#flux-dénergie) · [Personnes](#personnes)
@@ -28,14 +27,14 @@ ambience:
   light: true               # activée par défaut, voir Lumière
 ```
 
-Dès que `ambience` existe (même `ambience: {}`), **jour et nuit** et **traces** sont activés ; mettez-les à `false` pour
-les couper. La **lumière** aussi est activée (`light: false` pour la couper). Météo, flux d'énergie et personnes restent
-désactivés tant que vous ne les réglez pas.
+Dès que `ambience` existe (même `ambience: {}`), **jour et nuit**, **traces** et **lumière** sont activés (`false` coupe
+chacun). Météo, flux d'énergie et personnes restent désactivés tant que vous ne les réglez pas.
 
-Éditeur : *Ambiance et animations*. *Nouveau en 0.2.0* : une fenêtre à 6 onglets, comme ⚙ Paramètres : **Général**
-(ambiance du plan, intensité, **Nord du plan (°)**, jour et nuit, météo, traces), **Lumière** (voir [Lumière](Light-FR)),
-**Personnes**, **Énergie**, **Animations** et **Alertes**. Le plan derrière montre l'ambiance en direct ; l'onglet Lumière
-ajoute une pièce fictive avec une heure et une météo d'aperçu. Rien n'est enregistré avant **Appliquer** ou **Enregistrer**.
+Éditeur : *Ambiance et animations*, une fenêtre à 6 onglets comme ⚙ Paramètres : **Général** (ambiance du plan,
+intensité, **Nord du plan (°)**, jour et nuit, météo, traces), **Lumière** (voir [Lumière](Light-FR)), **Personnes**,
+**Énergie**, **Animations** et **Alertes**. Le plan derrière montre l'ambiance en direct ; l'onglet Lumière ajoute une
+pièce fictive avec une heure et une météo d'aperçu. Les changements s'enregistrent avec l'éditeur (**Appliquer** ou
+**Enregistrer**).
 
 | Ordinateur | Téléphone |
 |---|---|
@@ -45,8 +44,8 @@ ajoute une pièce fictive avec une heure et une météo d'aperçu. Rien n'est en
 
 - `intensity` : `subtle` = 0,45, `normal` = 0,7, `strong` = 1, ou n'importe quel nombre de 0 à 1. Sur un thème sombre, une
   teinte de nuit discrète est renforcée pour rester visible.
-- `north` : la direction du nord géographique sur votre dessin, en degrés dans le sens horaire depuis le haut (0 = haut,
-  90 = droite, 45 = haut droite). Elle oriente le soleil, le vent et la direction des personnes absentes.
+- `north` : le nord géographique sur votre dessin, en degrés dans le sens horaire depuis le haut (0 = haut, 90 = droite,
+  45 = haut droite). Il oriente le soleil, le vent et la direction des personnes absentes.
 
 ## Jour et nuit
 
@@ -59,21 +58,22 @@ ambience:
 |---|---|---|
 | `sun` | `sun.sun` | Entité soleil (`elevation`, `azimuth`, `next_setting`) |
 | `intensity` | `1` | Facteur appliqué à `ambience.intensity` (0 à 2) |
-| `marker` | `true` | Icône de soleil au bord du plan, du côté du soleil, avec élévation, azimut et heure du coucher dans son infobulle |
+| `marker` | `true` | Icône de soleil au bord du plan, du côté du soleil ; son infobulle donne élévation, azimut et heure du coucher |
 
-- **Nuit** : une teinte bleue commence quand le soleil est à 2° au-dessus de l'horizon et est complète à −12° ; elle est
-  plus forte sur les [espaces extérieurs](Drawing-the-plan-FR#espaces-extérieurs).
-- **Lumière du soleil** : tant que le soleil est levé, les espaces extérieurs reçoivent un dégradé de lumière venant du
-  côté du soleil (azimut + `north`), orange chaud quand le soleil est bas, jaune pâle plus haut.
-- Rafraîchi toutes les 30 secondes. Les fondus de l'aube et du crépuscule durent 40 secondes, par petits pas réguliers (deux par seconde au plus). *Nouveau en 0.3.0* : avant, une transition continue était redessinée à chaque image.
+- **Nuit** : une teinte bleue commence quand le soleil est à 2° au-dessus de l'horizon et est complète à −12° ; plus
+  forte sur les [espaces extérieurs](Drawing-the-plan-FR#espaces-extérieurs).
+- **Lumière du soleil** : tant que le soleil est levé, les espaces extérieurs reçoivent un dégradé venant du côté du
+  soleil (azimut + `north`), orange chaud quand le soleil est bas, jaune pâle plus haut.
+- Rafraîchi toutes les 30 secondes ; l'aube et le crépuscule se fondent en 40 secondes, par petits pas (deux par seconde
+  au plus).
 - À l'intérieur, le soleil, le ciel et la lune sont dessinés par la [lumière](Light-FR).
 
 ![La nuit sur l'appartement de démo : la lune, à sa position calculée, éclaire par la fenêtre de la salle de bain](images/night-pc-dark.png)
 
 ## Météo
 
-La météo de Home Assistant peinte **sur les espaces extérieurs** (`outside: true`). L'éditeur prévient quand le plan n'en
-a aucun.
+La météo de Home Assistant, peinte **sur les espaces extérieurs** seulement (`outside: true`), jamais sur les pièces
+intérieures. L'éditeur prévient quand le plan n'en a aucun.
 
 ```yaml
 ambience:
@@ -93,13 +93,12 @@ ambience:
 | `windy`, `windy-variant` | Longs traits de vent |
 
 - **Nuages** : leur nombre suit `cloud_coverage` quand l'entité l'a, sinon la condition ; ils dérivent plus vite avec le
-  vent et s'estompent la nuit.
-- *Nouveau en 0.2.0* : `cloud_coverage` gradue aussi le soleil direct de la [lumière](Light-FR) ; nuages, brouillard et
-  pluie ne sont peints que sur les extérieurs, jamais sur les pièces intérieures.
-- *Nouveau en 0.3.0* : pluie, averse, neige, grêle et vent glissent avec une animation CSS au lieu de SMIL (même direction, même distance, même vitesse). Elle tourne sans redessiner le plan : pluie ou neige coûtent à peu près autant que l'absence de météo.
+  vent et s'estompent la nuit. `cloud_coverage` gradue aussi le soleil direct de la [lumière](Light-FR).
 - **Direction** : `direction` en degrés (135 par défaut : du haut gauche vers le bas droite), ou `wind` pour suivre le vrai
   vent (`wind_bearing` + `north`, au-dessus de 3 km/h ; `wind_speed` en km/h, m/s, mph ou nœuds).
 - `intensity` : facteur de 0 à 2 appliqué à `ambience.intensity`.
+- *Nouveau en 0.3.0* : pluie, neige, grêle et vent bougent sans redessiner le plan ; ils coûtent à peu près autant que
+  l'absence de météo.
 
 | Pluie | Neige | Orage | Brouillard |
 |---|---|---|---|
@@ -121,7 +120,7 @@ ambience:
 - Ouvertures, pastilles et meubles connectés laissent des traces ; les entités `sensor`, `weather`, `sun` et `zone` non,
   ni les passages à `unavailable` / `unknown`.
 - Un redémarrage de Home Assistant (beaucoup d'entités qui changent en même temps) ne laisse pas de traces.
-- `duration` : jusqu'à 240 minutes (le curseur de l'éditeur va jusqu'à 60) ; `color` : l'accent du thème par défaut.
+- `duration` : jusqu'à 240 minutes (10 par défaut) ; `color` : l'accent du thème par défaut.
 
 ## Flux d'énergie
 
@@ -142,8 +141,8 @@ ambience:
 | `badges` | `true` | `false` : flux vers les meubles connectés seulement, pas vers les pastilles |
 
 Les cibles sont les meubles et pastilles dont `value`, `active` ou `entity` est en **W, kW ou MW**. Une à quatre perles,
-d'environ neuf secondes par tour à 5 W à moins de trois secondes à 1 kW. Les perles avancent à 10 pas par seconde (*nouveau en 0.3.0* : avant, elles étaient redessinées à chaque image, même trajet et même vitesse). Avec les animations réduites, seul le trajet est
-dessiné.
+d'environ neuf secondes par tour à 5 W à moins de trois secondes à 1 kW, déplacées 10 fois par seconde. Avec les
+animations réduites, seul le trajet est dessiné.
 
 ![Flux d'énergie depuis le tableau électrique](images/energy.gif)
 
@@ -200,8 +199,9 @@ badges:
 | `wave` | Un anneau qui s'agrandit (`shape: outline` sur un meuble : le long de son contour) |
 | `scroll` | Tirets qui défilent (ouvertures et volets ; une pulsation ailleurs) |
 
-Réglages : `color`, `duration` (secondes par cycle, 0,2 à 20), `intensity` (0,2 à 2). Les animations se mettent en pause
-quand la carte est hors de l'écran ou la page cachée (autre onglet, écran éteint), *nouveau en 0.3.0*. La [vitrine](Replay-and-showcase-FR#vitrine) montre tous les types côte à côte.
+Réglages : `color`, `duration` (secondes par cycle, 0,2 à 20), `intensity` (0,2 à 2). *Nouveau en 0.3.0* : les
+animations se mettent en pause quand la carte est hors de l'écran ou la page cachée. La
+[vitrine](Replay-and-showcase-FR#vitrine) montre tous les types côte à côte.
 
 ## Niveau d'animation
 
@@ -218,14 +218,17 @@ animation_level: reduced   # full (complet, défaut) | reduced (réduit) | none 
 
 ## Effets
 
-*Nouveau en 0.3.0.* Ce que coûtent les parties animées et floues, avec `effects` :
+*Nouveau en 0.3.0.* Ce que coûtent les parties animées et floues :
 
 ```yaml
 effects: auto   # auto (défaut) | full (complets) | light (légers)
 ```
 
 - `full` : tout.
-- `light` : lumière des fenêtres sans flou (taches de soleil au bord net, lueur douce du ciel dessinée avec des dégradés seulement) ; nuages et brouillard immobiles. La pluie et la neige gardent leur animation.
-- `auto` : `light` quand le pointeur principal est un écran tactile (téléphone, tablette), `full` sinon. Une tablette murale qui doit garder le rendu complet : `effects: full`.
+- `light` : lumière des fenêtres sans flou (taches de soleil au bord net, lueur douce du ciel faite de dégradés
+  seulement) ; nuages et brouillard immobiles. La pluie et la neige continuent de bouger.
+- `auto` : `light` quand le pointeur principal est un écran tactile (téléphone, tablette), `full` sinon. Pour une
+  tablette murale qui doit garder le rendu complet : `effects: full`.
 
-Indépendant de `animation_level` : `reduced` / `none` et le réglage système « réduire les animations » figent toujours toutes les boucles, quels que soient les effets. ⚙ *Paramètres › Interaction › Animations › Effets*.
+Indépendant de `animation_level` : `reduced` / `none` et le réglage système « réduire les animations » figent toujours
+toutes les boucles. ⚙ *Paramètres › Interaction › Animations › Effets*.

@@ -2,9 +2,8 @@
 
 # Recettes
 
-Des installations concrètes, chacune avec le YAML que l'éditeur écrit et le chemin dans l'éditeur. Les identifiants
-d'entités sont des exemples : remplacez-les par les vôtres. Chaque extrait est un morceau de la configuration de la carte
-(fusionnez-le avec vos propres listes).
+Des installations concrètes : le YAML et le chemin dans l'éditeur. Les identifiants d'entités sont des exemples. Chaque
+extrait est un morceau de la configuration de la carte : fusionnez-le avec vos propres listes.
 
 - [Porte, volet et contact](#porte-volet-et-contact)
 - [Baie à deux vantaux](#baie-à-deux-vantaux)
@@ -64,7 +63,7 @@ openings:
 
 ## Détecteur de fuite d'eau
 
-Une pastille qui clignote quand c'est mouillé, une alerte plein plan, et la liste de tous les détecteurs de fuite dans un
+Une pastille qui pulse quand c'est mouillé, une alerte plein plan, et la liste de tous les détecteurs de fuite dans un
 panneau latéral.
 
 ```yaml
@@ -73,7 +72,7 @@ badges:
     pos: [120, 60]
     icon: mdi:water-alert
     color: "#d93025"
-    alert: true                 # clignote tant que c'est mouillé
+    alert: true                 # pulse tant que c'est mouillé (animation d'alerte)
 alerts:
   - name: Fuite d'eau
     entities: [binary_sensor.kitchen_leak, binary_sensor.bathroom_leak]
@@ -84,8 +83,8 @@ panels:
     - {type: entities, title: Fuites d'eau, icon: mdi:water-alert, entities: [binary_sensor.kitchen_leak, binary_sensor.bathroom_leak]}
 ```
 
-Éditeur : *Ajouter › Appareils › Capteur* ; *Ambiance et animations › Alertes plein plan › Alerte sur des entités* ;
-*Ajouter un widget › Eau › Fuites d'eau* (tous vos capteurs `moisture` sont remplis). Un détecteur de fuite à `on`
+Éditeur : *Ajouter › Appareils › Appareil libre* ; *Ambiance et animations › Alertes plein plan › Alerte sur des entités* ;
+*Ajouter un widget › Eau › Fuites d'eau* (vos capteurs `moisture` sont remplis). Un détecteur de fuite à `on`
 s'affiche en rouge dans la liste.
 
 ## CO2 dans chaque pièce
@@ -209,8 +208,8 @@ panels:
 ```
 
 Une `duration` plus longue (120 min) convient à l'inertie d'un plancher chauffant. Le widget thermostat ne change que la
-consigne (`climate.set_temperature`) ; les modes restent dans Home Assistant.
-*Nouveau en 0.3.0* : un meuble ou une pastille sur un `climate` sans `attribute` ni `value` affiche tout seul la consigne (ou la plage basse – haute).
+consigne (`climate.set_temperature`) ; les modes restent dans Home Assistant. *Nouveau en 0.3.0* : une pastille ou un
+meuble sur un `climate` sans `attribute` ni `value` affiche tout seul la consigne (ou la plage basse – haute).
 
 ## Portail et porte de garage avec confirmation
 
@@ -256,7 +255,8 @@ ambience:
   energy: {threshold: 20}
 ```
 
-Éditeur : *Remplir depuis l'appareil* (onglet *Fiche* de la fenêtre d'édition du tableau) construit cette fiche avec les entités du compteur.
+Éditeur : **Remplir depuis l'appareil** (onglet *Fiche* du tableau) construit une fiche semblable avec les entités du
+compteur.
 
 ## Frigo à ne jamais éteindre
 
@@ -322,8 +322,8 @@ rooms:
       - {name: Tout éteindre, icon: mdi:power, action: homeassistant.turn_off, target: room, confirm: true}
 ```
 
-`target: room` utilise la pièce Home Assistant de la pièce (sans elle, toutes ses entités du domaine du service). Ces
-boutons appellent exactement ce qui est écrit : ajoutez `confirm: true` à tout ce qui ne doit pas arriver par erreur.
+`target: room` vise l'`area` de la pièce ; sans elle, les entités de la pièce du domaine du service. Ces boutons
+appellent exactement ce qui est écrit : ajoutez `confirm: true` à tout ce qui ne doit pas arriver par erreur.
 
 ## Pergola bioclimatique
 
@@ -343,17 +343,23 @@ furniture:
 
 *Nouveau en 0.3.0.* Construisez le widget une fois comme modèle, puis placez des copies qui restent liées à lui.
 
-1. *Ajouter › Widgets › Bibliothèque de widgets › Nouveau modèle* ; réglez-le, cochez *À choisir à chaque placement* sous les champs d'entité qui changent d'une pièce à l'autre (par exemple le capteur de CO₂).
-2. Dans la bibliothèque, *Placer à gauche* ou *Placer à droite* ajoute une copie aux panneaux de la maison ou de la pièce choisie dans la liste à côté : la copie demande sa propre entité.
-3. Plus tard, modifiez le modèle et appuyez sur **Mettre à jour les N copies** : toutes les copies suivent et gardent leurs propres entités. Une copie ouverte seule affiche *Copie du modèle « … »* avec *Mettre à jour*, *Ouvrir* et *Détacher*.
+1. *Ajouter › Widgets › Bibliothèque de widgets › Nouveau modèle* ; cochez *À choisir à chaque placement* sous les
+   champs d'entité qui changent d'une pièce à l'autre (par exemple le capteur de CO₂).
+2. Dans la bibliothèque, *Placer à gauche* ou *Placer à droite* ajoute une copie aux panneaux de la maison ou de la pièce
+   choisie à côté ; la copie demande sa propre entité.
+3. Modifiez le modèle, puis **Mettre à jour les N copies** : toutes les copies suivent et gardent leurs propres entités.
+   Une copie ouverte affiche *Copie du modèle « … »* avec *Mettre à jour*, *Ouvrir* et *Détacher*.
 
 ## Partager un widget
 
 *Nouveau en 0.3.0.* Envoyez un widget, un modèle ou un meuble à quelqu'un d'autre sans vos entités.
 
 1. Sélectionnez-le, puis *Partager* dans la barre flottante (ou *Partager…* dans *Exporter / importer le plan*).
-2. Choisissez le *code compact* (`MAQ1:…`) pour une messagerie, ou le YAML. Vos entités sont remplacées par des espaces réservés ; *Garder mes entités* les partage telles quelles.
-3. L'autre personne le colle dans *Exporter / importer le plan*, associe chaque paramètre fictif à une entité (*Remplir d'après un appareil* propose un appareil entier), puis l'ajoute à ses modèles ou le place sur le plan. Les commandes d'un partage demandent toujours une confirmation.
+2. Choisissez le *Code compact* (`MAQ1:…`) pour une messagerie, ou le YAML. Vos entités deviennent des emplacements à
+   remplir ; *Garder mes entités* les partage telles quelles.
+3. L'autre personne le colle dans *Exporter / importer le plan*, choisit une entité pour chaque emplacement (*Remplir
+   d'après un appareil* propose un appareil entier), puis l'ajoute à ses modèles ou le place sur le plan. Les commandes
+   importées demandent toujours une confirmation.
 
 ## Tablette murale
 

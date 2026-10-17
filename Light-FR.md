@@ -24,8 +24,8 @@ ambience:
   # light: {sun: true, moon: sensor.moon_phase, lamps: true}
 ```
 
-Seules les ouvertures `window` et les portes vitrées (`glazed`) avec un côté `outside` laissent entrer le jour, dans une
-pièce.
+Le jour n'entre dans une pièce que par les ouvertures `window` et les portes vitrées (`glazed`) qui ont un côté
+`outside`, et par les fenêtres de toit (meuble `skylight`, voir [Étages › Fenêtres de toit](Floors-FR#fenêtres-de-toit)).
 
 ## Ce qui est dessiné
 
@@ -36,9 +36,12 @@ pièce.
 | **Lumière rediffusée** | autour des taches de soleil et de lune | Une lueur chaude autour de la tache |
 | **Entre pièces** | le jour | Une pièce éclairée éclaire la voisine par une porte intérieure ouverte ou une verrière, plus faiblement, un seul pas (`doors`) |
 | **Lune** | la nuit | Direction et phase calculées d'après les coordonnées de HA et l'heure : une tache froide derrière les fenêtres qui la voient, une lueur du ciel nocturne par les autres. Plus forte vers la pleine lune |
-| **Lampes** | lampe allumée | Halos (pastilles avec `halo`) dans la couleur et la luminosité de la lampe, qui se mélangent où ils se croisent, gardés dans leur pièce et les pièces ouvertes sur elle (*Nouveau en 0.2.1* : pièces qui partagent un bord sans mur ni ouverture, comme un salon et une cuisine ouverte ; les murs arrêtent toujours la lumière). Il en va de même pour la lumière des fenêtres |
+| **Lampes** | lampe allumée | Halos (pastilles avec `halo`) dans la couleur et la luminosité de la lampe, qui se mélangent où ils se croisent |
 
-Les vantaux accolés (même `bay`, même groupe, ou alignés et jointifs) forment une seule baie, avec une seule tache.
+Les halos des lampes et la lumière des fenêtres restent dans leur pièce et les pièces ouvertes sur elle (*nouveau en
+0.2.1* : pièces qui partagent un bord sans mur ni ouverture, comme un salon et une cuisine ouverte) ; les murs les
+arrêtent. Les vantaux accolés (même `bay`, même groupe, ou alignés et jointifs) forment une seule baie, avec une seule
+tache.
 
 ## Réglages
 
@@ -49,7 +52,7 @@ Les vantaux accolés (même `bay`, même groupe, ou alignés et jointifs) formen
 | `bounce` | `true` / `false` / `0`–`2` | `true` | Force de la lumière rediffusée |
 | `sky_diffusion` | `0`–`1` | `0.6` | `0` = faisceau net, `1` = flou large qui grandit avec la profondeur |
 | `sky_kelvin` · `sun_kelvin` | `auto` / `1800`–`10000` | `auto` | Température de couleur de la lumière du ciel · de la tache de soleil (auto : dorée près du coucher) |
-| `moon` | `true` / `false` / `sensor.*` | `true` | Lumière de la lune ; un capteur de phase de lune donne la phase (sinon calculée) |
+| `moon` | `true` / `false` / `sensor.*` | `true` | Lumière de la lune. Phase d'après ce capteur, sinon `sensor.moon_phase` (intégration Moon) s'il existe, sinon calculée |
 | `doors` | `open` / `closed` | `open` | Une porte intérieure **sans** capteur compte comme ouverte (`closed` : fermée) pour la lumière entre pièces |
 | `lamps` | `true` / `false` | `true` | Halos colorés des lampes |
 
@@ -94,16 +97,16 @@ openings:
 ## Météo
 
 Avec `ambience.weather`, son `cloud_coverage` gradue le soleil direct (10 % ou moins = plein soleil, 90 % ou plus =
-aucun), sinon son état ; la pluie, le brouillard et la neige l'éteignent. Nuages, brouillard et pluie ne sont peints que
-sur les extérieurs, jamais sur les pièces intérieures.
+aucun), sinon son état ; la pluie, la neige, la grêle, le brouillard et l'orage l'éteignent.
 
 ## Dans l'éditeur
 
-*Ambiance et animations* › onglet **Lumière** : curseurs *Lumière du ciel* (avec *Diffusion*), *Lumière rediffusée*,
-*Soleil direct* (0 à 200 %), *Teinte du ciel* et *Teinte du soleil* (avec *Auto*), *Portes sans capteur ouvertes*. Une
-**pièce fictive** (une baie avec volet au sud, une fenêtre à l'est, une lampe) les montre à n'importe quelle **heure de
-l'aperçu** et **météo de l'aperçu** : rien n'est enregistré. ⚙ Paramètres › Affichage › Lumière renvoie vers cet onglet. Par
-ouverture : sa fenêtre d'édition › onglet **Lumière**.
+*Ambiance et animations* › onglet **Lumière** : interrupteurs *Soleil par les fenêtres*, *Lueur de la lune* (et *Phase de
+la lune*), *Portes sans capteur ouvertes*, *Halos colorés des lampes*, puis curseurs *Lumière du ciel* (avec
+*Diffusion*), *Lumière rediffusée*, *Soleil direct* (0 à 200 %), *Teinte du ciel* et *Teinte du soleil* (avec *Auto*).
+Une **pièce fictive** (une baie avec volet au sud, une fenêtre à l'est, une lampe) les montre à n'importe quelle **heure
+de l'aperçu** et **météo de l'aperçu**, qui ne sont pas enregistrées. ⚙ Paramètres › Affichage › Lumière renvoie vers
+cet onglet. Par ouverture : sa fenêtre d'édition › onglet **Lumière**.
 
 | Ordinateur | Téléphone |
 |---|---|
@@ -116,9 +119,11 @@ ouverture : sa fenêtre d'édition › onglet **Lumière**.
 ## Conseils
 
 - **Aucune lumière ?** Vérifiez `north`, le côté `outside` de l'ouverture et son type (une porte pleine ne laisse rien
-  passer). *Nettoyer le plan* peut poser les côtés dehors manquants ([Nettoyer le plan](Clean-up-the-plan-FR)).
+  passer). [Nettoyer le plan](Clean-up-the-plan-FR) peut poser les côtés dehors manquants.
 - **Trop fort ou trop pâle ?** Réglez `sky` / `bounce` / `sun` plutôt que `ambience.intensity`, qui change aussi la
   teinte de nuit.
-- **Bords du faisceau trop visibles ?** Augmentez `sky_diffusion`. Sur un écran tactile, le réglage [`effects`](Ambience-FR#effets) vaut `light` par défaut (*nouveau en 0.3.0*) : les taches de soleil ont un bord net et le faisceau du ciel est un dégradé doux, quel que soit `sky_diffusion`. `effects: full` rend le flou.
-- La lumière est fixe (aucune animation), redessinée seulement quand le soleil bouge d'un degré, qu'un volet, la phase de
-  la lune ou une lampe change : rien ne coûte sur une tablette murale.
+- **Bords du faisceau trop visibles ?** Augmentez `sky_diffusion`. Sur un écran tactile, [`effects`](Ambience-FR#effets)
+  vaut `light` par défaut : taches de soleil au bord net et faisceau du ciel en dégradé doux, quel que soit
+  `sky_diffusion`. `effects: full` rend le flou.
+- La lumière est fixe (aucune animation) et redessinée seulement quand ce dont elle dépend change (le soleil d'un degré,
+  la météo, un volet, la phase de la lune, une lampe) : rien ne coûte sur une tablette murale.

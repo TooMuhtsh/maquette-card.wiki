@@ -2,8 +2,8 @@
 
 # Guide de l'éditeur
 
-L'éditeur est intégré à la carte. Il modifie une copie du plan, l'affiche en direct, et l'écrit dans la configuration du
-tableau de bord quand vous cliquez sur **Enregistrer**.
+L'éditeur est intégré à la carte. Il modifie une copie du plan, l'affiche en direct et l'écrit dans le tableau de bord
+quand vous cliquez sur **Enregistrer**.
 
 - [Ouvrir l'éditeur](#ouvrir-léditeur)
 - [Barre d'outils](#barre-doutils) · [Raccourcis clavier](#raccourcis-clavier)
@@ -26,18 +26,18 @@ tableau de bord quand vous cliquez sur **Enregistrer**.
 Le bouton **Modifier le plan** (règle et crayon) est en haut à droite de la carte. Il n'apparaît que :
 
 - pour les **administrateurs** de Home Assistant ;
-- quand `editor: false` n'est pas réglé (⚙ *Paramètres › Général › Bouton d'édition (crayon)* ; pour retrouver un bouton
-  masqué, retirez `editor: false` dans l'éditeur de code de la carte) ;
-- hors du sélecteur de cartes et hors du mode édition du tableau de bord.
+- sauf si `editor: false` est réglé (⚙ *Paramètres › Général › Bouton d'édition (crayon)* ; pour retrouver le bouton,
+  retirez `editor: false` dans l'éditeur de code de la carte) ;
+- hors du sélecteur de cartes et du mode édition du tableau de bord.
 
 *Nouveau en 0.3.0.* L'éditeur est un fichier à part, `maquette-editeur.js`, chargé à la première ouverture (voir
 [Installation](Installation-FR)). S'il manque ou s'il vient d'une autre version, la carte continue de fonctionner et le
 signale.
 
-À l'ouverture, la zone de dessin est le plan plus une **marge** de chaque côté (8 % du plan, entre 80 cm et 5 m, *nouveau en 0.4.0*) (elle s'agrandit quand on dessine
-près du bord). Au téléphone, la vue est cadrée sur le plan. Si le plan contient des éléments sans coordonnées valides
-(une pièce sans trois sommets, un mur sans extrémités), un message indique combien seront retirés au prochain
-enregistrement.
+La zone de dessin est le plan plus une **marge** de chaque côté (*nouveau en 0.4.0* : 8 % de sa plus grande cote, entre
+80 cm et 5 m) ; elle s'agrandit quand on dessine près du bord. Au téléphone, la vue est cadrée sur le plan. Les éléments
+sans coordonnées valides (une pièce sans trois sommets, un mur sans extrémités) sont comptés dans un message : ils seront
+retirés au prochain enregistrement.
 
 ## Barre d'outils
 
@@ -129,8 +129,11 @@ Les poignées des coins les redimensionnent (Maj garde les proportions).
   pastilles, textes ou meubles, **Répartir** horizontalement ou verticalement avec au moins trois, **Grouper**,
   **Dupliquer**, **Supprimer**.
 - **Groupes** (`groups`) : le premier clic sur un membre sélectionne tout le groupe, un second clic l'élément seul.
-- **Dupliquer** décale la copie de 40 cm. **Copier** / **Coller** (Ctrl+C / Ctrl+V) marchent d'un étage à l'autre d'un même plan ; pas de copier / coller entre plans (utilisez les [modèles](#mes-modèles) ou
-  l'[export](#export-et-import)). *Nouveau en 0.2.1* : sur téléphone et tablette, **Copier** est dans la barre flottante de la sélection et **Coller** apparaît dans la barre de l'éditeur (ou le menu ⋮) dès que quelque chose est copié.
+- **Dupliquer** décale la copie de 40 cm. **Copier** / **Coller** (Ctrl+C / Ctrl+V) collent à la même position, sur cet
+  étage ou un autre. La copie reste dans la page ouverte, pas dans le presse-papiers du système : pour réutiliser des
+  éléments ailleurs, passez par les [modèles](#mes-modèles) ou l'[export](#export-et-import). *Nouveau en 0.2.1* : sur
+  téléphone et tablette, **Copier** est dans la barre flottante et **Coller** dans la barre de l'éditeur (ou le menu ⋮)
+  dès que quelque chose est copié.
 - **Supprimer** affiche un message avec **Annuler**. Supprimer une pièce garde ses meubles et sous-zones et propose de les
   supprimer aussi.
 - **Rotation** (meubles) : boutons ±15° et ±90°, ou champ d'angle.
@@ -176,7 +179,7 @@ correspondent.
 | **Appareils** | Lumière (halo) · Prise / interrupteur · Appareil mesuré (valeur et « actif » d'après un capteur de puissance) · Caméra (clignote) · Détecteur de mouvement · Thermostat · Capteur (valeur) · TV / média · Appareil libre |
 | **Ouvertures** | **Créer une ouverture** · Fenêtre + volet + contact · Fenêtre + contact · Fenêtre oscillo-battante · Porte + volet + contact · Porte + contact · Porte-fenêtre + volet + contact · Baie coulissante · Porte intérieure · Porte de garage · Portail |
 | **Meubles** | **Créer un meuble** · Sous-zones (Cuisine, Douche, Coin repas, Coin salon, Coin bureau, Dressing, Buanderie, Entrée, Sous-zone) · 48 meubles en 8 catégories, voir [Meubles](Furniture-FR) |
-| **Widgets** | Les 10 types de base, la [**Bibliothèque de widgets**](#bibliothèque-de-widgets) et **Tous les widgets** (65 prêts à l'emploi, voir [Widgets](Widgets-FR)) ; ← / → sur une tuile choisit le panneau gauche ou droit |
+| **Widgets** | Les types de base, la [**Bibliothèque de widgets**](#bibliothèque-de-widgets) et **Tous les widgets** (65 prêts à l'emploi, voir [Widgets](Widgets-FR)) ; ← / → sur une tuile choisit le panneau gauche ou droit |
 | **Mes modèles** | Vos pastilles, ouvertures et widgets enregistrés (un meuble personnalisé apparaît dans sa catégorie) |
 
 Un appareil demande une entité (sélecteur complet, filtré par domaine), puis un clic sur le plan. Les champs restés vides
@@ -236,7 +239,7 @@ Chaque fenêtre a **Masquer en vue** et **Premier plan / Arrière-plan** (ordre 
 ### Sélection multiple
 
 Sélectionnez plusieurs éléments (cadre, Ctrl+clic, Ctrl+A) : la barre flottante agit sur tous (*Modifier*, *Dupliquer*,
-verrou, *Supprimer*). *Modifier* ouvre une fenêtre avec les réglages communs (**Général** : **Aligner**, **Masquer en vue**, nom du
+*Copier*, verrou, *Supprimer*). *Modifier* ouvre une fenêtre avec les réglages communs (**Général** : **Aligner**, **Masquer en vue**, nom du
 groupe), la liste de la sélection (**Sélection**) et les actions groupées (**Grouper**, verrou, dupliquer, supprimer), en aperçu ensemble.
 
 ### Verrou, couleurs nommées, pastilles dans leur pièce
@@ -340,7 +343,7 @@ PC ou d'un téléphone, réglages du widget et, sous chaque champ d'entité, *À
 ![La bibliothèque de widgets : liste des modèles, vrai aperçu, réglages, Placer à gauche / à droite](images/widget-library-pc-dark.png)
 
 Une copie posée depuis un modèle est **liée** (`template`) : sa fenêtre affiche *Copie du modèle « … »* avec **Mettre à
-jour** (applique le modèle, garde les entités propres à la copie), **Ouvrir** et **Détacher**. **Mettre à jour les N
+jour** (applique le modèle, garde les entités « à choisir à chaque placement » de la copie), **Ouvrir** et **Détacher**. **Mettre à jour les N
 copies** dans la bibliothèque le fait pour tout le plan, après confirmation, en un seul pas d'annulation.
 
 ## Partager et importer un partage
@@ -401,14 +404,15 @@ permet de glisser les avatars des personnes présentes.
 
 ## Paramètres
 
-⚙ **Paramètres** regroupe les options de toute la carte, en onglets : **Général**, **Affichage**, **Fonctions**,
-**Pièces et légende**, **Personnes sur le plan** (quand les personnes sont affichées), **Pastilles d'appareils**,
-**Interaction**, **Apparence** (*nouveau en 0.4.0*, voir [Thèmes](Themes-and-languages-FR#thèmes)) et **À propos**. *Affichage* contient aussi les *Couleurs nommées* et un lien vers l'onglet *Lumière*. Les changements sont prévisualisés en direct et annulables ; un réglage remis à sa valeur par défaut sort
-du YAML ; un nombre hors bornes est refusé. La liste complète des champs et des clés est dans
-[Référence › Réglages généraux](Reference-FR#réglages-généraux).
+⚙ **Paramètres** regroupe les options de toute la carte, en onglets : **Général**, **Affichage**, **Apparence**
+(*nouveau en 0.4.0*, voir [Thèmes](Themes-and-languages-FR#thèmes)), **Fonctions**, **Pièces et légende**, **Personnes
+sur le plan** (quand les personnes sont affichées), **Pastilles d'appareils**, **Interaction** et **À propos**.
+*Affichage* contient aussi les *Couleurs nommées* et un lien vers l'onglet *Lumière*. Les changements sont prévisualisés
+en direct et annulables ; un réglage remis à sa valeur par défaut sort du YAML ; un nombre hors bornes est refusé. Tous
+les champs et clés : [Référence › Réglages généraux](Reference-FR#réglages-généraux).
 
-Sous le titre : la version installée (*Maquette 0.3.0*) et deux liens, **Documentation** (le README du dépôt) et
-**Signaler un problème** (ses issues). Indiquez la version quand vous signalez un problème.
+Sous le titre : la version installée (par exemple *Maquette 0.4.0*), **Documentation** (le README du dépôt) et
+**Signaler un problème**. Indiquez la version quand vous signalez un problème.
 
 *Nouveau en 0.4.0.* **À propos** donne la version, si une mise à jour est disponible (avec HACS : **Mettre à jour** l'installe, puis **Recharger** ; sans HACS la carte ne vérifie rien), les liens du projet (dépôt, wiki, démo en ligne, notes de version, problèmes, discussions), un bouton **Quoi de neuf dans la X.Y.Z** (rouvre la fenêtre des nouveautés), une invitation à mettre une étoile et l'interrupteur de l'[avis de nouvelle version](Reference-FR#avis-de-nouvelle-version).
 
@@ -416,13 +420,12 @@ Sous le titre : la version installée (*Maquette 0.3.0*) et deux liens, **Docume
 
 ## Sur téléphone ou tablette
 
-- La barre a deux rangées ; les boutons moins fréquents sont dans ⋮ **Plus d'outils**.
-- *Nouveau en 0.3.0.* Les boutons de zoom sont dans l'en-tête de la carte, comme hors de l'éditeur, au lieu de couvrir le
-  plan (`interaction.zoom_buttons` : `map` les garde sur le plan).
-- Touchez un élément pour sa barre flottante ; sa fenêtre d'édition et les autres fenêtres sont en plein écran.
+- Les boutons moins fréquents sont dans ⋮ **Plus d'outils** (voir [Barre d'outils](#barre-doutils)).
+- *Nouveau en 0.3.0.* Au téléphone, les boutons de zoom sont dans l'en-tête de la carte au lieu de couvrir le plan
+  (`interaction.zoom_buttons: map` les garde sur le plan).
+- Touchez un élément pour sa barre flottante ; fenêtres et ateliers sont en plein écran.
 - Terminez murs, clôtures et pièces de forme libre avec **Terminer**. Pincez pour zoomer.
-- Le dialogue Ajouter un widget et les ateliers sont en plein écran ; dans *Créer un meuble*, l'aperçu reste en haut
-  pendant qu'on fait défiler le formulaire, et un appui long retire un point.
+- Dans *Créer un meuble*, l'aperçu reste en haut pendant qu'on fait défiler le formulaire ; un appui long retire un point.
 - Les indications clavier et le bouton des raccourcis sont masqués sur les écrans seulement tactiles.
 
 | Éditeur | Plus d'outils |

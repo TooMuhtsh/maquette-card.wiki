@@ -38,7 +38,7 @@ narrow screen they stack under the plan. Tablet mode hides them unless `tablet.p
 | Key | Meaning |
 |---|---|
 | `type` | Widget type (required) |
-| `title` | Header title (`cover`, `lock`, `thermostat`: entity name by default) |
+| `title` | Header title (`tile`, `gauge`, `cover`, `lock`, `thermostat`: entity name by default) |
 | `icon` | Header icon (a default per type) |
 | `color` | Accent colour (icon, chart, position bar; the arc of a gauge without `severity`) |
 | `rows` | Extra lines under `tile`, `gauge`, `tariff`, `ev`, `cover`, `lock` and `thermostat` |
@@ -76,8 +76,7 @@ A large value, with an optional history chart.
 
 ![tile](images/widget-tile-pc-dark.png)
 
-The chart reads the Home Assistant history (cached 5 minutes). A non-numeric state is shown formatted. Without `title`,
-the header has no title.
+The chart reads the Home Assistant history (cached 5 minutes). A non-numeric state is shown formatted.
 
 ### gauge
 
@@ -257,7 +256,7 @@ Status: "Charging · 2.28 kW", "Plugged in", "Unplugged" or "Idle". The ring is 
 
 ## Ready-made widgets
 
-*Add widget* offers 65 ready-made widgets in 13 categories, after the 10 basic types. Each is one of the types above with
+*Add widget* offers 65 ready-made widgets in 13 categories, after the basic types. Each is one of the types above with
 sensible bounds and colours; on insertion its entity fields are filled from your Home Assistant (see
 [Entity pre-fill](Entities#entity-pre-fill)). "dc" is the device class; words are matched in the entity id or name.
 
@@ -303,7 +302,7 @@ sensible bounds and colours; on insertion its entity fields are filled from your
 | Water leaks | entities | | up to 6 binary_sensor dc moisture |
 | Shut-off valve | cover | confirmed | a valve |
 | Water usage | periods | m³, 2 decimals | sensor dc water (statistics) |
-| Water pressure | gauge | 0–6 bar, red / 1.5 green / 4 yellow | sensor dc pressure in bar, or "water" |
+| Water pressure | gauge | 0–6 bar, red / 1.5 green / 4 yellow | sensor dc pressure in bar, or dc pressure named "water" |
 | Water softener | entities | | "softener" |
 
 **Energy**
@@ -406,8 +405,11 @@ sensible bounds and colours; on insertion its entity fields are filled from your
 
 ## Widget library and linked copies
 
-*New in 0.3.0.* *Add › Widgets › Widget library* (or *Library* in *Add a widget*) opens every widget template in one window: search, a real preview at PC panel or phone size, the widget's own settings and, under each entity field, *Ask each time it is placed*. *Place left* / *Place right* add a copy to the panels of the home or of the room chosen next to them. Details: [Editor guide › Widget library](Editor-guide#widget-library).
+*New in 0.3.0.* The *Widget library* (*Add › Widgets*, or *Library* in *Add widget*) shows every widget template with a
+real preview and its settings; *Place left* / *Place right* add a copy to the home or room panels. A copy keeps the
+template's `id` in `template`: *Update* applies the template again (the copy keeps its "ask each time" entities),
+*Detach* unlinks it; deleting a template detaches its copies. Details: [Editor guide › Widget library](Editor-guide#widget-library).
 
-A copy keeps the template's `id` in `template`. Its window shows *Copy of the “…” template* with *Update* (applies the template, keeps the copy's own "ask" entities), *Open* and *Detach*; *Update the N copies* in the library does it for the whole plan in one undo step. Deleting a template detaches its copies, nothing breaks. A widget type this version does not know is shown as such and kept as is.
+A widget type this version does not know is shown as such and kept as is.
 
 Templates, widgets and objects can also be shared as readable YAML or a compact code (`MAQ1:`), without your entities: [Editor guide › Share](Editor-guide#share-and-import-a-share).

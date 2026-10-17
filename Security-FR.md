@@ -95,7 +95,7 @@ rien tant que vous n'avez pas cliqué sur **Importer** :
 
 *Nouveau en 0.3.0.* Un **partage** (modèles, widgets et objets d'un autre plan, voir
 [Guide de l'éditeur › Partager](Editor-guide-FR#partager-et-importer-un-partage)) passe par les mêmes contrôles, puis
-montre ce qui est importé, les commandes qu'il contient (les sensibles marquées), ce qui a été ignoré (genre ou type de
+montre ce qui est importé, ses commandes (les sensibles marquées), ce qui a été ignoré (genre ou type de
 widget inconnu, réglages inconnus ou invalides) et une ligne par espace réservé à associer à vos entités. Chaque
 commande importée reçoit `confirm: true` ; les identifiants de modèle sont régénérés et les liens vers des modèles
 retirés. Limites : 1 Mo, 200 éléments, et un plafond sur la taille décompressée d'un code compact (`MAQ1:`). Un partage
@@ -112,7 +112,7 @@ relus de la même façon.
   invalide est retirée, avec un avertissement unique dans la console du navigateur
   (`maquette-card : invalid value(s) removed: …`).
 - **Placer des choses hors de portée.** *Nouveau en 0.3.0.* Les coordonnées sont bornées à ± 100 000 cm (1 km) : un
-  élément placé plus loin (par ex. `1e12`) est ignoré, avec un avertissement dans la console, au lieu de casser le cadrage
+  élément plus loin (par ex. `1e12`) est ignoré, avec un avertissement dans la console, au lieu de casser le cadrage
   et l'éditeur.
 - **Utiliser une couleur douteuse.** Les couleurs acceptent `#rgb` à `#rrggbbaa`, `rgb()` / `hsl()` avec des nombres,
   un nom de couleur CSS (`red`, `teal`…) ou une variable du thème (`var(--primary-color)`). Tout le reste est retiré :

@@ -24,7 +24,8 @@ ambience:
   # light: {sun: true, moon: sensor.moon_phase, lamps: true}
 ```
 
-Only `window` openings and glazed doors (`glazed`) with an `outside` side let daylight in, inside a room.
+Daylight enters a room only through `window` openings and glazed doors (`glazed`) that have an `outside` side, and
+through roof windows (`skylight` furniture, see [Floors › Roof windows](Floors#roof-windows)).
 
 ## What is drawn
 
@@ -35,9 +36,11 @@ Only `window` openings and glazed doors (`glazed`) with an `outside` side let da
 | **Bounced light** | around sun and moon patches | A warm glow around the patch |
 | **Between rooms** | by day | A lit room lights the next one through an open inside door or an interior glass wall, fainter, one step only (`doors`) |
 | **Moon** | at night | Direction and phase computed from the HA coordinates and the time: a cool patch behind the windows that see it, a night-sky glow through the others. Stronger near full moon |
-| **Lamps** | light on | Halos (badges with `halo`) in the lamp's color and brightness, blending where they overlap, kept inside their room and the rooms open onto it (*New in 0.2.1*: rooms that share an edge with no wall or opening, such as a living room and an open kitchen; walls still stop the light). The same goes for the light through the windows |
+| **Lamps** | light on | Halos (badges with `halo`) in the lamp's color and brightness, blending where they overlap |
 
-Adjoining leaves (same `bay`, same group, or in line and touching) form one bay with one patch.
+Lamp halos and window light stay inside their room and the rooms open onto it (*new in 0.2.1*: rooms sharing an edge
+with no wall or opening, such as a living room and an open kitchen); walls stop them. Adjoining leaves (same `bay`, same
+group, or in line and touching) form one bay with one patch.
 
 ## Settings
 
@@ -48,7 +51,7 @@ Adjoining leaves (same `bay`, same group, or in line and touching) form one bay 
 | `bounce` | `true` / `false` / `0`–`2` | `true` | Bounced glow strength |
 | `sky_diffusion` | `0`–`1` | `0.6` | `0` = a sharp beam, `1` = a wide blur growing with the depth |
 | `sky_kelvin` · `sun_kelvin` | `auto` / `1800`–`10000` | `auto` | Color temperature of the sky light · of the sun patch (auto: golden near sunset) |
-| `moon` | `true` / `false` / `sensor.*` | `true` | Moonlight; a moon phase sensor gives the phase (else computed) |
+| `moon` | `true` / `false` / `sensor.*` | `true` | Moonlight. Phase from this sensor, else `sensor.moon_phase` (Moon integration) if it exists, else computed |
 | `doors` | `open` / `closed` | `open` | An inside door **without** a sensor counts as open (`closed`: as closed) for the light between rooms |
 | `lamps` | `true` / `false` | `true` | Colored lamp halos |
 
@@ -93,15 +96,15 @@ openings:
 ## Weather
 
 With `ambience.weather`, its `cloud_coverage` grades the direct sun (10 % or less = full sun, 90 % or more = none),
-else its condition; rain, fog and snow remove it. Clouds, fog and rain are painted on outdoor areas only, never over
-indoor rooms.
+else its condition; rain, snow, hail, fog and storms remove it.
 
 ## In the editor
 
-*Ambience and animations* › **Light** tab: sliders for *Sky light* (with *Diffusion*), *Bounced light*, *Direct sun*
-(0 to 200 %), *Sky color* and *Sun color* (with *Auto*), *Doors without a sensor are open*. A **sample room** (a bay
-with a shutter facing south, a window facing east, a lamp) previews them at any **preview time** and **preview weather**:
-nothing is saved. ⚙ Settings › Display › Light links to this tab. Per opening: its edit dialog › **Light** tab.
+*Ambience and animations* › **Light** tab: switches *Sunlight through windows*, *Moonlight* (and *Moon phase*),
+*Doors without a sensor are open*, *Colored lamp halos*, then sliders *Sky light* (with *Diffusion*), *Bounced light*,
+*Direct sun* (0 to 200 %), *Sky color* and *Sun color* (with *Auto*). A **sample room** (a bay with a shutter facing south, a window facing east, a lamp) previews
+them at any **preview time** and **preview weather**, which are not saved. ⚙ Settings › Display › Light links to this
+tab. Per opening: its edit dialog › **Light** tab.
 
 | Desktop | Phone |
 |---|---|
@@ -113,9 +116,11 @@ nothing is saved. ⚙ Settings › Display › Light links to this tab. Per open
 
 ## Tips
 
-- **No light at all?** Check `north`, the opening's `outside` and its type (a solid door lets nothing in). *Clean up the
-  plan* can set the missing `outside` sides ([Clean up the plan](Clean-up-the-plan)).
+- **No light at all?** Check `north`, the opening's `outside` and its type (a solid door lets nothing in). [Clean up
+  the plan](Clean-up-the-plan) can set the missing `outside` sides.
 - **Too strong or too pale?** Change `sky` / `bounce` / `sun` before `ambience.intensity`, which also changes the night tint.
-- **Beam edges too visible?** Raise `sky_diffusion`. On a touch screen the [`effects`](Ambience#effects) setting is `light` by default (*new in 0.3.0*): sun patches have sharp edges and the sky beam is a soft gradient, whatever `sky_diffusion` says. `effects: full` brings the blur back.
-- The light is static (no animation), redrawn only when the sun moves by a degree, a shutter, the moon phase or a lamp
-  changes: no cost on a wall tablet.
+- **Beam edges too visible?** Raise `sky_diffusion`. On a touch screen, [`effects`](Ambience#effects) is `light` by
+  default: sharp-edged sun patches and a soft gradient for the sky beam, whatever `sky_diffusion` says. `effects: full`
+  brings the blur back.
+- The light is static (no animation) and redrawn only when what it depends on changes (the sun by a degree, the
+  weather, a shutter, the moon phase, a lamp): no cost on a wall tablet.
