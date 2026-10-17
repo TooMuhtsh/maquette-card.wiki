@@ -6,6 +6,8 @@ Maquette tient en deux fichiers JavaScript : `maquette-card.js` (la carte, les t
 *nouveau en 0.3.0*, `maquette-editeur.js` (l'éditeur), que la carte charge d'elle-même à la première ouverture de
 l'éditeur. Rien d'autre à installer : ni intégration, ni module complémentaire.
 
+Pour essayer avant d'installer : la [démo en ligne](https://toomuhtsh.github.io/maquette-card/) fait tourner l'appartement de démo dans votre navigateur.
+
 ## Prérequis
 
 - **Home Assistant 2023.9 ou plus récent** (la version déclarée à HACS). Voir
@@ -47,9 +49,9 @@ recharger, par exemple `/local/maquette-card.js?v=2`.
 
 ## Vérifier que c'est chargé
 
-- Dans l'éditeur, **⚙ Paramètres** affiche la version installée sous son titre (*Maquette 0.3.0*), avec les liens
+- Dans l'éditeur, **⚙ Paramètres** affiche la version installée sous son titre (*Maquette 0.4.0*), avec les liens
   *Documentation* et *Signaler un problème*.
-- La console du navigateur (F12) affiche aussi un bandeau bleu **MAQUETTE 0.3.0** au chargement du fichier.
+- La console du navigateur (F12) affiche aussi un bandeau bleu **MAQUETTE 0.4.0** au chargement du fichier.
 - Dans un tableau de bord, **Ajouter une carte** propose **Maquette** et **Maquette — démo**.
 - **Paramètres › Tableaux de bord › Ajouter un tableau de bord** propose **Maquette** (un plan vierge) et **Maquette —
   démo** (dans les versions de Home Assistant qui listent les stratégies de tableau de bord personnalisées ; sinon,

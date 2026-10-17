@@ -99,7 +99,7 @@ thermostat, ou un capteur binaire template dans Home Assistant pour le reste.
   100** ; unité = `unit`, sinon le `unit_of_measurement` de l'entité. `decimals` est un maximum (21,0 s'affiche 21).
 - `value` d'une pastille ou d'un meuble : 0 décimale par défaut. Avec `attribute`, 1 décimale au plus et seulement l'`unit`
   que vous donnez.
-- *Nouveau en 0.3.0* : une pastille ou un meuble sur un `climate` sans `attribute` ni `value` affiche sa consigne (ou sa plage basse – haute). Un meuble fin (tableau électrique, radiateur, meuble TV) garde son badge de valeur tant que sa longueur dépasse 24 px à l'écran ; le badge n'est masqué que si la pièce fait moins de 24 px dans les deux sens.
+- *Nouveau en 0.3.0* : une pastille ou un meuble sur un `climate` sans `attribute` ni `value` affiche sa consigne (ou sa plage basse – haute). Un meuble fin (tableau électrique, radiateur, meuble TV) garde son badge de valeur. *Nouveau en 0.4.0* : un meuble de moins de 24 px dans les deux sens à l'écran le garde aussi, compacté.
 - Les états non numériques sont affichés tels que Home Assistant les formate (traduits).
 - En français, une espace insécable précède `%` et `°C` ; les nombres suivent la langue de Home Assistant.
 

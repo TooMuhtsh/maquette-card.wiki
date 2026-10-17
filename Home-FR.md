@@ -24,7 +24,7 @@ dans le tableau de bord avec un éditeur intégré : pas d'image de plan à pré
 | **Alertes et replay** | Alertes plein plan (fumée, fuite, ouverture alors que la maison est vide…) et rejeu des dernières heures de tout le plan. |
 | **Éditeur** | Murs, pièces, ouvertures, 48 meubles vus du dessus et les vôtres, barre flottante et fenêtres d'édition avec aperçu en direct, calques, groupes, magnétisme, annulation, modèles, import des pièces Home Assistant, *Nettoyer le plan*, export et import YAML / JSON. Réservé aux administrateurs. |
 | **Sécurité** | Actions sensibles (déverrouiller, ouvrir un garage, désarmer, lancer un script…) toujours confirmées dans un dialogue qui nomme le vrai service ; imports vérifiés avant d'être appliqués. Voir [Sécurité](Security-FR). |
-| **Partout** | Material Design 3 sur votre thème HA, clair et sombre, ordinateur et téléphone, français et anglais. |
+| **Partout** | Material Design 3 sur votre thème HA ou l'un des sept [thèmes](Themes-and-languages-FR#thèmes), clair et sombre, ordinateur et téléphone, français et anglais. |
 
 | Vue de pièce | Fiche au toucher | Éditeur | Téléphone |
 |---|---|---|---|
@@ -33,6 +33,22 @@ dans le tableau de bord avec un éditeur intégré : pas d'image de plan à pré
 > Les captures viennent de la démo ; celles de la 0.2.0 montrent l'interface en français, les plus anciennes l'interface en anglais.
 
 - [Historique des versions](Changelog-FR) : ce qui change à chaque version.
+- [Démo en ligne](https://toomuhtsh.github.io/maquette-card/) : l'appartement de démo dans votre navigateur, sans rien installer.
+
+## Nouveautés de la 0.4.0
+
+| | |
+|---|---|
+| **[Thèmes et CSS](Themes-and-languages-FR#thèmes)** | Sept thèmes (`theme:`) : `material` (le rendu jusqu'ici, toujours par défaut), `ha` (se fond comme une carte Lovelace classique), et `ocean`, `slate`, `sand`, `forest`, `night`. Des retouches par-dessus un thème, des variables CSS publiques `--maquette-*` (depuis un thème Home Assistant, card-mod ou la carte), et un CSS personnalisé contrôlé avant d'être appliqué. Éditeur : ⚙ Paramètres › Apparence. |
+| **Icônes d'après l'unité** | Dans l'éditeur, un capteur sans classe d'appareil (template, MQTT…) prend une icône d'après son unité (W, kWh, °C, lx, ppm, V, A) au lieu d'un thermomètre. |
+| **[Plus légère au repos](Privacy-security-and-performance-FR#performances)** | Surtout sur téléphone : à chaque mise à jour de Home Assistant, seuls les widgets dont le contenu a changé sont reconstruits, et les réponses de statistiques et d'historique les redessinent une seule fois. Rien ne change à l'écran. |
+| **[Boutons du plan](Using-the-card-FR#zoom-et-déplacement)** | À la souris, les boutons du plan s'estompent 5 s après que le pointeur a quitté le plan et reviennent quand il y revient. + et − gardent leur place. |
+| **[Fiches](Using-the-card-FR#fiches)** | Les widgets côte à côte dans une fiche ont la même hauteur, titre en haut à gauche, contenu centré. |
+| **Corrections** | Préréglages et actions des thermostats traduits, pastilles près du bord du plan plus coupées, pastilles des petits meubles compactées au lieu d'être masquées, bandeau d'alerte sans le nom répété, marge de l'éditeur à la taille du plan. |
+
+![Les sept thèmes, en clair et en sombre](images/themes-pc.png)
+
+Essayez dans votre navigateur, sans rien installer : **[démo en ligne](https://toomuhtsh.github.io/maquette-card/)**.
 
 ## Nouveautés de la 0.3.0
 
@@ -70,7 +86,7 @@ dans le tableau de bord avec un éditeur intégré : pas d'image de plan à pré
 |---|---|
 | ![Lumière du jour dans l'appartement de démo](images/light-day-pc-dark-fr.png) | ![Fenêtre d'édition d'une pièce](images/editor-room-dialog-pc-dark-fr.png) |
 
-Les nouvelles pages et sections sont marquées *Nouveau en 0.2.0* ; ce qui est venu après la 0.2.2 est marqué *Nouveau en 0.3.0*.
+Les nouvelles pages et sections sont marquées *Nouveau en 0.2.0* ; ce qui est venu après la 0.2.2 est marqué *Nouveau en 0.3.0*, et ce qui est venu après la 0.3.1 *Nouveau en 0.4.0*.
 
 ## Par où commencer
 
@@ -95,10 +111,12 @@ Les nouvelles pages et sections sont marquées *Nouveau en 0.2.0* ; ce qui est v
 Ajoutez la carte **Maquette — démo** (ou le tableau de bord **Maquette — démo**) : un appartement simulé où tout
 fonctionne et où rien n'est jamais envoyé à vos appareils. Voir [Premiers pas › La démo](Getting-started-FR#la-démo).
 
+Ou ouvrez la **[démo en ligne](https://toomuhtsh.github.io/maquette-card/)** : le même appartement dans votre navigateur, sans Home Assistant.
+
 ## À propos de ce wiki
 
 Les clés de configuration sont en anglais ; l'interface de la carte suit la langue de votre profil Home Assistant
-(français ou anglais). Ce wiki décrit la version 0.3.0 ; les changements d'une version à l'autre sont listés dans le
+(français ou anglais). Ce wiki décrit la version 0.4.0 ; les changements d'une version à l'autre sont listés dans le
 [CHANGELOG.md](https://github.com/TooMuhtsh/maquette-card/blob/main/CHANGELOG.md) du dépôt. La version installée
 s'affiche en haut de ⚙ Paramètres dans l'éditeur.
 

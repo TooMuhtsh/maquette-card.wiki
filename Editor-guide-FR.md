@@ -34,7 +34,7 @@ Le bouton **Modifier le plan** (règle et crayon) est en haut à droite de la ca
 [Installation](Installation-FR)). S'il manque ou s'il vient d'une autre version, la carte continue de fonctionner et le
 signale.
 
-À l'ouverture, la zone de dessin est le plan plus une **marge de 5 m** de chaque côté (elle s'agrandit quand on dessine
+À l'ouverture, la zone de dessin est le plan plus une **marge** de chaque côté (8 % du plan, entre 80 cm et 5 m, *nouveau en 0.4.0*) (elle s'agrandit quand on dessine
 près du bord). Au téléphone, la vue est cadrée sur le plan. Si le plan contient des éléments sans coordonnées valides
 (une pièce sans trois sommets, un mur sans extrémités), un message indique combien seront retirés au prochain
 enregistrement.
@@ -54,7 +54,7 @@ Sur ordinateur, la barre tient sur deux lignes (*Nouveau en 0.3.0*). 1re ligne, 
 | | **Pièce de forme libre** | P |
 | | **Texte** | T |
 | Grille | **Grille : 5 cm ▾** : pas de 1, 5, 10 ou 25 cm (aussi le pas du magnétisme et des flèches) | |
-| | **Recadrer** : tout le plan avec la marge de 5 m | |
+| | **Recadrer** : tout le plan avec sa marge | |
 | Fenêtres (2e ligne) | **Gérer les étages** (voir [Étages](Floors-FR)) · **Calques** · **Ambiance et animations** | |
 | Fichiers (2e ligne) | **Nettoyer le plan** (baguette magique, voir [Nettoyer le plan](Clean-up-the-plan-FR)) · **Exporter / importer le plan (YAML, JSON)** · **Paramètres** ⚙ · **Raccourcis clavier** ⌨ | ? |
 | Fin | **Ajouter** | A |

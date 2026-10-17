@@ -128,7 +128,7 @@ furniture:
 | Au repos | Teinté de sa couleur (`color`, sinon la couleur du type, sinon l'accent du thème) ; `tint: false` = coloré seulement quand il est actif |
 | Actif | Teinte plus vive et contour d'accent ; animation facultative (`animation`, par exemple `{type: wave, shape: outline}`) |
 | Indisponible | Contour pointillé |
-| `value` | Une pastille avec la valeur (unité de HA, ou `unit`, `decimals`) ; masquée seulement quand le meuble fait moins de 24 px dans les deux sens à l'écran (un meuble fin comme un radiateur ou un tableau électrique la garde tant qu'il dépasse 24 px de long). Sur un thermostat (`climate`) sans `attribute` ni `value`, elle montre la température de consigne (*nouveau en 0.3.0*) |
+| `value` | Une pastille avec la valeur (unité de HA, ou `unit`, `decimals`) ; toujours affichée ; quand le meuble fait moins de 24 px dans les deux sens à l'écran, la pastille est compactée (*nouveau en 0.4.0*, elle était masquée). Sur un thermostat (`climate`) sans `attribute` ni `value`, elle montre la température de consigne (*nouveau en 0.3.0*) |
 | Toucher | `tap: card` (défaut avec une `card`), `more_info` (défaut avec une entité ou une valeur), `none` |
 
 Seuls les meubles connectés sont cliquables en vue, par une cible centrée d'au moins 44 × 44 px ; le clavier et les

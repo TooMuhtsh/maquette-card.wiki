@@ -96,7 +96,7 @@ binary sensor in Home Assistant for anything else.
 - Widgets, rows, chips and info boxes: `decimals` if set, else **1 decimal, or 0 from 100 up**; unit = `unit`, else the
   entity's `unit_of_measurement`. `decimals` is a maximum (21.0 shows as 21).
 - Badge and furniture `value`: 0 decimals by default. With `attribute`, at most 1 decimal and only the `unit` you give.
-- *New in 0.3.0*: a badge or a piece of furniture on a `climate` with no `attribute` and no `value` shows its target temperature (or its low – high range). Thin furniture (electrical panel, radiator, TV stand) keeps its value badge while its length is over 24 px on screen; the badge is hidden only when the piece is under 24 px both ways.
+- *New in 0.3.0*: a badge or a piece of furniture on a `climate` with no `attribute` and no `value` shows its target temperature (or its low – high range). Thin furniture (electrical panel, radiator, TV stand) keeps its value badge. *New in 0.4.0*: a piece under 24 px both ways on screen keeps it too, compacted.
 - Non-numeric states are shown as Home Assistant formats them (translated).
 - In English there is no space before `%` and `°`; numbers follow the Home Assistant language.
 

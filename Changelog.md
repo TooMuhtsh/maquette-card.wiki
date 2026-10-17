@@ -6,6 +6,7 @@ What changed in each version of Maquette. The full technical list is in [CHANGEL
 
 | Version | Date | Channel |
 |---|---|---|
+| [0.4.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.4.0) | DATE-0.4.0 | stable |
 | [0.3.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.3.1) | 2026-10-14 | stable |
 | [0.3.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.3.0) | 2026-10-14 | stable |
 | [0.2.2](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.2) | 2026-10-13 | stable |
@@ -13,6 +14,23 @@ What changed in each version of Maquette. The full technical list is in [CHANGEL
 | [0.2.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0) | 2026-10-09 | stable |
 | [0.2.0-beta.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0-beta.1) | 2026-10-09 | beta, included in 0.2.0 |
 | [0.1.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.1.0) | 2026-10-08 | stable |
+
+## 0.4.0 — DATE-0.4.0
+
+Plans made with 0.3.x work as they are; without `theme:` the card looks the same. Try it online: [demo](https://toomuhtsh.github.io/maquette-card/).
+
+- **Themes**: `theme: material | ha | ocean | slate | sand | forest | night`. `material` (default) keeps the current look; `ha` blends in like a classic Lovelace card (background, border, shadow and radius of your HA theme); Ocean, Slate, Sand and Forest follow HA light and dark mode, Night is always dark. An object `{base: ocean, accent: "#e8710a", radius: 8, …}` touches up any theme ([Themes and languages](Themes-and-languages#themes)).
+- **CSS variables** `--maquette-*` (accent, surface, text, wall, room fill, doors, shutters, furniture, chips, radius, font…), stronger than the theme: set them from a Home Assistant theme (`themes.yaml`), card-mod or the card's `css:`. The full list is in the [Reference](Reference#css-variables), generated from the code.
+- **Custom CSS**: `css:` is added last inside the card and in the editor preview. Refused as a whole, with a console warning, above 20 KiB or with `@import`, `url()` other than a `data:image`, `expression()`, `javascript:`, `</style` or backslash escapes.
+- **Editor: ⚙ Settings › Appearance**: theme picker with light and dark previews, adjustments with *Reset*, custom CSS field and a clickable list of every `--maquette-*` variable with its current value.
+- **Lighter card at rest**, mostly on phones: only the widgets whose content changed are rebuilt on a Home Assistant update, grouped statistics and history replies redraw the widgets once, number formatters are cached. Nothing changes on screen.
+- **Plan buttons** (layers, +, −, Whole home) with a mouse: they fade out 5 s after the cursor leaves the plan and come back when it returns, with the keyboard or on a tap (a tap on a faded button only brings it back). + and − keep fixed places; *Whole home* appears above them, in view and in the editor ([Using the card](Using-the-card#zoom-and-pan)).
+- **Card dialog**: widgets shown side by side have the same height, with the title at the top left and the content centered in the remaining space.
+- Badge on small furniture (under 24 px on screen): compacted instead of hidden.
+- Editor: the drawing area margin is 8 % of the plan (between 80 cm and 5 m) instead of 5 m, so the plan keeps almost its view size.
+- Fixed: a sensor without a device class (template, MQTT…) showed a thermometer next to its name in the editor, even for a power in W; its icon now follows its unit (W → lightning, kWh, °C, lx, ppm, V, A), and an unknown sensor gets Home Assistant's default icon.
+- Fixed: thermostat widget and text attributes in badges show the preset and action translated by Home Assistant, with a built-in translation of common presets (`manual`, `eco`, `comfort`, `away`…) when the integration provides none.
+- Fixed: badges near the plan edge are no longer clipped (halo included); the alert banner no longer repeats the element name under the alert title; in the editor, the *Add widget* button under the last widget no longer overlaps that widget's selection outline.
 
 ## 0.3.1 — 2026-10-14
 

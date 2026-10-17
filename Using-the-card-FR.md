@@ -30,7 +30,9 @@ volet baissé).
 
 - Boutons en bas à droite du plan : **Zoomer**, **Dézoomer**, **Toute la maison** (retour au plan entier), et **Revoir la
   journée** quand le [replay](Replay-and-showcase-FR) est activé. À la souris, ils apparaissent quand le pointeur survole
-  le plan.
+  le plan. *Nouveau en 0.4.0 :* ils s'estompent 5 s après que le pointeur a quitté le plan et reviennent quand il y
+  revient, au clavier ou d'un appui (un appui sur un bouton estompé ne fait que le faire revenir). **Zoomer** et
+  **Dézoomer** gardent leur place ; **Toute la maison** apparaît au-dessus d'eux.
 - Ctrl+molette ou pincement sur le pavé tactile d'un ordinateur, pincement à deux doigts au téléphone ; glissez pour vous
   déplacer une fois zoomé.
 - `interaction.lock_view: true` désactive déplacement et zoom et masque les boutons (les touchers fonctionnent toujours).

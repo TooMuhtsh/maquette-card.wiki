@@ -6,6 +6,7 @@ Ce qui change à chaque version de Maquette. La liste technique complète est da
 
 | Version | Date | Canal |
 |---|---|---|
+| [0.4.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.4.0) | DATE-0.4.0 | stable |
 | [0.3.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.3.1) | 14/10/2026 | stable |
 | [0.3.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.3.0) | 14/10/2026 | stable |
 | [0.2.2](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.2) | 13/10/2026 | stable |
@@ -13,6 +14,23 @@ Ce qui change à chaque version de Maquette. La liste technique complète est da
 | [0.2.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0) | 09/10/2026 | stable |
 | [0.2.0-beta.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0-beta.1) | 09/10/2026 | bêta, reprise dans la 0.2.0 |
 | [0.1.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.1.0) | 08/10/2026 | stable |
+
+## 0.4.0 — DATE-0.4.0
+
+Les plans faits avec la 0.3.x fonctionnent tels quels ; sans `theme:`, la carte garde le même rendu. À essayer en ligne : [démo](https://toomuhtsh.github.io/maquette-card/).
+
+- **Thèmes** : `theme: material | ha | ocean | slate | sand | forest | night`. `material` (défaut) garde le rendu actuel ; `ha` se fond comme une carte Lovelace classique (fond, bordure, ombre et rayon de votre thème HA) ; Océan, Ardoise, Sable et Forêt suivent le mode clair ou sombre de HA, Nuit est toujours sombre. Un objet `{base: ocean, accent: "#e8710a", radius: 8, …}` retouche n'importe quel thème ([Thèmes et langues](Themes-and-languages-FR#thèmes)).
+- **Variables CSS** `--maquette-*` (accent, surface, texte, murs, sol des pièces, portes, volets, meubles, puces, rayon, police…), plus fortes que le thème : à définir dans un thème Home Assistant (`themes.yaml`), avec card-mod ou dans le `css:` de la carte. La liste complète est dans la [Référence](Reference-FR#variables-css), générée depuis le code.
+- **CSS personnalisé** : `css:` est ajouté en dernier dans la carte et dans l'aperçu de l'éditeur. Refusé en entier, avec un avertissement dans la console, au-delà de 20 Kio ou avec `@import`, `url()` autre qu'une `data:image`, `expression()`, `javascript:`, `</style` ou des échappements par barre oblique inverse.
+- **Éditeur : ⚙ Paramètres › Apparence** : choix du thème avec aperçus clair et sombre, retouches avec *Réinitialiser*, champ de CSS personnalisé et liste cliquable de toutes les variables `--maquette-*` avec leur valeur actuelle.
+- **Carte plus légère au repos**, surtout sur téléphone : à chaque mise à jour de Home Assistant, seuls les widgets dont le contenu a changé sont reconstruits, les réponses groupées de statistiques et d'historique redessinent les widgets une seule fois, les formateurs de nombres sont gardés en cache. Rien ne change à l'écran.
+- **Boutons du plan** (calques, +, −, Toute la maison) à la souris : ils s'estompent 5 s après que le curseur a quitté le plan et reviennent quand il y revient, au clavier ou d'un appui (un appui sur un bouton estompé ne fait que le faire revenir). + et − gardent leur place ; *Toute la maison* apparaît au-dessus d'eux, en consultation comme dans l'éditeur ([Utiliser la carte](Using-the-card-FR#zoom-et-déplacement)).
+- **Fiche d'un élément** : les widgets côte à côte ont la même hauteur, avec le titre en haut à gauche et le contenu centré dans l'espace restant.
+- Pastille des petits meubles (moins de 24 px à l'écran) : compactée au lieu d'être masquée.
+- Éditeur : la marge de la zone de dessin vaut 8 % du plan (entre 80 cm et 5 m) au lieu de 5 m, le plan garde donc presque sa taille de consultation.
+- Corrigé : un capteur sans classe d'appareil (template, MQTT…) avait un thermomètre à côté de son nom dans l'éditeur, même pour une puissance en W ; son icône suit maintenant son unité (W → éclair, kWh, °C, lx, ppm, V, A), et un capteur inconnu prend l'icône par défaut de Home Assistant.
+- Corrigé : le widget thermostat et les attributs texte des pastilles affichent le préréglage et l'action traduits par Home Assistant, avec une traduction intégrée des préréglages courants (`manual`, `eco`, `comfort`, `away`…) quand l'intégration n'en fournit pas.
+- Corrigé : les pastilles près du bord du plan ne sont plus coupées (halo compris) ; le bandeau d'alerte ne répète plus le nom de l'élément sous le titre de l'alerte ; dans l'éditeur, le bouton *Ajouter un widget* sous le dernier widget ne chevauche plus le contour de sélection de ce widget.
 
 ## 0.3.1 — 14/10/2026
 

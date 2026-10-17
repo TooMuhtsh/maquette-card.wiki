@@ -33,7 +33,7 @@ The **Edit plan** button (ruler and pencil) sits at the top right of the card. I
 *New in 0.3.0.* The editor is a separate file, `maquette-editeur.js`, loaded the first time you open it (see
 [Installation](Installation)). If it is missing or from another version, the card keeps working and says so.
 
-When it opens, the drawing area is the plan plus a **5 m margin** on every side (it grows when you draw near the edge).
+When it opens, the drawing area is the plan plus a **margin** on every side (8 % of the plan, between 80 cm and 5 m, *new in 0.4.0*) (it grows when you draw near the edge).
 On a phone, the view is framed on the plan. If the plan contains elements without valid coordinates (a room without three
 points, a wall without ends), a message says how many will be removed at the next save.
 
@@ -52,7 +52,7 @@ On a desktop the bar has two rows (*New in 0.3.0*). First row, from left to righ
 | | **Freeform room** | P |
 | | **Text** | T |
 | Grid | **Grid: 5 cm ▾**: grid step 1, 5, 10 or 25 cm (also the snapping and arrow-key step) | |
-| | **Reframe** (*Fit to view* in the ⋮ menu): the whole plan with the 5 m margin | |
+| | **Reframe** (*Fit to view* in the ⋮ menu): the whole plan with its margin | |
 | Dialogs (2nd row) | **Manage floors** (see [Floors](Floors)) · **Layers** · **Ambience and animations** | |
 | Files (2nd row) | **Clean up the plan** (magic wand, see [Clean up the plan](Clean-up-the-plan)) · **Export / import the plan (YAML, JSON)** · **Settings** ⚙ · **Keyboard shortcuts** ⌨ | ? |
 | End | **Add** | A |

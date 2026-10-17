@@ -12,6 +12,7 @@ prepare, no external tool, no YAML to write (but everything is plain YAML if you
 ![The demo apartment in the dark theme: tinted rooms, lights, open bay window, energy flows, side panels](images/plan-pc-dark.png)
 
 - [Changelog](Changelog): what changed in each version.
+- [Online demo](https://toomuhtsh.github.io/maquette-card/): the demo apartment in your browser, nothing to install.
 
 ## What it does
 
@@ -25,11 +26,26 @@ prepare, no external tool, no YAML to write (but everything is plain YAML if you
 | **Alerts and replay** | Full-plan alerts (smoke, leak, opening while nobody is home…) and a replay of the last hours of the whole plan. |
 | **Editor** | Walls, rooms, openings, 48 furniture symbols and your own, floating toolbar and edit dialogs with a live preview, layers, groups, snapping, undo, templates, Home Assistant area import, *Clean up the plan*, YAML / JSON export and import. Admins only. |
 | **Security** | Sensitive actions (unlock, open a garage, disarm, run a script…) always confirmed in a dialog naming the real service; imports checked before they apply. See [Security](Security). |
-| **Everywhere** | Material Design 3 on top of your HA theme, light and dark, desktop and phone, English and French. |
+| **Everywhere** | Material Design 3 on top of your HA theme or one of seven [themes](Themes-and-languages#themes), light and dark, desktop and phone, English and French. |
 
 | Room view | Card on tap | Editor | Phone |
 |---|---|---|---|
 | ![Room view](images/room-view-pc-dark.png) | ![EV charger card](images/card-ev-pc-light.png) | ![Editor](images/editor-pc-dark.png) | ![Phone, light theme](images/plan-phone-light.png) |
+
+## What's new in 0.4.0
+
+| | |
+|---|---|
+| **[Themes and CSS](Themes-and-languages#themes)** | Seven themes (`theme:`): `material` (the look so far, still the default), `ha` (blends in like a classic Lovelace card), and `ocean`, `slate`, `sand`, `forest`, `night`. Touch-ups on top of a theme, public `--maquette-*` CSS variables (from a Home Assistant theme, card-mod or the card), and a custom CSS checked before it applies. Editor: ⚙ Settings › Appearance. |
+| **Icons from the unit** | In the editor, a sensor without a device class (template, MQTT…) gets an icon from its unit (W, kWh, °C, lx, ppm, V, A) instead of a thermometer. |
+| **[Lighter at rest](Privacy-security-and-performance#performance)** | Mostly on phones: on a Home Assistant update only the widgets whose content changed are rebuilt, and statistics and history replies redraw them once. Nothing changes on screen. |
+| **[Plan buttons](Using-the-card#zoom-and-pan)** | With a mouse, the plan buttons fade out 5 s after the pointer leaves the plan and come back when it returns. + and − keep fixed places. |
+| **[Cards](Using-the-card#cards)** | Widgets side by side in a card have the same height, title at the top left, content centered. |
+| **Fixes** | Thermostat presets and actions translated, badges near the edge of the plan no longer clipped, badges on small furniture compacted instead of hidden, alert banner without the repeated name, editor margin sized to the plan. |
+
+![The seven themes, light and dark](images/themes-pc.png)
+
+Try it in your browser, nothing to install: **[online demo](https://toomuhtsh.github.io/maquette-card/)**.
 
 ## What's new in 0.3.0
 
@@ -67,7 +83,7 @@ prepare, no external tool, no YAML to write (but everything is plain YAML if you
 |---|---|
 | ![Daylight in the demo apartment](images/light-day-pc-dark.png) | ![Edit dialog of a room](images/editor-room-dialog-pc-dark.png) |
 
-New pages and sections are marked *New in 0.2.0*; what came after 0.2.2 is marked *New in 0.3.0*.
+New pages and sections are marked *New in 0.2.0*; what came after 0.2.2 is marked *New in 0.3.0*, and what came after 0.3.1 *New in 0.4.0*.
 
 ## Start here
 
@@ -91,9 +107,11 @@ New pages and sections are marked *New in 0.2.0*; what came after 0.2.2 is marke
 Add the **Maquette — demo** card (or the **Maquette — demo** dashboard): a simulated apartment where everything works
 and nothing is ever sent to your devices. See [Getting started › The demo](Getting-started#the-demo).
 
+Or open the **[online demo](https://toomuhtsh.github.io/maquette-card/)**: the same apartment in your browser, without Home Assistant.
+
 ## About this wiki
 
-This wiki documents version 0.3.0. Screenshots come from the demo apartment, in English. Configuration keys are
+This wiki documents version 0.4.0. Screenshots come from the demo apartment, in English. Configuration keys are
 English; the card interface follows your Home Assistant profile language (English or French). Changes between versions
 are listed in [CHANGELOG.md](https://github.com/TooMuhtsh/maquette-card/blob/main/CHANGELOG.md). The installed version
 is shown at the top of ⚙ Settings in the editor.

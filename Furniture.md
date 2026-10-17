@@ -128,7 +128,7 @@ furniture:
 | At rest | Tinted with its colour (`color`, else the type colour, else the theme accent); `tint: false` = coloured only when active |
 | Active | Brighter tint and an accent outline; optional animation (`animation`, e.g. `{type: wave, shape: outline}`) |
 | Unavailable | Dashed outline |
-| `value` | A badge with the value (unit from HA, or `unit`, `decimals`); hidden only when the piece is smaller than 24 px both ways on screen (a thin piece such as a radiator or an electrical panel keeps it while it is longer than 24 px). On a thermostat (`climate`) without `attribute` or `value`, it shows the target temperature (*new in 0.3.0*) |
+| `value` | A badge with the value (unit from HA, or `unit`, `decimals`); always shown; when the piece is smaller than 24 px both ways on screen, the badge is compacted (*new in 0.4.0*, it used to be hidden). On a thermostat (`climate`) without `attribute` or `value`, it shows the target temperature (*new in 0.3.0*) |
 | Tap | `tap: card` (default with a `card`), `more_info` (default with an entity or value), `none` |
 
 Only connected furniture is clickable in the view, through a centred target of at least 44 × 44 px; keyboard and screen

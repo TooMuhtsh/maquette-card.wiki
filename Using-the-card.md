@@ -28,7 +28,9 @@ the plan between its left and right [panels](#side-panels), and the legend (temp
 
 - Buttons at the bottom right of the plan: **Zoom in**, **Zoom out**, **Whole home** (back to the full plan), and
   **Replay the day** when [replay](Replay-and-showcase) is on. With a mouse they appear when the pointer is over the
-  plan.
+  plan. *New in 0.4.0:* they fade out 5 s after the pointer leaves the plan and come back when it returns, with the
+  keyboard or on a tap (a tap on a faded button only brings it back). **Zoom in** and **Zoom out** keep fixed places;
+  **Whole home** appears above them.
 - Ctrl+wheel or a touchpad pinch on a computer, a two-finger pinch on a phone; drag to pan once zoomed.
 - `interaction.lock_view: true` disables panning and zooming and hides the buttons (taps still work).
 - *New in 0.2.1.* `interaction.zoom_buttons` decides where the buttons sit: `map` (on the plan), `header` (in the header, off the plan), `hidden`, or `auto` (default: in the header on a phone so they no longer cover the plan, on the plan otherwise). Unlike `lock_view`, hiding them keeps pinching, dragging and room taps. Editor: ⚙ *Settings › Interaction*. *New in 0.3.0:* in the editor the buttons are never hidden: they sit in the header on a phone (or with `header`), on the plan otherwise.

@@ -6,6 +6,8 @@ Maquette is two JavaScript files: `maquette-card.js` (the card, the English and 
 0.3.0*, `maquette-editeur.js` (the editor), which the card loads by itself the first time you open the editor. Nothing
 else to install, no integration, no add-on.
 
+To try it before installing: the [online demo](https://toomuhtsh.github.io/maquette-card/) runs the demo apartment in your browser.
+
 ## Requirements
 
 - **Home Assistant 2023.9 or later** (the version declared to HACS). See [FAQ › Which Home Assistant version?](Troubleshooting-and-FAQ#which-home-assistant-version)
@@ -45,9 +47,9 @@ To update manually, replace both files and change the resource URL to force the 
 
 ## Check that it is loaded
 
-- In the editor, **⚙ Settings** shows the installed version under its title (*Maquette 0.3.0*), with links to the
+- In the editor, **⚙ Settings** shows the installed version under its title (*Maquette 0.4.0*), with links to the
   *Documentation* and to *Report an issue*.
-- The browser console (F12) also prints a blue **MAQUETTE 0.3.0** banner when the file is loaded.
+- The browser console (F12) also prints a blue **MAQUETTE 0.4.0** banner when the file is loaded.
 - In a dashboard, **Add card** lists **Maquette** and **Maquette — demo**.
 - **Settings › Dashboards › Add dashboard** offers **Maquette** (a blank plan) and **Maquette — demo** (in Home
   Assistant versions that list custom dashboard strategies; otherwise add the card to any dashboard).

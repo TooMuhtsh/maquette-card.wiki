@@ -20,7 +20,8 @@ Choose one of these:
   title: My home
   ```
 
-> To look around first, pick **Maquette — demo** instead: see [The demo](#the-demo).
+> To look around first, pick **Maquette — demo** instead: see [The demo](#the-demo). Or try the
+> [online demo](https://toomuhtsh.github.io/maquette-card/) in your browser, before installing anything.
 
 ## 2. Open the editor
 
@@ -146,6 +147,9 @@ language: en
 ```
 
 With `demo: true`, only `title` and `language` of the configuration are used. The demo has no editor.
+
+The same demo also runs in a browser, without Home Assistant: [online demo](https://toomuhtsh.github.io/maquette-card/) (English or French,
+from your browser language).
 
 ## Next
 

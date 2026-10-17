@@ -20,7 +20,8 @@ Au choix :
   title: Ma maison
   ```
 
-> Pour faire un tour d'abord, choisissez plutôt **Maquette — démo** : voir [La démo](#la-démo).
+> Pour faire un tour d'abord, choisissez plutôt **Maquette — démo** : voir [La démo](#la-démo). Ou essayez la
+> [démo en ligne](https://toomuhtsh.github.io/maquette-card/) dans votre navigateur, avant même d'installer.
 
 ## 2. Ouvrir l'éditeur
 
@@ -152,6 +153,9 @@ language: fr
 ```
 
 Avec `demo: true`, seuls `title` et `language` de la configuration sont utilisés. La démo n'a pas d'éditeur.
+
+La même démo tourne aussi dans un navigateur, sans Home Assistant : [démo en ligne](https://toomuhtsh.github.io/maquette-card/) (en français ou en
+anglais, selon la langue du navigateur).
 
 ## Ensuite
 
