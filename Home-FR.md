@@ -39,11 +39,12 @@ dans le tableau de bord avec un éditeur intégré : pas d'image de plan à pré
 
 | | |
 |---|---|
-| **[Thèmes et CSS](Themes-and-languages-FR#thèmes)** | Sept thèmes (`theme:`) : `material` (le rendu jusqu'ici, toujours par défaut), `ha` (se fond comme une carte Lovelace classique), et `ocean`, `slate`, `sand`, `forest`, `night`. Des retouches par-dessus un thème, des variables CSS publiques `--maquette-*` (depuis un thème Home Assistant, card-mod ou la carte), et un CSS personnalisé contrôlé avant d'être appliqué. Éditeur : ⚙ Paramètres › Apparence. |
+| **[Thèmes et CSS](Themes-and-languages-FR#thèmes)** | Sept thèmes (`theme:`) : `ha` (le **nouveau défaut**, se fond comme une carte Lovelace classique), `material` (le rendu jusqu'ici), et `ocean`, `slate`, `sand`, `forest`, `night`. Des retouches par-dessus un thème, des variables CSS publiques `--maquette-*` (depuis un thème Home Assistant, card-mod ou la carte), et un CSS personnalisé contrôlé avant d'être appliqué. Éditeur : ⚙ Paramètres › Apparence. |
 | **Icônes d'après l'unité** | Dans l'éditeur, un capteur sans classe d'appareil (template, MQTT…) prend une icône d'après son unité (W, kWh, °C, lx, ppm, V, A) au lieu d'un thermomètre. |
 | **[Plus légère au repos](Privacy-security-and-performance-FR#performances)** | Surtout sur téléphone : à chaque mise à jour de Home Assistant, seuls les widgets dont le contenu a changé sont reconstruits, et les réponses de statistiques et d'historique les redessinent une seule fois. Rien ne change à l'écran. |
 | **[Boutons du plan](Using-the-card-FR#zoom-et-déplacement)** | À la souris, les boutons du plan s'estompent 5 s après que le pointeur a quitté le plan et reviennent quand il y revient. + et − gardent leur place. |
 | **[Fiches](Using-the-card-FR#fiches)** | Les widgets côte à côte dans une fiche ont la même hauteur, titre en haut à gauche, contenu centré. |
+| **[Avis de nouvelle version](Reference-FR#avis-de-nouvelle-version)** | Avec HACS, les administrateurs voient une petite fenêtre quand une version plus récente sort : le début des notes de version, **Mettre à jour** (par HACS) ou **Voir sur GitHub**. ⚙ *Paramètres › À propos* réunit la version et les liens du projet. |
 | **Corrections** | Préréglages et actions des thermostats traduits, pastilles près du bord du plan plus coupées, pastilles des petits meubles compactées au lieu d'être masquées, bandeau d'alerte sans le nom répété, marge de l'éditeur à la taille du plan. |
 
 ![Les sept thèmes, en clair et en sombre](images/themes-pc.png)

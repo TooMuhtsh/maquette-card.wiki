@@ -6,7 +6,7 @@ Ce qui change à chaque version de Maquette. La liste technique complète est da
 
 | Version | Date | Canal |
 |---|---|---|
-| [0.4.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.4.0) | DATE-0.4.0 | stable |
+| [0.4.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.4.0) | 17/10/2026 | stable |
 | [0.3.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.3.1) | 14/10/2026 | stable |
 | [0.3.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.3.0) | 14/10/2026 | stable |
 | [0.2.2](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.2) | 13/10/2026 | stable |
@@ -15,11 +15,14 @@ Ce qui change à chaque version de Maquette. La liste technique complète est da
 | [0.2.0-beta.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0-beta.1) | 09/10/2026 | bêta, reprise dans la 0.2.0 |
 | [0.1.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.1.0) | 08/10/2026 | stable |
 
-## 0.4.0 — DATE-0.4.0
+## 0.4.0 — 17/10/2026
 
-Les plans faits avec la 0.3.x fonctionnent tels quels ; sans `theme:`, la carte garde le même rendu. À essayer en ligne : [démo](https://toomuhtsh.github.io/maquette-card/).
+Les plans faits avec la 0.3.x fonctionnent tels quels. **Nouveau thème par défaut : `ha`** (la carte ressemble à une carte Lovelace classique) ; `theme: material` garde l'ancien rendu. À essayer en ligne : [démo](https://toomuhtsh.github.io/maquette-card/).
 
-- **Thèmes** : `theme: material | ha | ocean | slate | sand | forest | night`. `material` (défaut) garde le rendu actuel ; `ha` se fond comme une carte Lovelace classique (fond, bordure, ombre et rayon de votre thème HA) ; Océan, Ardoise, Sable et Forêt suivent le mode clair ou sombre de HA, Nuit est toujours sombre. Un objet `{base: ocean, accent: "#e8710a", radius: 8, …}` retouche n'importe quel thème ([Thèmes et langues](Themes-and-languages-FR#thèmes)).
+- Fenêtre **Quoi de neuf** : au premier affichage d'une nouvelle version, les administrateurs voient ses nouveautés une fois (avec *Choisir un thème* et *Toutes les nouveautés*) ; une nouvelle installation au plan vide ne la voit pas.
+- **Avis de nouvelle version** (administrateurs, installations HACS) : les premières lignes des notes de version, *Mettre à jour* par HACS puis *Recharger*, *Voir sur GitHub*, une invitation à mettre une étoile, *Plus tard* jusqu'à la version suivante. Lu dans Home Assistant, aucune requête en ligne ; `update_notice: false` le coupe.
+- **Éditeur : ⚙ Paramètres › À propos** : version, état et bouton de mise à jour, liens du projet (dépôt, wiki, démo en ligne, notes de version, problèmes, discussions), invitation à l'étoile, interrupteur de l'avis de nouvelle version.
+- **Thèmes** : `theme: material | ha | ocean | slate | sand | forest | night`. `ha` (le nouveau défaut) se fond comme une carte Lovelace classique ; `material` garde l'ancien rendu (fond, bordure, ombre et rayon de votre thème HA) ; Océan, Ardoise, Sable et Forêt suivent le mode clair ou sombre de HA, Nuit est toujours sombre. Un objet `{base: ocean, accent: "#e8710a", radius: 8, …}` retouche n'importe quel thème ([Thèmes et langues](Themes-and-languages-FR#thèmes)).
 - **Variables CSS** `--maquette-*` (accent, surface, texte, murs, sol des pièces, portes, volets, meubles, puces, rayon, police…), plus fortes que le thème : à définir dans un thème Home Assistant (`themes.yaml`), avec card-mod ou dans le `css:` de la carte. La liste complète est dans la [Référence](Reference-FR#variables-css), générée depuis le code.
 - **CSS personnalisé** : `css:` est ajouté en dernier dans la carte et dans l'aperçu de l'éditeur. Refusé en entier, avec un avertissement dans la console, au-delà de 20 Kio ou avec `@import`, `url()` autre qu'une `data:image`, `expression()`, `javascript:`, `</style` ou des échappements par barre oblique inverse.
 - **Éditeur : ⚙ Paramètres › Apparence** : choix du thème avec aperçus clair et sombre, retouches avec *Réinitialiser*, champ de CSS personnalisé et liste cliquable de toutes les variables `--maquette-*` avec leur valeur actuelle.

@@ -5,8 +5,8 @@
 ## Themes
 
 *New in 0.4.0.* Maquette comes with seven themes. Pick one in ⚙ *Settings › Appearance* or with `theme:`, touch up a
-few colors on top of it, or go further with the `--maquette-*` CSS variables and your own CSS. Without `theme:`, nothing
-changes: the card keeps the look it had before 0.4.0 (`material`).
+few colors on top of it, or go further with the `--maquette-*` CSS variables and your own CSS. Without `theme:`, the card uses
+`ha` since 0.4.0: it looks like the other cards of your dashboard. `theme: material` keeps the look it had before 0.4.0.
 
 ![The seven themes on the demo apartment, each tile split between light (top left) and dark (bottom right)](images/themes-pc.png)
 
@@ -14,8 +14,8 @@ changes: the card keeps the look it had before 0.4.0 (`material`).
 
 | Theme | Look | Light / dark |
 |---|---|---|
-| `material` (default) | Material Design 3 tinted with your Home Assistant primary color: the look before themes, unchanged | Follows Home Assistant |
-| `ha` | Classic Lovelace card: background, border, shadow and corner radius of `ha-card` from your Home Assistant theme, no accent tint. Blends in with the other cards of the dashboard, whatever your HA theme | Follows Home Assistant |
+| `material` | Material Design 3 tinted with your Home Assistant primary color: the look before themes, unchanged | Follows Home Assistant |
+| `ha` (default) | Classic Lovelace card: background, border, shadow and corner radius of `ha-card` from your Home Assistant theme, no accent tint. Blends in with the other cards of the dashboard, whatever your HA theme | Follows Home Assistant |
 | `ocean` | Teal | Follows Home Assistant |
 | `slate` | Blue-grey | Follows Home Assistant |
 | `sand` | Warm beige and amber | Follows Home Assistant |

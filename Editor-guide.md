@@ -379,7 +379,7 @@ weather, traces), **Light** ([light](Light), with a sample room previewed at any
 ## Settings
 
 ⚙ **Settings** holds the card-wide options, in tabs: **General**, **Display**, **Features**, **Rooms and legend**,
-**People on the plan** (when people are shown), **Device badges**, **Interaction**. *Display* also holds *Named colors* and a link to the *Light* tab. Changes are previewed live and can
+**People on the plan** (when people are shown), **Device badges**, **Interaction**, **Appearance** (*new in 0.4.0*, see [Themes](Themes-and-languages#themes)) and **About**. *Display* also holds *Named colors* and a link to the *Light* tab. Changes are previewed live and can
 be undone; a setting put back to its default is removed from the YAML; a number out of range is refused. The full list
 of fields and keys is in [Reference › Global settings](Reference#global-settings).
 
@@ -387,6 +387,8 @@ Under the title: the installed version (*Maquette 0.3.0*) and two links, **Docum
 **Report an issue** (its issues). Give the version when you report a problem.
 
 ![Settings, General tab](images/settings-general-pc-dark.png)
+
+*New in 0.4.0.* **About** gives the version, whether an update is available (with HACS: **Update** installs it, then **Reload**; without HACS the card does not check), the project links (repository, wiki, online demo, release notes, issues, discussions), a **What's new in X.Y.Z** button (shows the highlights window again), a star invitation and the switch of the [new version notice](Reference#new-version-notice).
 
 ## On a phone or tablet
 

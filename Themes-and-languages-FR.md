@@ -6,7 +6,7 @@
 
 *Nouveau en 0.4.0.* Maquette propose sept thèmes. Choisissez-en un dans ⚙ *Paramètres › Apparence* ou avec `theme:`,
 retouchez quelques couleurs par-dessus, ou allez plus loin avec les variables CSS `--maquette-*` et votre propre CSS. Sans
-`theme:`, rien ne change : la carte garde le rendu qu'elle avait avant la 0.4.0 (`material`).
+`theme:`, la carte utilise `ha` depuis la 0.4.0 : elle ressemble aux autres cartes de votre tableau de bord. `theme: material` garde le rendu d'avant la 0.4.0.
 
 ![Les sept thèmes sur l'appartement de démo, chaque vignette partagée entre clair (en haut à gauche) et sombre (en bas à droite)](images/themes-pc.png)
 
@@ -14,8 +14,8 @@ retouchez quelques couleurs par-dessus, ou allez plus loin avec les variables CS
 
 | Thème | Rendu | Clair / sombre |
 |---|---|---|
-| `material` (défaut) | Material Design 3 teinté par la couleur principale de Home Assistant : le rendu d'avant les thèmes, à l'identique | Suit Home Assistant |
-| `ha` | Carte Lovelace classique : fond, bordure, ombre et rayon des coins de `ha-card` de votre thème Home Assistant, sans teinte d'accent. Se fond parmi les autres cartes du tableau de bord, quel que soit votre thème HA | Suit Home Assistant |
+| `material` | Material Design 3 teinté par la couleur principale de Home Assistant : le rendu d'avant les thèmes, à l'identique | Suit Home Assistant |
+| `ha` (défaut) | Carte Lovelace classique : fond, bordure, ombre et rayon des coins de `ha-card` de votre thème Home Assistant, sans teinte d'accent. Se fond parmi les autres cartes du tableau de bord, quel que soit votre thème HA | Suit Home Assistant |
 | `ocean` (Océan) | Bleu-vert | Suit Home Assistant |
 | `slate` (Ardoise) | Gris-bleu | Suit Home Assistant |
 | `sand` (Sable) | Beige chaud et ambre | Suit Home Assistant |

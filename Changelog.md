@@ -6,7 +6,7 @@ What changed in each version of Maquette. The full technical list is in [CHANGEL
 
 | Version | Date | Channel |
 |---|---|---|
-| [0.4.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.4.0) | DATE-0.4.0 | stable |
+| [0.4.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.4.0) | 2026-10-17 | stable |
 | [0.3.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.3.1) | 2026-10-14 | stable |
 | [0.3.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.3.0) | 2026-10-14 | stable |
 | [0.2.2](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.2) | 2026-10-13 | stable |
@@ -15,11 +15,14 @@ What changed in each version of Maquette. The full technical list is in [CHANGEL
 | [0.2.0-beta.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0-beta.1) | 2026-10-09 | beta, included in 0.2.0 |
 | [0.1.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.1.0) | 2026-10-08 | stable |
 
-## 0.4.0 — DATE-0.4.0
+## 0.4.0 — 2026-10-17
 
-Plans made with 0.3.x work as they are; without `theme:` the card looks the same. Try it online: [demo](https://toomuhtsh.github.io/maquette-card/).
+Plans made with 0.3.x work as they are. **New default theme: `ha`** (the card looks like a classic Lovelace card); `theme: material` keeps the previous look. Try it online: [demo](https://toomuhtsh.github.io/maquette-card/).
 
-- **Themes**: `theme: material | ha | ocean | slate | sand | forest | night`. `material` (default) keeps the current look; `ha` blends in like a classic Lovelace card (background, border, shadow and radius of your HA theme); Ocean, Slate, Sand and Forest follow HA light and dark mode, Night is always dark. An object `{base: ocean, accent: "#e8710a", radius: 8, …}` touches up any theme ([Themes and languages](Themes-and-languages#themes)).
+- **What's new** window: the first time a new version is shown, administrators see its highlights once (with *Pick a theme* and *All the changes*); a new install with an empty plan skips it.
+- **New version notice** (administrators, HACS installs): the first lines of the release notes, *Update* through HACS then *Reload*, *See on GitHub*, a star invitation, *Later* until the next version. Read from Home Assistant, no online request; `update_notice: false` turns it off.
+- **Editor: ⚙ Settings › About**: version, update status and button, project links (repository, wiki, online demo, release notes, issues, discussions), star invitation, new version notice switch.
+- **Themes**: `theme: material | ha | ocean | slate | sand | forest | night`. `ha` (the new default) blends in like a classic Lovelace card; `material` keeps the previous look (background, border, shadow and radius of your HA theme); Ocean, Slate, Sand and Forest follow HA light and dark mode, Night is always dark. An object `{base: ocean, accent: "#e8710a", radius: 8, …}` touches up any theme ([Themes and languages](Themes-and-languages#themes)).
 - **CSS variables** `--maquette-*` (accent, surface, text, wall, room fill, doors, shutters, furniture, chips, radius, font…), stronger than the theme: set them from a Home Assistant theme (`themes.yaml`), card-mod or the card's `css:`. The full list is in the [Reference](Reference#css-variables), generated from the code.
 - **Custom CSS**: `css:` is added last inside the card and in the editor preview. Refused as a whole, with a console warning, above 20 KiB or with `@import`, `url()` other than a `data:image`, `expression()`, `javascript:`, `</style` or backslash escapes.
 - **Editor: ⚙ Settings › Appearance**: theme picker with light and dark previews, adjustments with *Reset*, custom CSS field and a clickable list of every `--maquette-*` variable with its current value.

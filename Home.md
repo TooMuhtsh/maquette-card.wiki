@@ -36,11 +36,12 @@ prepare, no external tool, no YAML to write (but everything is plain YAML if you
 
 | | |
 |---|---|
-| **[Themes and CSS](Themes-and-languages#themes)** | Seven themes (`theme:`): `material` (the look so far, still the default), `ha` (blends in like a classic Lovelace card), and `ocean`, `slate`, `sand`, `forest`, `night`. Touch-ups on top of a theme, public `--maquette-*` CSS variables (from a Home Assistant theme, card-mod or the card), and a custom CSS checked before it applies. Editor: ⚙ Settings › Appearance. |
+| **[Themes and CSS](Themes-and-languages#themes)** | Seven themes (`theme:`): `ha` (the **new default**, blends in like a classic Lovelace card), `material` (the look so far), and `ocean`, `slate`, `sand`, `forest`, `night`. Touch-ups on top of a theme, public `--maquette-*` CSS variables (from a Home Assistant theme, card-mod or the card), and a custom CSS checked before it applies. Editor: ⚙ Settings › Appearance. |
 | **Icons from the unit** | In the editor, a sensor without a device class (template, MQTT…) gets an icon from its unit (W, kWh, °C, lx, ppm, V, A) instead of a thermometer. |
 | **[Lighter at rest](Privacy-security-and-performance#performance)** | Mostly on phones: on a Home Assistant update only the widgets whose content changed are rebuilt, and statistics and history replies redraw them once. Nothing changes on screen. |
 | **[Plan buttons](Using-the-card#zoom-and-pan)** | With a mouse, the plan buttons fade out 5 s after the pointer leaves the plan and come back when it returns. + and − keep fixed places. |
 | **[Cards](Using-the-card#cards)** | Widgets side by side in a card have the same height, title at the top left, content centered. |
+| **[New version notice](Reference#new-version-notice)** | With HACS, administrators get a small window when a newer Maquette is out: the start of the release notes, **Update** (through HACS) or **See on GitHub**. ⚙ *Settings › About* gathers the version and the project links. |
 | **Fixes** | Thermostat presets and actions translated, badges near the edge of the plan no longer clipped, badges on small furniture compacted instead of hidden, alert banner without the repeated name, editor margin sized to the plan. |
 
 ![The seven themes, light and dark](images/themes-pc.png)

@@ -403,12 +403,14 @@ permet de glisser les avatars des personnes présentes.
 
 ⚙ **Paramètres** regroupe les options de toute la carte, en onglets : **Général**, **Affichage**, **Fonctions**,
 **Pièces et légende**, **Personnes sur le plan** (quand les personnes sont affichées), **Pastilles d'appareils**,
-**Interaction**. *Affichage* contient aussi les *Couleurs nommées* et un lien vers l'onglet *Lumière*. Les changements sont prévisualisés en direct et annulables ; un réglage remis à sa valeur par défaut sort
+**Interaction**, **Apparence** (*nouveau en 0.4.0*, voir [Thèmes](Themes-and-languages-FR#thèmes)) et **À propos**. *Affichage* contient aussi les *Couleurs nommées* et un lien vers l'onglet *Lumière*. Les changements sont prévisualisés en direct et annulables ; un réglage remis à sa valeur par défaut sort
 du YAML ; un nombre hors bornes est refusé. La liste complète des champs et des clés est dans
 [Référence › Réglages généraux](Reference-FR#réglages-généraux).
 
 Sous le titre : la version installée (*Maquette 0.3.0*) et deux liens, **Documentation** (le README du dépôt) et
 **Signaler un problème** (ses issues). Indiquez la version quand vous signalez un problème.
+
+*Nouveau en 0.4.0.* **À propos** donne la version, si une mise à jour est disponible (avec HACS : **Mettre à jour** l'installe, puis **Recharger** ; sans HACS la carte ne vérifie rien), les liens du projet (dépôt, wiki, démo en ligne, notes de version, problèmes, discussions), un bouton **Quoi de neuf dans la X.Y.Z** (rouvre la fenêtre des nouveautés), une invitation à mettre une étoile et l'interrupteur de l'[avis de nouvelle version](Reference-FR#avis-de-nouvelle-version).
 
 ![Paramètres, onglet Général](images/settings-general-pc-dark.png)
 
