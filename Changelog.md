@@ -6,6 +6,7 @@ What changed in each version of Maquette. The full technical list is in [CHANGEL
 
 | Version | Date | Channel |
 |---|---|---|
+| [0.4.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.4.1) | 2026-10-25 | stable |
 | [0.4.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.4.0) | 2026-10-17 | stable |
 | [0.3.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.3.1) | 2026-10-14 | stable |
 | [0.3.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.3.0) | 2026-10-14 | stable |
@@ -14,6 +15,13 @@ What changed in each version of Maquette. The full technical list is in [CHANGEL
 | [0.2.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0) | 2026-10-09 | stable |
 | [0.2.0-beta.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0-beta.1) | 2026-10-09 | beta, included in 0.2.0 |
 | [0.1.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.1.0) | 2026-10-08 | stable |
+
+## 0.4.1 - 2026-10-25
+
+Plans made with 0.4.0 work as they are.
+
+- Fixed: on a tablet, the end of ⚙ Settings could not be reached. When an element above the card has a `transform`, `filter`, `backdrop-filter` or `contain` (a frosted glass Home Assistant theme on cards, for example), the editor windows (Settings, Ambience, element editing, Layers, dialogs) followed the card instead of the screen and went past its bottom edge. They now stay on the screen, also after a resize or a scroll ([#2](https://github.com/TooMuhtsh/maquette-card/issues/2)).
+- Fixed: in [Ambience](Ambience), daylight going through an open door no longer lights up only the small room drawn right behind it (a bright triangle under the door). It spreads over the whole open space of the next room, with an intensity based on the area of that space, like the light from a window ([#2](https://github.com/TooMuhtsh/maquette-card/issues/2)).
 
 ## 0.4.0 — 2026-10-17
 

@@ -6,6 +6,7 @@ Ce qui change à chaque version de Maquette. La liste technique complète est da
 
 | Version | Date | Canal |
 |---|---|---|
+| [0.4.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.4.1) | 25/10/2026 | stable |
 | [0.4.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.4.0) | 17/10/2026 | stable |
 | [0.3.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.3.1) | 14/10/2026 | stable |
 | [0.3.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.3.0) | 14/10/2026 | stable |
@@ -14,6 +15,13 @@ Ce qui change à chaque version de Maquette. La liste technique complète est da
 | [0.2.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0) | 09/10/2026 | stable |
 | [0.2.0-beta.1](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.2.0-beta.1) | 09/10/2026 | bêta, reprise dans la 0.2.0 |
 | [0.1.0](https://github.com/TooMuhtsh/maquette-card/releases/tag/v0.1.0) | 08/10/2026 | stable |
+
+## 0.4.1 - 25/10/2026
+
+Les plans faits avec la 0.4.0 fonctionnent tels quels.
+
+- Corrigé : sur une tablette, on ne pouvait pas atteindre le bas de ⚙ Paramètres. Quand un élément au-dessus de la carte a un `transform`, un `filter`, un `backdrop-filter` ou un `contain` (par exemple un thème Home Assistant à effet verre dépoli sur les cartes), les fenêtres de l'éditeur (Paramètres, Ambiance, édition d'un élément, Calques, boîtes de dialogue) suivaient la carte au lieu de l'écran et dépassaient de son bord inférieur. Elles restent maintenant sur l'écran, y compris après un redimensionnement ou un défilement ([#2](https://github.com/TooMuhtsh/maquette-card/issues/2)).
+- Corrigé : dans l'[Ambiance](Ambience-FR), la lumière du jour qui passe par une porte ouverte n'éclaire plus seulement la petite pièce dessinée juste derrière (un triangle clair sous la porte). Elle se répand dans tout l'espace ouvert de la pièce voisine, avec une intensité qui dépend de la surface de cet espace, comme la lumière d'une fenêtre ([#2](https://github.com/TooMuhtsh/maquette-card/issues/2)).
 
 ## 0.4.0 — 17/10/2026
 
